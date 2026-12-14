@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Luna · 銀紫龍姬 ｜ GPT 娘</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23221c3b'/%3E%3Cpath fill='%23eadcfa' d='M20 3Q21 18 36 20Q21 21 20 37Q18 21 4 20Q18 18 20 3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="app/exhibit.css">
-  <script defer src="app/exhibit.js?v=75a88bd084"></script>
+  <link rel="stylesheet" href="app/exhibit.css?v=63da9262d86e">
+  <script defer src="app/exhibit.js?v=63da9262d86e"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -77,7 +77,7 @@
       <section id="gallery-panel">
         <div class="row"><strong id="caption" aria-live="polite">全身</strong><span id="method">Blender Cycles</span></div>
         <div id="features" class="strip" role="group" aria-label="全身及細節"></div>
-        <div class="row"><strong>六個角度</strong><a href="art/Six.webp" target="_blank" rel="noopener">睇六視圖<svg class="ico"><use href="#open"/></svg></a></div>
+        <div class="row"><strong>六個角度</strong><a href="art/Six.webp?v=63da9262d86e" target="_blank" rel="noopener">睇六視圖<svg class="ico"><use href="#open"/></svg></a></div>
         <div id="takes" class="strip" role="group" aria-label="正交視角"></div>
       </section>
 
@@ -103,7 +103,14 @@
          <label>部件<select id="pieces"></select></label>
          <button id="restore">還原全部</button>
         </fieldset>
-        <div class="links"><button id="pause" hidden>暫停待機</button><span>首次載入約 13.4 MB</span></div>
+        <div class="links" id="boot-links">
+          <button id="pause" hidden>暫停待機</button>
+          <button id="heelShot" disabled>高跟鞋近鏡</button>
+          <button id="soleShot" hidden>鞋底</button>
+          <button id="pairShot" hidden>一對鞋</button>
+          <a id="shoeSheet" href="art/BootSix.webp?v=63da9262d86e" hidden target="_blank" rel="noopener">六視圖 ↗</a>
+          <span id="loadSize">首次載入約 13.9 MB</span>
+        </div>
       </section>
 
     </div>
@@ -114,7 +121,7 @@
  <form method="dialog"><button aria-label="關閉" class="circle">×</button></form>
  <h2 id="infoTitle">Luna · 銀紫龍姬</h2>
  <p>一個以 GPT 娘為靈感嘅非官方 3D 角色作品。銀白長髮下藏住一對龍翼，銀龍刺繡由腰間一直延伸到裙襬。</p>
- <p>「即時 3D」可以轉動模型、試表情同睇待機動作。首次載入約 13.4 MB，需要支援 WebGL 2。</p>
+ <p>「即時 3D」可以轉動模型、試表情同睇待機動作。首次載入約 13.9 MB，需要支援 WebGL 2。</p>
  <p class="notes">角色以 Blender 製作。面部改自 <a href="https://vroid.pixiv.help/hc/en-us/articles/4402394424089-VRoidPreset-A-Z" target="_blank" rel="noopener noreferrer">pixiv VRoid Studio AvatarSample B</a>，手臂同手掌改自 MakeHuman hm08。互動預覽採用 <a href="app/Three-LICENSE.txt" target="_blank" rel="noopener">Three.js</a>。</p>
  <button id="shareLink" type="button">複製呢個畫面嘅連結</button>
  <input id="packedLink" aria-label="畫面連結" readonly hidden>
