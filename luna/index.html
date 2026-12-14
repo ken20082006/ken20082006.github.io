@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="銀紫龍姬 Luna 的角色圖集、360° 環繞與細節近鏡，拖動畫面就可以由唔同角度睇銀紫長髮、翼膜同尾鱗。">
+  <meta name="theme-color" content="#211b36">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Luna · 銀紫龍姬">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="GPT 娘 · 角色圖集、360° 環繞與細節近鏡">
+  <link rel="canonical" href="https://ken20082006.github.io/luna/">
+  <meta property="og:url" content="https://ken20082006.github.io/luna/">
+  <meta property="og:image" content="https://ken20082006.github.io/luna/art/cover.jpg">
+  <meta property="og:image:alt" content="銀紫龍姬 Luna 全身造型">
+  <meta property="og:image:width" content="800"><meta property="og:image:height" content="1200">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Luna · 銀紫龍姬 ｜ GPT 娘</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23221c3b'/%3E%3Cpath fill='%23eadcfa' d='M20 3Q21 18 36 20Q21 21 20 37Q18 21 4 20Q18 18 20 3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app/exhibit.css">
+  <script defer src="app/exhibit.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="star" viewBox="0 0 44 44"><path d="M22 0Q23 20 37 22Q23 23 22 44Q21 23 7 22Q21 20 22 0" fill="currentColor"/></symbol>
+  <symbol id="moon" viewBox="0 0 52 52">
+   <path d="M44 32A19.5 19.5 0 1 1 21.2 6.6C6.7 15.3 15.9 42.4 44 32Z" fill="none" stroke="currentColor" stroke-width="1.35"/>
+   <path d="M31 2Q31.9 16 42 17Q31.9 18 31 32Q30.1 18 20 17Q30.1 16 31 2" fill="currentColor"/>
+   <path d="M44.5 18Q45 24 49 24.5Q45 25 44.5 31Q44 25 40 24.5Q44 24 44.5 18" fill="currentColor"/>
+   <ellipse cx="25" cy="26" rx="27" ry="8" transform="rotate(-38 25 26)" fill="none" stroke="currentColor" stroke-width=".72"/>
+  </symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+</defs></svg>
+<main id="atelier" data-mode="gallery">
+  <div class="stage" id="stage">
+    <div class="exposure" id="gallery">
+      <img id="still" alt="Luna 全身立繪鏡位渲染" draggable="false" fetchpriority="high">
+      <div class="step">
+       <button type="button" class="circle" id="prev" aria-label="上一張"><svg class="ico reverse"><use href="#next"/></svg></button>
+       <span id="order">01　/　14</span>
+       <button type="button" class="circle" id="nextBtn" aria-label="下一張"><svg class="ico"><use href="#next"/></svg></button>
+      </div>
+      <a class="circle open" id="full" href="art/Luna-Portrait.webp" target="_blank" rel="noopener" aria-label="另開大圖" title="另開大圖"><svg class="ico"><use href="#open"/></svg></a>
+    </div>
+
+    <div class="exposure" id="movie" hidden>
+     <div id="orbitCanvas">
+       <video id="spin" muted loop playsinline preload="none" disablepictureinpicture aria-label="360° 環繞"></video>
+       <button id="fullscreenExit" hidden type="button">退出全螢幕</button>
+       <div id="movie-error" role="status" hidden>未能播放影片。<a id="movieFile" target="_blank" rel="noopener">另開影片</a></div>
+     </div>
+    </div>
+  </div>
+  <aside>
+    <header>
+      <span class="maker"><svg aria-hidden="true"><use href="#moon"/></svg>GPT 娘</span>
+      <button id="resources" type="button" aria-haspopup="dialog"><span class="orb" aria-hidden="true">i</span>作品資料</button>
+    </header>
+    <div class="folio">
+      <div class="title">
+       <h1>LUNA</h1>
+       <div class="subtitle"><svg><use href="#star"/></svg>銀紫龍姬<svg><use href="#star"/></svg></div>
+      </div>
+
+      <nav aria-label="瀏覽方式">
+       <button type="button" data-mode="gallery" aria-pressed="true">圖集</button>
+       <button type="button" data-mode="movie" aria-pressed="false">360° 環繞</button>
+       <button type="button" data-mode="closeups" aria-pressed="false">細節近鏡</button>
+       
+      </nav>
+      <section id="gallery-panel">
+        <div class="row"><strong id="caption" aria-live="polite">全身</strong><span id="method">Blender Cycles</span></div>
+        <div id="features" class="strip" role="group" aria-label="全身及細節"></div>
+        <div class="row"><strong>六個角度</strong><a href="art/Six.webp" target="_blank" rel="noopener">睇六視圖<svg class="ico"><use href="#open"/></svg></a></div>
+        <div id="takes" class="strip" role="group" aria-label="正交視角"></div>
+      </section>
+
+      <section id="movie-panel" hidden>
+        <div class="row"><h2 id="filmTitle">環繞一周</h2><span id="length"></span></div>
+        <p id="filmHint"></p>
+        <div class="playbar">
+          <button id="playFilm" aria-pressed="false"><i aria-hidden="true"></i><span id="verb">播放</span></button>
+          <span id="elapsed">0°</span>
+          <button id="large"><svg class="ico"><use href="#open"/></svg>全螢幕</button>
+        </div>
+        <input type="range" min="0" max="479" value="0" step="1" id="phase" aria-label="旋轉角度">
+        <div class="choices" role="group" aria-label="跳到角度或部位" id="seek"></div>
+      </section>
+
+    </div>
+    <footer><span>VIOLET MOON</span><svg aria-hidden="true"><use href="#star"/></svg><span>3D CHARACTER</span></footer>
+  </aside>
+</main>
+<dialog id="about" aria-labelledby="infoTitle">
+ <form method="dialog"><button aria-label="關閉" class="circle">×</button></form>
+ <h2 id="infoTitle">Luna · 銀紫龍姬</h2>
+ <p>一個以 GPT 娘為靈感嘅非官方 3D 角色作品。銀白長髮下藏住一對龍翼，銀龍刺繡由腰間一直延伸到裙襬。</p>
+ <p>「360° 環繞」由 480 格畫面組成，左右拖動就可以逐格睇清造型。</p>
+ <p class="notes">角色以 Blender 製作。面部改自 <a href="https://vroid.pixiv.help/hc/en-us/articles/4402394424089-VRoidPreset-A-Z" target="_blank" rel="noopener noreferrer">pixiv VRoid Studio AvatarSample B</a>，手臂同手掌改自 MakeHuman hm08。</p>
+ <button id="shareLink" type="button">複製呢個畫面嘅連結</button>
+ <input id="packedLink" aria-label="畫面連結" readonly hidden>
+</dialog>
+</body></html>
