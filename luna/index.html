@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="銀紫龍姬 Luna 的角色圖集、360° 環繞與細節近鏡，拖動畫面就可以由唔同角度睇銀紫長髮、翼膜同尾鱗。">
+  <meta name="description" content="銀紫龍姬 Luna 的角色圖集、360° 環繞與細節近鏡，亦可以即時旋轉 3D 模型、切換表情及欣賞待機動作。">
   <meta name="theme-color" content="#211b36">
   <meta name="referrer" content="no-referrer">
   <meta property="og:title" content="Luna · 銀紫龍姬">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="GPT 娘 · 角色圖集、360° 環繞與細節近鏡">
+  <meta property="og:description" content="GPT 娘 · 即時 3D、角色圖集、360° 環繞與細節近鏡">
   <link rel="canonical" href="https://ken20082006.github.io/luna/">
   <meta property="og:url" content="https://ken20082006.github.io/luna/">
   <meta property="og:image" content="https://ken20082006.github.io/luna/art/cover.jpg">
@@ -19,7 +19,7 @@
   <title>Luna · 銀紫龍姬 ｜ GPT 娘</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23221c3b'/%3E%3Cpath fill='%23eadcfa' d='M20 3Q21 18 36 20Q21 21 20 37Q18 21 4 20Q18 18 20 3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="app/exhibit.css">
-  <script defer src="app/exhibit.js"></script>
+  <script defer src="app/exhibit.js?v=75a88bd084"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -52,6 +52,10 @@
        <div id="movie-error" role="status" hidden>未能播放影片。<a id="movieFile" target="_blank" rel="noopener">另開影片</a></div>
      </div>
     </div>
+    <div class="exposure" id="live" hidden>
+      <div id="space"></div>
+      <div id="status" role="status">載入模型中…</div>
+    </div>
   </div>
   <aside>
     <header>
@@ -68,7 +72,7 @@
        <button type="button" data-mode="gallery" aria-pressed="true">圖集</button>
        <button type="button" data-mode="movie" aria-pressed="false">360° 環繞</button>
        <button type="button" data-mode="closeups" aria-pressed="false">細節近鏡</button>
-       
+       <button type="button" data-mode="live" aria-pressed="false">即時 3D</button>
       </nav>
       <section id="gallery-panel">
         <div class="row"><strong id="caption" aria-live="polite">全身</strong><span id="method">Blender Cycles</span></div>
@@ -88,6 +92,19 @@
         <input type="range" min="0" max="479" value="0" step="1" id="phase" aria-label="旋轉角度">
         <div class="choices" role="group" aria-label="跳到角度或部位" id="seek"></div>
       </section>
+      <section id="live-panel" hidden>
+        <div class="row"><strong>即時 3D</strong><button id="home">重設鏡頭</button></div>
+        <p class="hint" id="tips">拖動旋轉，滾輪縮放，右鍵平移。雙擊重設鏡頭。</p>
+        <fieldset id="inputs" disabled>
+         <label>鏡頭<select id="view"></select></label>
+         <label>姿勢<select id="action"><option value="portrait">雙手輕疊</option><option value="idle">待機循環</option><option value="rest">展臂</option></select></label>
+         <label>表情<select id="face"></select></label>
+         <label>材質<select id="finish"><option value="0">月光</option><option value="1">原材質</option><option value="2">白模</option><option value="3">網格</option></select></label>
+         <label>部件<select id="pieces"></select></label>
+         <button id="restore">還原全部</button>
+        </fieldset>
+        <div class="links"><button id="pause" hidden>暫停待機</button><span>首次載入約 13.4 MB</span></div>
+      </section>
 
     </div>
     <footer><span>VIOLET MOON</span><svg aria-hidden="true"><use href="#star"/></svg><span>3D CHARACTER</span></footer>
@@ -97,8 +114,8 @@
  <form method="dialog"><button aria-label="關閉" class="circle">×</button></form>
  <h2 id="infoTitle">Luna · 銀紫龍姬</h2>
  <p>一個以 GPT 娘為靈感嘅非官方 3D 角色作品。銀白長髮下藏住一對龍翼，銀龍刺繡由腰間一直延伸到裙襬。</p>
- <p>「360° 環繞」由 480 格畫面組成，左右拖動就可以逐格睇清造型。</p>
- <p class="notes">角色以 Blender 製作。面部改自 <a href="https://vroid.pixiv.help/hc/en-us/articles/4402394424089-VRoidPreset-A-Z" target="_blank" rel="noopener noreferrer">pixiv VRoid Studio AvatarSample B</a>，手臂同手掌改自 MakeHuman hm08。</p>
+ <p>「即時 3D」可以轉動模型、試表情同睇待機動作。首次載入約 13.4 MB，需要支援 WebGL 2。</p>
+ <p class="notes">角色以 Blender 製作。面部改自 <a href="https://vroid.pixiv.help/hc/en-us/articles/4402394424089-VRoidPreset-A-Z" target="_blank" rel="noopener noreferrer">pixiv VRoid Studio AvatarSample B</a>，手臂同手掌改自 MakeHuman hm08。互動預覽採用 <a href="app/Three-LICENSE.txt" target="_blank" rel="noopener">Three.js</a>。</p>
  <button id="shareLink" type="button">複製呢個畫面嘅連結</button>
  <input id="packedLink" aria-label="畫面連結" readonly hidden>
 </dialog>
