@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2840">
+<title>肥魚 · Feiyu | DeepSeek 娘</title>
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="轉動肥魚嘅 3D 模型，試唔同動作同表情，自由配搭頭飾、鯨尾同服飾。">
+<meta property="og:title" content="肥魚 · FEIYU ｜ DeepSeek 娘 3D">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ken20082006.github.io/feiyu/">
+<meta property="og:description" content="肥魚互動 3D 角色 ｜ 動作、配件及表情">
+<link rel="canonical" href="https://ken20082006.github.io/feiyu/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle fill='%230e2847' cx='20' cy='20' r='20'/%3E%3Cpath fill='%239aebe1' d='M5 23Q15 10 27 21Q31 18 36 18L33 23Q27 32 14 30Q8 29 5 23'/%3E%3Ccircle cx='13' cy='23' r='1.3' fill='%230e2847'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app/feiyu.css?v=0e6001f6ab25">
+<style id="character-link-style">
+a.character-link{height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;padding:0 15px 0 11px;white-space:nowrap;text-decoration:none;font:500 13px/1 "Microsoft JhengHei UI","PingFang HK",system-ui,sans-serif;letter-spacing:.09em;color:#e6ebff;border:1px solid #bed9ff4d;background:#16112768;backdrop-filter:blur(16px);border-radius:40px;pointer-events:auto;transition:background .2s,border-color .2s}
+a.character-link svg{width:25px;height:25px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;color:#bfe7ef}
+a.character-link.to-luna{font:15px/1 Georgia,"Times New Roman",serif;letter-spacing:.105em;background:#0a2139c9;border-color:#f1d7ff4f;color:#f6edff}
+a.character-link.to-luna svg{width:21px;height:21px;color:#f7dbad}
+a.character-link:hover,a.character-link:focus-visible{background:#8e9aec42;border-color:#e3e0ffab}
+a.character-link:focus-visible{outline:2px solid #f7dbad;outline-offset:2px}
+@media(max-width:860px),(max-height:600px){a.character-link{height:34px;gap:5px;padding:0 10px 0 8px;font-size:12px}a.character-link svg{width:20px;height:20px}a.character-link.to-luna{font-size:12px}a.character-link.to-luna svg{width:17px;height:17px}}
+@media(max-width:355px){a.character-link{padding:0 9px;gap:4px}}
+@media(max-width:565px) and (orientation:portrait){#studio #space{top:calc(43px + env(safe-area-inset-top))}}
+@media(max-width:760px) and (orientation:landscape) and (max-height:600px){#studio #space{top:calc(34px + env(safe-area-inset-top))}}
+</style>
+<link rel="preload" href="app/feiyu.bin?v=f0fd72d0ba6b01" as="fetch" crossorigin="anonymous">
+<script defer src="app/feiyu.js?v=0e6001f6ab25"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="whale" viewBox="0 0 64 64">
+    <path d="M11 45C-1 27 12 7 30 7c7 0 13 2 18 7M18 49c11 10 28 8 36-3"/>
+    <path d="M7 38c4-1 5-10 17-11 13-1 15 13 24 6 4-4 0-10-4-13 6-1 11 3 12 7 2-6 5-7 7-7-1 13-9 26-27 27-12 0-19-3-29-9Z"/>
+    <path d="M8 38c12-5 18 4 27 8M23 24c0-7-6-8-8-6M27 23c0-5 4-9 8-7M25 19l-1-5M49 10v8m-4-4h8"/>
+    <circle cx="19" cy="33" r="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 13 8-13 8Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h3v16H6ZM15 4h3v16h-3Z"/></symbol>
+  <symbol id="spin" viewBox="0 0 24 24"><path d="M5 10C-4 16 9 20 17 17c8-3 4-6 2-7M8 12l-3-2-2 3M9 5h6M12 3v9"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h10m4 0h4M3 17h4m4 0h10"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+
+</svg>
+<header>
+  <div class="brand"><svg><use href="#whale"/></svg><div><h1>FEIYU</h1><small>肥魚 &nbsp; · &nbsp; DEEPSEEK 娘</small></div></div>
+  <nav aria-label="檢視選項">
+    <a class="character-link to-luna" href="../luna/" aria-label="切換至 LUNA 3D" title="切換至 LUNA"><svg aria-hidden="true" viewBox="0 0 52 52">
+   <path d="M44 32A19.5 19.5 0 1 1 21.2 6.6C6.7 15.3 15.9 42.4 44 32Z" fill="none" stroke="currentColor" stroke-width="1.35"/>
+   <path d="M31 2Q31.9 16 42 17Q31.9 18 31 32Q30.1 18 20 17Q30.1 16 31 2" fill="currentColor"/>
+   <path d="M44.5 18Q45 24 49 24.5Q45 25 44.5 31Q44 25 40 24.5Q44 24 44.5 18" fill="currentColor"/>
+   <ellipse cx="25" cy="26" rx="27" ry="8" transform="rotate(-38 25 26)" fill="none" stroke="currentColor" stroke-width=".72"/>
+  </svg>LUNA</a>
+    <button id="about" aria-label="操作說明" title="操作說明"><svg><use href="#help"/></svg></button>
+    <button id="share" title="複製配搭連結" aria-label="複製配搭連結"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6M8.1 9l-3.6 3.6a4.9 4.9 0 0 0 6.9 6.9l3.6-3.6M15.9 15l3.6-3.6a4.9 4.9 0 0 0-6.9-6.9L9 8.1"/></svg></button>
+    <button id="fullscreen" aria-label="全螢幕" title="全螢幕"><svg><use href="#expand"/></svg></button>
+    <button id="menu" aria-label="角色設定" title="角色設定" aria-controls="drawer" aria-expanded="false"><svg><use href="#settings"/></svg></button>
+  </nav>
+</header>
+<main id="stage">
+  <div id="glow" aria-hidden="true"></div>
+  <svg class="tide" aria-hidden="true" viewBox="0 0 1200 650" preserveAspectRatio="none">
+    <g id="lines"></g>
+  </svg>
+  <div id="bubbles" aria-hidden="true"></div><div id="view"></div>
+</main>
+<div id="quick" aria-label="鏡頭">
+  <button data-cam="front">全身</button><button data-cam="face">面部</button><button data-cam="upper">半身</button><button data-cam="bodice">衣身</button><button data-cam="rear">背面</button>
+</div>
+<aside id="drawer" aria-label="角色設定" hidden>
+  <div class="drawer-head"><span>角色設定</span><button id="close" aria-label="收起"><svg><use href="#cross"/></svg></button></div>
+  <div id="tabs" aria-label="設定分類"></div>
+  <div id="lists"></div>
+</aside>
+<div id="transport">
+  <button id="playback" aria-label="暫停"><svg><use href="#pause"/></svg></button>
+  <div class="track"><div class="caption"><strong id="take">潮汐呼吸</strong><span id="seconds">0.0 / 6.4 s</span></div><input id="time" type="range" min="0" max="1000" value="0" aria-label="動作進度"></div>
+  <button id="rate" title="播放速度" aria-label="播放速度">1×</button><i></i>
+  <button id="rotate" title="自動旋轉" aria-label="自動旋轉" aria-pressed="false"><svg><use href="#spin"/></svg></button>
+  <button id="home" title="鏡頭復位" aria-label="鏡頭復位"><svg><use href="#reset"/></svg></button>
+</div>
+<div id="wait" role="status"><svg><use href="#whale"/></svg><h2>FEIYU</h2><div id="status">正在載入 3D 模型…</div><progress id="progress" max="100" value="1"></progress><button id="retry" hidden>重新載入</button></div>
+<dialog id="guide">
+  <button id="exit" aria-label="關閉"><svg><use href="#cross"/></svg></button>
+  <h2>肥魚 <em>Feiyu</em></h2><p>用滑鼠拖曳旋轉，滾輪縮放，右鍵拖曳平移。觸控螢幕可用雙指縮放及平移。</p>
+  <p>按右上角設定切換動作、表情、配件及鏡頭。按空白鍵暫停，按 0 返回全身，按 H 隱藏或顯示操作列。</p>
+  <p>撳連結圖示可以複製目前嘅配搭、動作、表情同預設鏡頭。撳「LUNA」可以切換去銀紫龍姬。</p>
+  <p>畫面由 WebGL 2 即時繪製。</p>
+  <details><summary>模型與軟件來源</summary>
+    <p>按肥魚角色設定製作。面部網格改自 pixiv VRoid Studio AvatarSample B，手臂網格改自 MakeHuman hm08，經 MPFB 處理。</p>
+    <p>即時顯示使用 <a href="app/Three-LICENSE.txt" target="_blank" rel="noopener">Three.js</a>。</p>
+  </details>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<dialog id="linkGuide"><h2>複製配搭連結</h2><input id="linkField" aria-label="配搭連結" readonly><form method="dialog"><button>完成</button></form></dialog>
+</body></html>

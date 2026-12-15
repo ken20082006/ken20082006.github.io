@@ -17,6 +17,18 @@
   <link rel="stylesheet" href="app/luna.css?v=162eecf5d694">
   <link rel="preload" as="fetch" href="app/luna.bin?v=65227d06485a3d" crossorigin="anonymous">
   <script defer src="app/luna.js?v=162eecf5d694"></script>
+<style id="character-link-style">
+a.character-link{height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;padding:0 15px 0 11px;white-space:nowrap;text-decoration:none;font:500 13px/1 "Microsoft JhengHei UI","PingFang HK",system-ui,sans-serif;letter-spacing:.09em;color:#e6ebff;border:1px solid #bed9ff4d;background:#16112768;backdrop-filter:blur(16px);border-radius:40px;pointer-events:auto;transition:background .2s,border-color .2s}
+a.character-link svg{width:25px;height:25px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;color:#bfe7ef}
+a.character-link.to-luna{font:15px/1 Georgia,"Times New Roman",serif;letter-spacing:.105em;background:#0a2139c9;border-color:#f1d7ff4f;color:#f6edff}
+a.character-link.to-luna svg{width:21px;height:21px;color:#f7dbad}
+a.character-link:hover,a.character-link:focus-visible{background:#8e9aec42;border-color:#e3e0ffab}
+a.character-link:focus-visible{outline:2px solid #f7dbad;outline-offset:2px}
+@media(max-width:860px),(max-height:600px){a.character-link{height:34px;gap:5px;padding:0 10px 0 8px;font-size:12px}a.character-link svg{width:20px;height:20px}a.character-link.to-luna{font-size:12px}a.character-link.to-luna svg{width:17px;height:17px}}
+@media(max-width:355px){a.character-link{padding:0 9px;gap:4px}}
+@media(max-width:565px) and (orientation:portrait){#studio #space{top:calc(43px + env(safe-area-inset-top))}}
+@media(max-width:760px) and (orientation:landscape) and (max-height:600px){#studio #space{top:calc(34px + env(safe-area-inset-top))}}
+</style>
 </head>
 <body>
 <svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol stroke-width="1" id="moon" viewBox="0 0 52 52">
@@ -41,6 +53,12 @@
       <button id="retry" hidden>重新載入</button>
     </div>
     <div class="utilities">
+      <a class="character-link to-feiyu" href="../feiyu/" aria-label="切換至 肥魚 3D" title="切換至 肥魚"><svg aria-hidden="true" viewBox="0 0 64 64">
+    <path d="M11 45C-1 27 12 7 30 7c7 0 13 2 18 7M18 49c11 10 28 8 36-3"/>
+    <path d="M7 38c4-1 5-10 17-11 13-1 15 13 24 6 4-4 0-10-4-13 6-1 11 3 12 7 2-6 5-7 7-7-1 13-9 26-27 27-12 0-19-3-29-9Z"/>
+    <path d="M8 38c12-5 18 4 27 8M23 24c0-7-6-8-8-6M27 23c0-5 4-9 8-7M25 19l-1-5M49 10v8m-4-4h8"/>
+    <circle cx="19" cy="33" r="1" fill="currentColor"/>
+  </svg>肥魚</a>
       <button class="round" id="about" aria-label="作品資料同操作說明" title="作品資料同操作說明"><svg class="icon info" aria-hidden="true"><use href="#ico-info"/></svg></button>
       <button class="round" id="share" aria-label="複製目前配搭連結" title="複製目前配搭連結"><svg class="icon link" aria-hidden="true"><use href="#ico-link"/></svg></button>
       <button class="round" id="focus" aria-label="專注模式" aria-pressed="false" title="隱藏控制面板"><svg class="icon expand" aria-hidden="true"><use href="#ico-expand"/></svg><svg class="icon collapse" aria-hidden="true"><use href="#ico-collapse"/></svg></button>
