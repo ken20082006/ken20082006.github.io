@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#1c2852">
+ <meta name="referrer" content="no-referrer">
+ <title>星潮試煉 ｜ GPT × DeepSeek</title>
+ <meta name="description" content="操控 GPT 同 DeepSeek，喺浮島試跑步、跳躍、蹲行同星光攻擊，點亮六枚星晶。">
+ <meta property="og:title" content="星潮試煉 ｜ GPT × DeepSeek">
+ <meta property="og:type" content="website">
+ <link rel="canonical" href="https://ken20082006.github.io/play/">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='48' height='48' rx='14' fill='%23172454'/%3E%3Cpath d='M24 4L37 24L24 44L11 24Z' fill='%23f7ca77'/%3E%3Cpath d='M24 10L29 24L24 36L19 24Z' fill='white'/%3E%3C/svg%3E">
+ <link rel="preload" as="image" href="app/sky.webp?v=a3b9079fce1a">
+ <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}:root{color-scheme:dark;--sun:#ffe3ae;--paper:#fffbf2;--ice:#aaefff;--accent:#e8d8ff;--glass:linear-gradient(150deg,#192846e8,#1a2046b9);--edge:1px solid #ececff56;--pad:clamp(16px,2.7vw,50px);--top: calc(24px + env(safe-area-inset-top)) ;--left:calc(var(--pad) + env(safe-area-inset-left));--right:calc(var(--pad) + env(safe-area-inset-right));--bottom: calc(26px + env(safe-area-inset-bottom)) ;--serif:Georgia,"Times New Roman","Songti TC","PMingLiU",serif}body[data-character=deepseek]{--accent:#acf5ff}html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}body{margin:0;color:var(--paper);font-family:PingFang HK,Microsoft JhengHei UI,system-ui,sans-serif;background:#182246;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}[hidden],.symbols{display:none!important}button,a{font:inherit;color:inherit;text-decoration:none;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}svg{display:block;width:22px;height:22px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;flex:none}#ground,.vignette,#loading{position:fixed;inset:0}#ground canvas{width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:none}#ground canvas:active{cursor:grabbing}.vignette{pointer-events:none;background:linear-gradient(to bottom,#0b124877,transparent 18% 74%,#0b134a61),radial-gradient(ellipse 71% 80%,transparent 54%,#0713444d)}header{position:fixed;left:var(--left);right:var(--right);top:var(--top);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}nav{display:flex;gap:9px;align-items:center;pointer-events:auto}.button,#swap,#moves button,#won,.menutools>*{background:var(--glass);border:var(--edge);border-radius:80px;box-shadow:0 3px 10px #1016452b,inset 0 1px 2px #ffffff1f;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.button{height:43px;width:43px}#swap{padding:5px 15px 5px 5px;text-align:left;gap:11px}#swap img{border-radius:50%;border:1px solid var(--sun);object-fit:cover}#swap span{display:flex;flex-direction:column;gap:3px;align-items:flex-start}#swap b{font:400 19px/1 var(--serif);letter-spacing:.055em}#state{font-size:11px;letter-spacing:.17em;color:var(--accent)}#swap svg{width:17px;height:17px;color:var(--accent)}#goal{position:absolute;top:2px;left:50%;transform:translate(-50%);text-shadow:0 1px 5px #111743ab;display:flex;align-items:center;flex-direction:column}#goal p{font-weight:600;letter-spacing:.17em;margin:0;white-space:nowrap;font-size:15px;display:flex;align-items:center;gap:14px}#goal b{font:500 19px/1.2 var(--serif);color:var(--sun);letter-spacing:.09em}#stars{display:flex;align-items:center;gap:10px;margin-top:11px}#stars i{display:block;width:10px;height:10px;transform:rotate(45deg);background:#263769a6;border:1px solid #ffedca;box-shadow:0 1px 4px #15265a99;transition:background-color .4s}#stars i.on{background:#ffce64;box-shadow:0 0 9px #ffdf8f,inset 0 0 2px #fff}#stars:before,#stars:after{content:"";width:43px;height:1px;background:linear-gradient(to left,var(--sun),transparent)}#stars:after{transform:scaleX(-1)}#aim{position:fixed;left:0;top:0;pointer-events:none;will-change:transform;width:56px;height:56px;margin:-28px;filter:drop-shadow(0 1px 4px #895527c0)}#aim:before,#aim:after{content:"";position:absolute;inset:0;transform:rotate(45deg);border:2px solid #fff6c6;border-radius:5px;clip-path:polygon(0 0,32% 0,32% 33%,68% 33%,68% 0,100% 0,100% 32%,70% 32%,70% 68%,100% 68%,100% 100%,68% 100%,68% 67%,32% 67%,32% 100%,0 100%,0 68%,30% 68%,30% 32%,0 32%)}#aim:after{inset:-5px;opacity:.5;border-width:1px}#aim i{position:absolute;width:6px;height:6px;left:25px;top:25px;background:#fff;transform:rotate(45deg)}#alert{position:fixed;left:50%;transform:translate(-50%);padding:9px 21px;top:calc(var(--top) + 69px);border-radius:25px;background:#131f41cf;text-align:center;white-space:nowrap;font-size:14px;letter-spacing:.09em;pointer-events:none;border:1px solid #ffffff31}#hint{position:fixed;left:var(--left);bottom:var(--bottom);display:flex;align-items:center;gap:18px;text-shadow:0 1px 5px #060c32;pointer-events:none}#hint div{display:flex;align-items:center;gap:3px}#hint span{font-size:13px;font-weight:500;letter-spacing:.08em;margin-left:5px}#hint svg{width:20px}kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:23px;padding:0 5px;background:#182347cb;border:1px solid #f3f6ff94;border-radius:5px;color:#fff;font:500 12px/1.2 system-ui,sans-serif}#moves{--size:75px;position:fixed;bottom:calc(var(--bottom) + 7px);right:var(--right);display:flex;align-items:center;gap:15px;flex-direction:row-reverse}#moves button{width:var(--size);height:var(--size);flex-direction:column;gap:0;position:relative;touch-action:none;transition:transform .15s,background-color .15s}#moves button span{font-size:12px;letter-spacing:.13em;padding-left:.13em}#moves button svg{width:30px;height:30px;color:#fff7e9}#moves button kbd{position:absolute;left:50%;bottom:-13px;transform:translate(-50%);font-size:11px}#moves [data-act=attack]{width:calc(var(--size)*1.25);height:calc(var(--size)*1.25);background:linear-gradient(140deg,#4d447fed,#102652ee);border:1px solid #fff4d2;outline:1px solid #fff6d6a6;outline-offset:3px;color:var(--sun);box-shadow:0 2px 20px #2c26588c,inset 0 0 19px #d7c4f63b}#moves [data-act=attack] svg{width:39px;height:39px;color:var(--sun)}#moves .cool{opacity:.54}button:active,#moves button.active,#moves button[aria-pressed=true]{transform:scale(.91);background:#63689c;color:#fff}#joy,.mobileInfo{display:none}#won{position:fixed;bottom:calc(var(--bottom) + 105px);left:50%;transform:translate(-50%);padding:14px 18px 14px 24px;display:flex;align-items:center;gap:32px;border-color:#ffde9fb3;white-space:nowrap}#won b{font:18px var(--serif);letter-spacing:.16em;color:var(--sun)}#won span{display:block;font-size:11px;margin-top:4px}#won button,#resume,#retry{font-weight:600;font-size:14px;background:var(--sun);border-radius:30px;color:#162046;padding:11px 18px}dialog{border-radius:24px;background:linear-gradient(175deg,#222e5afc,#0e1735fc);border:1px solid #fff7db75;width:min(460px,92vw);max-height:86dvh;box-shadow:0 15px 90px #0b10319c;color:#f9f6ff;padding:28px;overscroll-behavior:contain;touch-action:pan-y;overflow:auto}dialog::backdrop{background:#0c173b72;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}dialog h2{margin:0;color:var(--sun);letter-spacing:.18em;font:400 26px var(--serif)}dialog p{font-size:14px;line-height:1.72;color:#dae3ff;margin:15px 0}.sheet>div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f7fbff21;padding:7px 0;font-size:13px;color:var(--accent)}.sheet strong{font-weight:500;color:#fff}.menutools{display:flex;gap:6px;margin:20px 0 12px}.menutools>*{flex:1;font-size:12px;min-height:40px;white-space:nowrap}.menutools svg{width:15px;height:15px}#resume{width:100%;letter-spacing:.2em;height:46px}dialog small{font-size:11px;color:#c7ceea;display:block;text-align:center;margin:16px auto 0}dialog small a{text-decoration:underline;text-underline-offset:.28em}#loading{background:linear-gradient(#1c215aa8,#141e46a6),var(--art) center 56% / cover;display:grid;place-items:center;z-index:7}.loadCard{display:flex;flex-direction:column;align-items:center;text-shadow:0 2px 8px #02062f}.loadCard svg{width:52px;height:52px;color:var(--sun)}h1{font:400 clamp(32px,4.5vw,53px) var(--serif);letter-spacing:.24em;padding-left:.24em;margin:16px 0 12px}.loadCard small{font:400 12px var(--serif);letter-spacing:.34em;color:var(--sun)}progress{width:min(60vw,268px);height:4px;margin:44px auto 14px;border:0;border-radius:9px;overflow:hidden;appearance:none;background:#191935}progress::-webkit-progress-bar{background:#161d4594}progress::-webkit-progress-value{background:linear-gradient(to right,#cbeafa,#fff1c5);transition:width .22s}progress::-moz-progress-bar{background:var(--sun)}#status{font-size:14px;letter-spacing:.1em;text-align:center;padding:0 18px;margin:0 0 18px}.loadCard a{height:36px;font-size:12px;color:#fff;text-decoration:underline;text-underline-offset:.4em}@media (hover:hover){button:hover,a.button:hover,#swap:hover,#moves button:hover,.menutools>*:hover{border-color:var(--sun);filter:brightness(1.23)}}@media (max-width:1020px){#hint{gap:10px}#hint div:last-child{display:none}#moves{--size:65px;gap:11px}nav{gap:6px}.button{width:38px;height:38px}}@media (pointer:coarse),(max-width:700px){#hint,.sheet,.keys{display:none}.mobileInfo{display:block}#joy{width:124px;height:124px;display:grid;place-items:center;position:fixed;left:calc(var(--left) + 12px);bottom:calc(11px + var(--bottom));border-radius:50%;background:radial-gradient(#0d17333d,#1b2a5473);border:1px solid #fff9;box-shadow:inset 0 0 0 8px #dee9ff12,0 3px 12px #09133120;touch-action:none}#joy svg{width:90%;height:90%;opacity:.8;stroke-width:1.1}#joy span{width:41%;height:41%;border-radius:100%;position:absolute;background:linear-gradient(145deg,#f3fbffd1,#b5c7f793);border:1px solid white;box-shadow:0 4px 12px #131a494a}#moves{--size:62px;bottom:var(--bottom);width:calc(3.06 * var(--size));height:calc(2.47 * var(--size));pointer-events:none}#moves button{position:absolute;pointer-events:auto}#moves kbd{display:none}#moves [data-act=attack]{right:3px;bottom:5px}#moves [data-act=jump]{right:5px;top:0}#moves [data-act=dash]{left:calc(var(--size)*.71);top:calc(var(--size)*.3)}#moves [data-act=crouch]{right:calc(1.53 * var(--size));bottom:0}#moves button span{font-size:11px}#won{bottom:calc(var(--bottom) + 173px)}}@media (max-width:720px),(max-height:550px){:root{--top: calc(11px + env(safe-area-inset-top)) ;--pad:12px;--bottom: calc(15px + env(safe-area-inset-bottom)) }.button{width:36px;height:36px}.button svg{width:19px}#swap{gap:6px;padding:3px 9px 3px 3px}#swap b{font-size:15px}#swap svg{width:14px}#swap img{width:34px;height:34px}#state{font-size:9px}#goal p{font-size:13px}#goal b{font-size:16px}#stars{gap:8px;margin-top:8px}#stars i{width:8px;height:8px}#stars:before,#stars:after{width:18px}#moves{--size:56px}#moves button svg{width:26px;height:26px}#moves [data-act=attack] svg{width:32px;height:32px}#joy{width:106px;height:106px;left:calc(var(--left) + 8px)}dialog{padding:20px}#alert{font-size:12px}}@media (max-width:655px){#goal{top:56px;background:#151f45b8;border-radius:24px;gap:11px;padding:8px 15px;flex-direction:row}#stars{margin:0}#stars:before,#stars:after{display:none}#goal p{font-size:11px;gap:8px}#goal b{font-size:14px}#alert{top:calc(var(--top) + 101px)}}@media (max-width:373px){:root{--pad:8px}nav{gap:4px}#swap svg{display:none}#joy{left:var(--left);width:94px;height:94px}#moves{--size:51px}.button{width:33px;height:33px}}@media (max-width:346px){#swap img{display:none}#swap{padding:6px 11px}}@media (max-height:520px){#moves{--size:52px}#joy{width:96px;height:96px}#won{bottom:var(--bottom);padding:8px 14px;gap:10px}#won span{display:none}#won b{font-size:14px}#won button{font-size:11px}#hint{display:none}#alert{top:calc(var(--top) + 48px)}.loadCard svg{width:36px;height:36px}progress{margin-top:22px}}@media (max-height:520px) and (max-width:655px){#goal{top:49px}#alert{top:calc(var(--top) + 90px)}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+ <script defer src="app/play.js?v=22d21247996a"></script>
+</head>
+<body style="--art:url('app/sky.webp?v=a3b9079fce1a')">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="back" viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 9q3 3 0 6M18 6q6 6 0 12"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M5 7h2l2-3h6l2 3h2q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3.05 3.05 0 1 1 5 2.5q-2 1-2 2.6M12 17v.1"/></symbol>
+ <symbol id="spark" viewBox="0 0 40 40"><path d="M20 2Q21 17 35 20 21 23 20 38 18 23 5 20 18 17 20 2Z" fill="currentColor" stroke="none"/><path d="M16 6Q7 8 6 15M25 34q8-3 9-10M14 33a15 15 0 0 1-7-7M25 7q6 2 8 8"/></symbol>
+ <symbol id="jump" viewBox="0 0 40 40"><path d="M8 22l12-12 12 12M13 31l7-7 7 7M4 33l-1-4m33 4 1-4M13 10l7-7 7 7" stroke-width="2.7"/></symbol>
+ <symbol id="dash" viewBox="0 0 40 40"><path d="M11 9l10 11-10 11M23 9l10 11-10 11M4 16h6m-8 5h11m-9 5h5" stroke-width="2.6"/></symbol>
+ <symbol id="crouch" viewBox="0 0 40 40"><circle cx="25" cy="9" r="4"/><path d="M21 15l-10 9 13 1 2 9M20 16l5 5 7-1M10 24l6 6-9 4" stroke-width="3.1"/></symbol>
+ <symbol id="move" viewBox="0 0 40 40"><path d="M16 8l4-5 4 5m0 24-4 5-4-5M8 16l-5 4 5 4m24-8 5 4-5 4"/><circle cx="20" cy="20" r="6"/></symbol>
+ <symbol id="rotate" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 .8 8M3 3v6h6"/></symbol>
+ <symbol id="switch" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></symbol>
+ <symbol id="screen" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+</svg>
+<main id="ground" aria-label="星潮試煉 3D 操作場"></main>
+<div class="vignette"></div>
+<header>
+ <nav aria-label="角色">
+   <a class="button" href="../" title="返回角色目錄" aria-label="返回角色目錄"><svg><use href="#back"/></svg></a>
+   <button id="swap" title="切換角色（Q）" aria-label="切換角色">
+    <img id="face" width="44" height="44" alt="">
+    <span><b id="who">GPT</b><small id="state">待機</small></span>
+    <svg><use href="#switch"/></svg>
+   </button>
+ </nav>
+ <section id="goal" aria-label="試煉進度">
+   <p id="mission">點亮星晶 <b id="score" aria-live="polite">0 / 6</b></p>
+   <div id="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ </section>
+ <nav aria-label="試玩設定">
+  <button id="soundBtn" class="button" title="音效" aria-pressed="false" aria-label="音效"><svg><use href="#mute"/></svg></button>
+  <button id="viewBtn" class="button" title="切換鏡頭（V）" aria-label="切換鏡頭"><svg><use href="#camera"/></svg></button>
+  <button id="guide" class="button" title="操作說明" aria-label="操作說明"><svg><use href="#help"/></svg></button>
+  <button id="hold" class="button" title="暫停（Esc）" aria-label="暫停"><svg><use href="#pause"/></svg></button>
+ </nav>
+</header>
+<div id="aim" hidden aria-hidden="true"><i></i></div>
+<div id="alert" role="status" hidden></div>
+<div id="hint" class="keys">
+ <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移動</span></div>
+ <div><kbd>Shift</kbd><span>跑步</span></div>
+ <div><svg><use href="#camera"/></svg><span>拖曳轉視角</span></div>
+</div>
+<div id="joy" role="group" aria-label="移動搖桿，推到底跑步"><svg><use href="#move"/></svg><span></span></div>
+<div id="moves">
+ <button data-act="attack" aria-label="攻擊" title="攻擊（J 或滑鼠左鍵）"><svg><use href="#spark"/></svg><span>攻擊</span><kbd>J</kbd></button>
+ <button data-act="jump" aria-label="跳躍" title="跳躍（空白鍵）"><svg><use href="#jump"/></svg><span>跳躍</span><kbd>Space</kbd></button>
+ <button data-act="dash" aria-label="衝刺" title="衝刺（E）"><svg><use href="#dash"/></svg><span>衝刺</span><kbd>E</kbd></button>
+ <button data-act="crouch" aria-label="蹲下" title="蹲下（C）" aria-pressed="false"><svg><use href="#crouch"/></svg><span>蹲下</span><kbd>C</kbd></button>
+</div>
+<div id="won" hidden><div><b>星晶全亮</b><span>可以繼續自由練習</span></div><button id="again">再玩一次</button></div>
+<dialog id="menu" aria-labelledby="menuTitle">
+ <h2 id="menuTitle">星潮試煉</h2>
+ <p id="intro">行近金色星晶，見到瞄準圈就可以攻擊。點亮全部六枚星晶，或者自由練習動作。</p>
+ <div class="keys sheet">
+  <div><strong>行路</strong><span>W A S D / 方向鍵</span></div>
+  <div><strong>跑步</strong><span>按住 Shift 移動</span></div>
+  <div><strong>攻擊</strong><span>J / 滑鼠左鍵，按住連擊</span></div>
+  <div><strong>跳躍</strong><span>Space 空白鍵</span></div>
+  <div><strong>蹲低 / 站起</strong><span>C</span></div>
+  <div><strong>衝刺</strong><span>E</span></div>
+  <div><strong>鏡頭</strong><span>拖曳旋轉，滾輪縮放，V 換角度</span></div>
+  <div><strong>切換角色</strong><span>Q</span></div>
+ </div>
+ <div class="mobileInfo">
+  <p>左手推搖桿移動，推盡就會跑。右手拖動畫面轉鏡頭，雙指縮放。撳左上角人像可以切換角色。</p>
+  <p>按住攻擊會連擊。撳一下蹲低，再撳一次站起。跳上石台要喺台邊起跳。</p>
+ </div>
+ <div class="menutools">
+   <button id="restart"><svg><use href="#rotate"/></svg>重新開始</button>
+   <button id="full"><svg><use href="#screen"/></svg>全螢幕</button>
+   <a id="viewer" href="../luna/">3D 預覽</a>
+ </div>
+ <button id="resume">繼續試玩</button>
+ <small>即時畫面使用 <a href="app/Three-LICENSE.txt" rel="noopener" target="_blank">Three.js</a> · <a href="../">返回目錄</a></small>
+</dialog>
+<section id="loading" role="status">
+ <div class="loadCard">
+  <svg><use href="#spark"/></svg>
+  <h1>星潮試煉</h1><small>CELESTIAL TIDE</small>
+  <progress id="meter" value="0" max="100" aria-label="載入進度"></progress><p id="status">準備試煉場…</p>
+  <button id="retry" hidden>重新載入</button>
+  <a href="../">返回目錄</a>
+ </div>
+</section>
+<noscript>請開啟 JavaScript 試玩。</noscript>
+</body>
+</html>
