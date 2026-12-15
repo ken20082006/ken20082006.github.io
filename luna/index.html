@@ -3,127 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1b172d">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="銀紫龍姬 Luna 的角色圖集、360° 環繞與細節近鏡，亦可以即時旋轉 3D 模型、切換表情及欣賞待機動作。">
-  <meta name="theme-color" content="#211b36">
   <meta name="referrer" content="no-referrer">
+  <title>Luna · 銀紫龍姬 ｜ GPT 娘 3D</title>
+  <meta name="description" content="旋轉 Luna 嘅 3D 模型，配搭龍翼、龍角同飾物，試唔同動作同表情。">
   <meta property="og:title" content="Luna · 銀紫龍姬">
-  <meta property="og:type" content="website">
-  <meta property="og:description" content="GPT 娘 · 即時 3D、角色圖集、360° 環繞與細節近鏡">
   <link rel="canonical" href="https://ken20082006.github.io/luna/">
   <meta property="og:url" content="https://ken20082006.github.io/luna/">
-  <meta property="og:image" content="https://ken20082006.github.io/luna/art/cover.jpg">
-  <meta property="og:image:alt" content="銀紫龍姬 Luna 全身造型">
-  <meta property="og:image:width" content="800"><meta property="og:image:height" content="1200">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Luna · 銀紫龍姬 ｜ GPT 娘</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23221c3b'/%3E%3Cpath fill='%23eadcfa' d='M20 3Q21 18 36 20Q21 21 20 37Q18 21 4 20Q18 18 20 3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="app/exhibit.css?v=63da9262d86e">
-  <script defer src="app/exhibit.js?v=63da9262d86e"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="GPT 娘 3D 角色 ｜ 動作、配件同表情自由配搭">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle fill='%23221c3b' cx='22' cy='22' r='22'/%3E%3Cpath fill='%23eadcfa' d='M22 3Q23 20 38 22Q23 23 22 41Q21 23 6 22Q21 20 22 3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app/luna.css?v=f83ccc312f74">
+  <link rel="preload" as="fetch" href="app/luna.bin?v=76fbbbef4ee03c" crossorigin="anonymous">
+  <script defer src="app/luna.js?v=f83ccc312f74"></script>
 </head>
 <body>
-<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
-  <symbol id="star" viewBox="0 0 44 44"><path d="M22 0Q23 20 37 22Q23 23 22 44Q21 23 7 22Q21 20 22 0" fill="currentColor"/></symbol>
-  <symbol id="moon" viewBox="0 0 52 52">
+<svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol stroke-width="1" id="moon" viewBox="0 0 52 52">
    <path d="M44 32A19.5 19.5 0 1 1 21.2 6.6C6.7 15.3 15.9 42.4 44 32Z" fill="none" stroke="currentColor" stroke-width="1.35"/>
    <path d="M31 2Q31.9 16 42 17Q31.9 18 31 32Q30.1 18 20 17Q30.1 16 31 2" fill="currentColor"/>
    <path d="M44.5 18Q45 24 49 24.5Q45 25 44.5 31Q44 25 40 24.5Q44 24 44.5 18" fill="currentColor"/>
    <ellipse cx="25" cy="26" rx="27" ry="8" transform="rotate(-38 25 26)" fill="none" stroke="currentColor" stroke-width=".72"/>
-  </symbol>
-  <symbol id="next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
-  <symbol id="open" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
-</defs></svg>
-<main id="atelier" data-mode="gallery">
-  <div class="stage" id="stage">
-    <div class="exposure" id="gallery">
-      <img id="still" alt="Luna 全身立繪鏡位渲染" draggable="false" fetchpriority="high">
-      <div class="step">
-       <button type="button" class="circle" id="prev" aria-label="上一張"><svg class="ico reverse"><use href="#next"/></svg></button>
-       <span id="order">01　/　14</span>
-       <button type="button" class="circle" id="nextBtn" aria-label="下一張"><svg class="ico"><use href="#next"/></svg></button>
+  </symbol><symbol id="ico-info" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 16v-5h-1m1-3v.35"/></symbol><symbol id="ico-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.3.1l2.5-2.55a4.72 4.72 0 0 0-6.7-6.68l-1.55 1.55M14 11a5 5 0 0 0-7.3-.1l-2.5 2.55a4.72 4.72 0 0 0 6.7 6.68l1.55-1.55"/></symbol><symbol id="ico-expand" viewBox="0 0 24 24"><path d="M3.7 9V4H9m6 0h5.3v5m0 6v5H15M9 20H3.7v-5"/></symbol><symbol id="ico-collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol><symbol id="ico-camera" viewBox="0 0 24 24"><path d="M5 6.5h2L9 4h6l2 2.5h2A2.5 2.5 0 0 1 21.5 9v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V9A2.5 2.5 0 0 1 5 6.5M16 12.5a4 4 0 1 0-8 0 4 4 0 0 0 8 0"/></symbol><symbol id="ico-light" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 3.5v17M12 8l3.5-3.5M12 13l6.5-6.5M12 18l8.5-8.5M15 20l5.5-5.5"/></symbol><symbol id="ico-down" viewBox="0 0 24 24"><path d="m6.5 9.3 5.5 5.5 5.5-5.5"/></symbol><symbol id="ico-orbit" viewBox="0 0 24 24"><path d="M6 8C-2 11 2 17 12 17s14-6 6-9m-3.5 5.5L18 16l-2.1 3.6M12 3q.2 4.5 3.5 5Q12 9 12 13 11.4 9 8 8q3.6-.5 4-5Z"/></symbol><symbol id="ico-target" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M2 12h4m12 0h4M12 2v4m0 12v4m1.5-10a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></symbol><symbol id="ico-return" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol><symbol id="ico-spark" viewBox="0 0 24 24"><path d="M12 2q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10Zm7 0v5m-2.5-2.5h5"/></symbol><symbol id="ico-undo" viewBox="0 0 24 24"><path d="M4 5v5h5m-4.7 0a8.1 8.1 0 1 1 .9 6.1"/></symbol><symbol id="ico-action" viewBox="0 0 24 24"><path d="M14 4.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0M3 7l5 3 4-.3 4 .3 5-3m-9 3v4l-4.6 7m4.6-7 4.6 7"/></symbol><symbol id="ico-ornament" viewBox="0 0 24 24"><path d="m2.5 8.5 4-5h11l4 5L12 21 2.5 8.5h19M12 21 8.1 8.5l3.9-5 3.9 5L12 21Z"/></symbol><symbol id="ico-face" viewBox="0 0 24 24"><path d="M4.5 12V9a7.5 7 0 0 1 15 0v3q0 6-7.5 9-7.5-3-7.5-9ZM8 10l1.3.5m6.7-.5-1.3.5M10 15q2 1.6 4 0"/></symbol><symbol id="ico-loop" viewBox="0 0 24 24"><path d="M5 7h12l-3-3m3 3-3 3M3 13v-3a3 3 0 0 1 3-3m13 10H7l3 3m-3-3 3-3m11-3v3a3 3 0 0 1-3 3"/></symbol><symbol id="ico-play" viewBox="0 0 24 24"><path d="M7.5 4.5v15L20 12Z"/></symbol><symbol id="ico-pause" viewBox="0 0 24 24"><path d="M7.5 5h2.35v14H7.5Zm6.65 0h2.35v14h-2.35Z"/></symbol><symbol id="ico-rewind" viewBox="0 0 24 24"><path d="M5 6v12M19 5.5v13L9 12z"/></symbol><symbol id="ico-aperture" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4M12 7l4.5 5-4.5 5-4.5-5z"/></symbol><symbol id="ico-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="ico-idle" viewBox="0 0 24 24"><path d="M18.4 17.9A9 9 0 0 1 8.3 3.6 8.75 8.75 0 1 0 18.4 17.9ZM16 3q.7 4.4 4 5-3.6.5-4 5-.5-4.5-4-5 3.5-.5 4-5Z"/></symbol><symbol id="ico-hello" viewBox="0 0 24 24"><path d="M8 12 5.8 7.3C5 5.6 7.3 4.8 8 6l2.6 4.3L8.4 5c-.7-1.8 1.8-2.4 2.4-1l2.1 5-1.1-4c-.5-1.7 1.9-2.2 2.5-.3l2 6.4.2-3.5c.1-1.6 2.4-1.6 2.5.3l.4 5.4C20 22 10 24 6 17.6l-2.2-4c-1-2.2 1.3-3.1 2.3-1.8l1.9 2.4M2 8q-.3-3 2-4m17 13q-.6 3-3 4"/></symbol><symbol id="ico-bow" viewBox="0 0 24 24"><path d="M14.5 5.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M3.5 18l2.2-5.7a3 3 0 0 1 3-1.8l6.3 1.3 4.7 4.7-3.3 3.3-5.9-2.5L7 20m9-6-4 2.5"/></symbol><symbol id="ico-bloom" viewBox="0 0 24 24"><path d="M12 19Q3 14 12 3q9 11 0 16ZM12 19Q2 19 2 9q4 0 6 3m4 7q10 0 10-10-4 0-6 3M7 21h10"/></symbol><symbol id="ico-flight" viewBox="0 0 24 24"><path d="M12 17Q10 7 2 4q-.4 10 5 11-.2 3.4 5 5 5.2-1.6 5-5 5.4-1 5-11-8 3-10 13ZM6 11l3 3m9-3-3 3"/></symbol><symbol id="ico-whisper" viewBox="0 0 24 24"><path d="M20 13q-3 6-10 4.6L5 21l.4-5.4C.2 11.3 3 3 12 3q11 0 8 10ZM8 10v1m4-3v5m4-4v3"/></symbol><symbol id="ico-stargaze" viewBox="0 0 24 24"><path d="M15 2q.6 6.3 5.5 7Q15.6 9.5 15 16q-.6-6.5-5.5-7Q14.4 8.3 15 2ZM4 16l4-4m-4 8 7.3-7.3M9 20l3.1-3.1"/></symbol><symbol id="ico-breeze" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M6 12h12a2.6 2.6 0 1 1-2.6 2.6M2 15h7a3 3 0 1 1-3 3"/></symbol></defs></svg>
+<main id="stage" aria-label="Luna 互動 3D">
+  <section id="studio" aria-label="模型預覽">
+    <div class="aura" aria-hidden="true"><i></i></div>
+    <div class="sky" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="#e6d5ff"><path opacity="0.34" d="M3 495q.2 3.5 3 4-2.8.5-3 4-.2-3.5-3-4 2.8-.5 3-4"/><circle cx="67" cy="287" r="1.0" opacity="0.57"/><circle cx="507" cy="641" r="0.5" opacity="0.29"/><circle cx="377" cy="582" r="0.4" opacity="0.15"/><circle cx="222" cy="857" r="1.1" opacity="0.28"/><circle cx="92" cy="667" r="0.6" opacity="0.45"/><circle cx="991" cy="520" r="0.6" opacity="0.32"/><circle cx="124" cy="303" r="1.0" opacity="0.26"/><circle cx="953" cy="340" r="0.5" opacity="0.48"/><circle cx="98" cy="301" r="0.5" opacity="0.15"/><circle cx="764" cy="588" r="0.5" opacity="0.41"/><circle cx="204" cy="376" r="0.9" opacity="0.44"/><circle cx="203" cy="862" r="0.7" opacity="0.49"/><path opacity="0.21" d="M657 648q.2 3.5 3 4-2.8.5-3 4-.2-3.5-3-4 2.8-.5 3-4"/><circle cx="679" cy="176" r="0.9" opacity="0.39"/><circle cx="607" cy="860" r="0.5" opacity="0.55"/><circle cx="683" cy="220" r="0.6" opacity="0.15"/><circle cx="933" cy="648" r="0.8" opacity="0.60"/><circle cx="112" cy="703" r="0.5" opacity="0.21"/><circle cx="731" cy="797" r="0.7" opacity="0.35"/><circle cx="57" cy="310" r="1.0" opacity="0.59"/><circle cx="694" cy="974" r="1.2" opacity="0.38"/><circle cx="265" cy="389" r="0.8" opacity="0.24"/><circle cx="444" cy="176" r="1.2" opacity="0.54"/><circle cx="99" cy="753" r="0.5" opacity="0.28"/><circle cx="268" cy="976" r="0.6" opacity="0.34"/><path opacity="0.38" d="M61 478q.2 3.5 3 4-2.8.5-3 4-.2-3.5-3-4 2.8-.5 3-4"/><circle cx="263" cy="838" r="0.6" opacity="0.18"/><circle cx="428" cy="66" r="0.7" opacity="0.49"/><circle cx="8" cy="897" r="0.4" opacity="0.57"/><circle cx="606" cy="864" r="0.5" opacity="0.49"/><circle cx="527" cy="772" r="1.1" opacity="0.38"/><circle cx="263" cy="823" r="1.1" opacity="0.49"/><circle cx="900" cy="773" r="1.0" opacity="0.29"/><circle cx="690" cy="44" r="0.4" opacity="0.40"/><circle cx="142" cy="192" r="0.5" opacity="0.52"/><circle cx="383" cy="474" r="1.2" opacity="0.62"/><circle cx="452" cy="409" r="0.9" opacity="0.30"/><circle cx="113" cy="972" r="1.0" opacity="0.42"/><path opacity="0.52" d="M439 352q.2 3.5 3 4-2.8.5-3 4-.2-3.5-3-4 2.8-.5 3-4"/><circle cx="665" cy="929" r="0.9" opacity="0.26"/><circle cx="865" cy="260" r="1.2" opacity="0.48"/><circle cx="143" cy="614" r="0.8" opacity="0.26"/><circle cx="716" cy="249" r="0.7" opacity="0.24"/><circle cx="516" cy="609" r="1.0" opacity="0.28"/><circle cx="776" cy="502" r="1.0" opacity="0.48"/><circle cx="970" cy="738" r="0.4" opacity="0.56"/><circle cx="217" cy="180" r="0.6" opacity="0.16"/><circle cx="309" cy="161" r="1.2" opacity="0.31"/><circle cx="89" cy="306" r="1.2" opacity="0.40"/><circle cx="172" cy="194" r="1.1" opacity="0.17"/><circle cx="711" cy="990" r="1.2" opacity="0.41"/><path opacity="0.62" d="M615 644q.2 3.5 3 4-2.8.5-3 4-.2-3.5-3-4 2.8-.5 3-4"/><circle cx="364" cy="1" r="0.4" opacity="0.20"/><circle cx="835" cy="176" r="0.4" opacity="0.57"/><circle cx="317" cy="633" r="1.1" opacity="0.27"/><circle cx="2" cy="968" r="0.6" opacity="0.29"/><circle cx="940" cy="324" r="1.2" opacity="0.56"/><circle cx="751" cy="396" r="1.2" opacity="0.58"/><circle cx="770" cy="266" r="0.9" opacity="0.34"/><circle cx="870" cy="433" r="0.8" opacity="0.59"/><circle cx="300" cy="204" r="0.4" opacity="0.43"/><circle cx="115" cy="909" r="1.2" opacity="0.49"/><circle cx="561" cy="376" r="0.7" opacity="0.25"/><circle cx="193" cy="855" r="0.5" opacity="0.24"/><path opacity="0.28" d="M629 303q.2 3.5 3 4-2.8.5-3 4-.2-3.5-3-4 2.8-.5 3-4"/><circle cx="504" cy="932" r="1.0" opacity="0.19"/><circle cx="788" cy="816" r="1.0" opacity="0.63"/><circle cx="452" cy="404" r="1.1" opacity="0.30"/><circle cx="740" cy="966" r="1.2" opacity="0.52"/><circle cx="466" cy="199" r="0.9" opacity="0.36"/><circle cx="375" cy="171" r="0.4" opacity="0.56"/><circle cx="716" cy="891" r="1.0" opacity="0.58"/><circle cx="657" cy="177" r="0.6" opacity="0.22"/><circle cx="487" cy="643" r="1.2" opacity="0.29"/><circle cx="119" cy="728" r="1.0" opacity="0.45"/><circle cx="755" cy="281" r="0.5" opacity="0.54"/><circle cx="872" cy="126" r="1.2" opacity="0.62"/><path opacity="0.34" d="M595 438q.2 3.5 3 4-2.8.5-3 4-.2-3.5-3-4 2.8-.5 3-4"/><circle cx="960" cy="546" r="0.4" opacity="0.33"/><circle cx="675" cy="543" r="0.8" opacity="0.44"/><circle cx="912" cy="387" r="1.2" opacity="0.42"/><circle cx="370" cy="404" r="1.1" opacity="0.31"/><circle cx="276" cy="561" r="0.7" opacity="0.33"/><circle cx="886" cy="605" r="1.0" opacity="0.28"/><circle cx="350" cy="214" r="0.8" opacity="0.57"/><circle cx="153" cy="277" r="0.7" opacity="0.48"/><circle cx="992" cy="590" r="0.6" opacity="0.47"/><circle cx="165" cy="600" r="1.3" opacity="0.45"/><circle cx="927" cy="198" r="1.1" opacity="0.59"/><circle cx="765" cy="713" r="1.0" opacity="0.53"/><path opacity="0.18" d="M934 938q.2 3.5 3 4-2.8.5-3 4-.2-3.5-3-4 2.8-.5 3-4"/><circle cx="149" cy="83" r="1.1" opacity="0.48"/><circle cx="35" cy="200" r="0.4" opacity="0.44"/><circle cx="637" cy="619" r="0.4" opacity="0.51"/><circle cx="924" cy="706" r="0.4" opacity="0.21"/><circle cx="249" cy="633" r="1.3" opacity="0.54"/><circle cx="926" cy="691" r="1.1" opacity="0.22"/><circle cx="708" cy="27" r="1.0" opacity="0.44"/><circle cx="945" cy="76" r="0.8" opacity="0.44"/><circle cx="845" cy="829" r="0.6" opacity="0.42"/><circle cx="561" cy="339" r="1.3" opacity="0.59"/><circle cx="171" cy="155" r="0.6" opacity="0.19"/><circle cx="865" cy="762" r="1.2" opacity="0.24"/><path opacity="0.39" d="M92 605q.2 3.5 3 4-2.8.5-3 4-.2-3.5-3-4 2.8-.5 3-4"/></svg></div>
+    <div class="brand">
+      <svg class="seal" aria-hidden="true"><use href="#moon"/></svg>
+      <div><h1>LUNA</h1><span>銀紫龍姬</span></div>
+    </div>
+    <div id="space"></div>
+    <div id="loading">
+      <svg class="emblem" aria-hidden="true"><use href="#moon"/></svg>
+      <span id="loadtext" role="status">準備 3D 模型</span>
+      <progress id="loadbar" max="100" value="0" aria-label="模型載入進度"></progress>
+      <button id="retry" hidden>重新載入</button>
+    </div>
+    <div class="utilities">
+      <button class="round" id="about" aria-label="作品資料同操作說明" title="作品資料同操作說明"><svg class="icon info" aria-hidden="true"><use href="#ico-info"/></svg></button>
+      <button class="round" id="share" aria-label="複製目前配搭連結" title="複製目前配搭連結"><svg class="icon link" aria-hidden="true"><use href="#ico-link"/></svg></button>
+      <button class="round" id="focus" aria-label="專注模式" aria-pressed="false" title="隱藏控制面板"><svg class="icon expand" aria-hidden="true"><use href="#ico-expand"/></svg><svg class="icon collapse" aria-hidden="true"><use href="#ico-collapse"/></svg></button>
+    </div>
+    <div class="camera-base" id="cameras">
+      <div class="lens">
+        <label class="picker" title="切換鏡頭"><svg class="icon camera" aria-hidden="true"><use href="#ico-camera"/></svg><span id="viewText">全身</span><svg class="icon down" aria-hidden="true"><use href="#ico-down"/></svg>
+          <select id="view" aria-label="鏡頭"></select>
+        </label>
+        <span class="divider"></span>
+        <label class="picker" title="切換材質"><svg class="icon light" aria-hidden="true"><use href="#ico-light"/></svg><span id="materialText">月光</span><svg class="icon down" aria-hidden="true"><use href="#ico-down"/></svg>
+          <select id="material" aria-label="材質">
+            <option value="0">月光</option><option value="1">原色</option>
+            <option value="2">白模</option><option value="3">線框</option>
+          </select>
+        </label>
+        <span class="divider"></span>
+        <button id="spin" aria-pressed="false" title="自動旋轉鏡頭"><svg class="icon orbit" aria-hidden="true"><use href="#ico-orbit"/></svg><span>自轉</span></button>
+        <button id="home" aria-label="重設鏡頭" title="重設鏡頭"><svg class="icon target" aria-hidden="true"><use href="#ico-target"/></svg></button>
       </div>
-      <a class="circle open" id="full" href="art/Luna-Portrait.webp" target="_blank" rel="noopener" aria-label="另開大圖" title="另開大圖"><svg class="ico"><use href="#open"/></svg></a>
     </div>
-
-    <div class="exposure" id="movie" hidden>
-     <div id="orbitCanvas">
-       <video id="spin" muted loop playsinline preload="none" disablepictureinpicture aria-label="360° 環繞"></video>
-       <button id="fullscreenExit" hidden type="button">退出全螢幕</button>
-       <div id="movie-error" role="status" hidden>未能播放影片。<a id="movieFile" target="_blank" rel="noopener">另開影片</a></div>
-     </div>
-    </div>
-    <div class="exposure" id="live" hidden>
-      <div id="space"></div>
-      <div id="status" role="status">載入模型中…</div>
-    </div>
-  </div>
-  <aside>
-    <header>
-      <span class="maker"><svg aria-hidden="true"><use href="#moon"/></svg>GPT 娘</span>
-      <button id="resources" type="button" aria-haspopup="dialog"><span class="orb" aria-hidden="true">i</span>作品資料</button>
+    <button class="back" id="whole" hidden><svg class="icon return" aria-hidden="true"><use href="#ico-return"/></svg> 全身</button>
+    <div id="notice" role="status" hidden></div>
+  </section>
+  <aside id="desk" aria-label="角色控制">
+    <header class="panel-head">
+      <div><span class="spark"><svg class="icon spark" aria-hidden="true"><use href="#ico-spark"/></svg></span><span>GPT 娘</span><small>3D</small></div>
+      <button id="reset" title="還原動作、配件、表情同鏡頭"><svg class="icon undo" aria-hidden="true"><use href="#ico-undo"/></svg>還原全部</button>
     </header>
-    <div class="folio">
-      <div class="title">
-       <h1>LUNA</h1>
-       <div class="subtitle"><svg><use href="#star"/></svg>銀紫龍姬<svg><use href="#star"/></svg></div>
-      </div>
-
-      <nav aria-label="瀏覽方式">
-       <button type="button" data-mode="gallery" aria-pressed="true">圖集</button>
-       <button type="button" data-mode="movie" aria-pressed="false">360° 環繞</button>
-       <button type="button" data-mode="closeups" aria-pressed="false">細節近鏡</button>
-       <button type="button" data-mode="live" aria-pressed="false">即時 3D</button>
-      </nav>
-      <section id="gallery-panel">
-        <div class="row"><strong id="caption" aria-live="polite">全身</strong><span id="method">Blender Cycles</span></div>
-        <div id="features" class="strip" role="group" aria-label="全身及細節"></div>
-        <div class="row"><strong>六個角度</strong><a href="art/Six.webp?v=63da9262d86e" target="_blank" rel="noopener">睇六視圖<svg class="ico"><use href="#open"/></svg></a></div>
-        <div id="takes" class="strip" role="group" aria-label="正交視角"></div>
-      </section>
-
-      <section id="movie-panel" hidden>
-        <div class="row"><h2 id="filmTitle">環繞一周</h2><span id="length"></span></div>
-        <p id="filmHint"></p>
-        <div class="playbar">
-          <button id="playFilm" aria-pressed="false"><i aria-hidden="true"></i><span id="verb">播放</span></button>
-          <span id="elapsed">0°</span>
-          <button id="large"><svg class="ico"><use href="#open"/></svg>全螢幕</button>
-        </div>
-        <input type="range" min="0" max="479" value="0" step="1" id="phase" aria-label="旋轉角度">
-        <div class="choices" role="group" aria-label="跳到角度或部位" id="seek"></div>
-      </section>
-      <section id="live-panel" hidden>
-        <div class="row"><strong>即時 3D</strong><button id="home">重設鏡頭</button></div>
-        <p class="hint" id="tips">拖動旋轉，滾輪縮放，右鍵平移。雙擊重設鏡頭。</p>
-        <fieldset id="inputs" disabled>
-         <label>鏡頭<select id="view"></select></label>
-         <label>姿勢<select id="action"><option value="portrait">雙手輕疊</option><option value="idle">待機循環</option><option value="rest">展臂</option></select></label>
-         <label>表情<select id="face"></select></label>
-         <label>材質<select id="finish"><option value="0">月光</option><option value="1">原材質</option><option value="2">白模</option><option value="3">網格</option></select></label>
-         <label>部件<select id="pieces"></select></label>
-         <button id="restore">還原全部</button>
-        </fieldset>
-        <div class="links" id="boot-links">
-          <button id="pause" hidden>暫停待機</button>
-          <button id="heelShot" disabled>高跟鞋近鏡</button>
-          <button id="soleShot" hidden>鞋底</button>
-          <button id="pairShot" hidden>一對鞋</button>
-          <a id="shoeSheet" href="art/BootSix.webp?v=63da9262d86e" hidden target="_blank" rel="noopener">六視圖 ↗</a>
-          <span id="loadSize">首次載入約 13.9 MB</span>
-        </div>
-      </section>
-
+    <div class="phone-head"><div class="tools" role="tablist" aria-label="角色設定">
+      <button role="tab" id="tab-act" aria-controls="act" aria-selected="true"><svg class="icon action" aria-hidden="true"><use href="#ico-action"/></svg>動作</button>
+      <button role="tab" id="tab-parts" aria-controls="parts" aria-selected="false" tabindex="-1"><svg class="icon ornament" aria-hidden="true"><use href="#ico-ornament"/></svg>配件</button>
+      <button role="tab" id="tab-face" aria-controls="face" aria-selected="false" tabindex="-1"><svg class="icon face" aria-hidden="true"><use href="#ico-face"/></svg>表情</button>
     </div>
-    <footer><span>VIOLET MOON</span><svg aria-hidden="true"><use href="#star"/></svg><span>3D CHARACTER</span></footer>
+      <button id="resetPhone" title="還原全部" aria-label="還原全部"><svg class="icon undo" aria-hidden="true"><use href="#ico-undo"/></svg></button>
+    </div>
+    <div class="scroll" id="scroller">
+      <section class="tab" id="act" role="tabpanel" aria-labelledby="tab-act">
+        <div class="section-title"><h2>動態動作</h2><i></i><button class="loop" id="sequence" aria-pressed="false" title="按一下依次播放全部動作"><svg class="icon loop" aria-hidden="true"><use href="#ico-loop"/></svg> <span>單段循環</span></button></div>
+        <div id="motions" class="grid" aria-label="動態動作"></div>
+        <div class="section-title"><h2>定格姿勢</h2><i></i></div>
+        <div id="poses" class="grid three" aria-label="定格姿勢"></div>
+      </section>
+      <section class="tab" id="parts" role="tabpanel" aria-labelledby="tab-parts" hidden>
+        <div class="bulk">
+          <span id="count" role="status"></span>
+          <button id="onAll">全部顯示</button><em></em><button id="offAll">全部隱藏</button>
+        </div>
+        <div id="switches"></div>
+      </section>
+      <section class="tab" id="face" role="tabpanel" aria-labelledby="tab-face" hidden>
+        <div class="section-title"><h2>表情</h2><i></i></div>
+        <div id="expressions" class="grid three"></div>
+        <div class="section-title"><h2>視線</h2><i></i></div>
+        <div id="gaze" class="grid four"></div>
+        <div class="section-title"><h2>口型</h2><i></i></div>
+        <div id="vowels" class="grid five"></div>
+        <p class="hint">揀「跟隨動作」就會用返動作入面嘅眨眼、視線同口型。</p>
+      </section>
+    </div>
+    <footer class="playback" id="playback">
+      <div id="track">
+        <button class="play" id="toggle" title="暫停" aria-label="暫停"><svg class="icon play" aria-hidden="true"><use href="#ico-play"/></svg><svg class="icon pause" aria-hidden="true"><use href="#ico-pause"/></svg></button>
+        <div class="trackbody">
+          <div class="now"><strong id="now"></strong><span><b id="elapsed">0.0</b> / <b id="duration">8.0</b> s</span></div>
+          <input type="range" id="seek" aria-label="動作時間" step="0.001" min="0" max="8" value="0">
+        </div>
+        <button id="replay" title="由頭播放" aria-label="由頭播放"><svg class="icon rewind" aria-hidden="true"><use href="#ico-rewind"/></svg></button>
+        <label class="rate" title="播放速度"><span id="rateText">1×</span><svg class="icon down" aria-hidden="true"><use href="#ico-down"/></svg>
+          <select id="rate" aria-label="播放速度">
+           <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+           <option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+          </select>
+        </label>
+      </div>
+      <div id="still" hidden><svg class="icon aperture" aria-hidden="true"><use href="#ico-aperture"/></svg><strong id="poseName"></strong><button id="resume"><svg class="icon play" aria-hidden="true"><use href="#ico-play"/></svg> 播放上個動作</button></div>
+    </footer>
   </aside>
 </main>
-<dialog id="about" aria-labelledby="infoTitle">
- <form method="dialog"><button aria-label="關閉" class="circle">×</button></form>
- <h2 id="infoTitle">Luna · 銀紫龍姬</h2>
- <p>一個以 GPT 娘為靈感嘅非官方 3D 角色作品。銀白長髮下藏住一對龍翼，銀龍刺繡由腰間一直延伸到裙襬。</p>
- <p>「即時 3D」可以轉動模型、試表情同睇待機動作。首次載入約 13.9 MB，需要支援 WebGL 2。</p>
- <p class="notes">角色以 Blender 製作。面部改自 <a href="https://vroid.pixiv.help/hc/en-us/articles/4402394424089-VRoidPreset-A-Z" target="_blank" rel="noopener noreferrer">pixiv VRoid Studio AvatarSample B</a>，手臂同手掌改自 MakeHuman hm08。互動預覽採用 <a href="app/Three-LICENSE.txt" target="_blank" rel="noopener">Three.js</a>。</p>
- <button id="shareLink" type="button">複製呢個畫面嘅連結</button>
- <input id="packedLink" aria-label="畫面連結" readonly hidden>
+<dialog id="info" aria-labelledby="infoHeading">
+  <button class="round close" id="close" aria-label="關閉"><svg class="icon x" aria-hidden="true"><use href="#ico-x"/></svg></button>
+  <svg class="seal" aria-hidden="true"><use href="#moon"/></svg>
+  <h2 id="infoHeading">Luna · 銀紫龍姬</h2>
+  <p>拖動模型可以轉角度，用滾輪或雙指縮放，按右鍵拖動或用雙指平移。連按兩下模型就可以重設鏡頭。</p>
+  <p>用鍵盤揀中模型後，方向鍵旋轉，＋／－ 縮放，空白鍵播放或暫停。按 Esc 可以離開專注模式。</p>
+  <p>配件開關可以自由組合，主裙同鞋身會保留。連結會記住配件、動作、表情、材質同預設鏡頭。</p>
+  <p class="note">角色以 Blender 製作。面部改自 <a href="https://vroid.pixiv.help/hc/en-us/articles/4402394424089-VRoidPreset-A-Z" target="_blank" rel="noopener noreferrer">pixiv VRoid Studio AvatarSample B</a>，手臂同手掌改自 MakeHuman hm08。互動預覽採用 <a href="app/Three-LICENSE.txt" target="_blank" rel="noopener">Three.js</a>。</p>
 </dialog>
-</body></html>
+<dialog id="manual"><h2>目前配搭連結</h2><input type="text" readonly aria-label="目前配搭連結" id="copyUrl"><button id="closeManual">關閉</button></dialog>
+<noscript>請開啟 JavaScript 查看 Luna 3D。</noscript>
+</body>
+</html>
