@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111934">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20V5h6v15m4 0V9h6v11' stroke='%23c6edff' fill='%23413c6c' stroke-width='1.5'/%3E%3C/svg%3E">
+<title>身高對比 ｜ GPT 與 DeepSeek</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#111832;color:#f7f6ff;font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;overflow:hidden;color-scheme:dark}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0}
+a:focus-visible,button:focus-visible{outline:2px solid #a0ede8;outline-offset:2px}
+header,footer{display:flex;justify-content:space-between;align-items:center;z-index:3}
+header{background:#10152b;padding:calc(11px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-left)) 11px;border-bottom:1px solid #999fd329}
+header>*{min-width:76px;text-align:center}
+header button,header a{display:flex;align-items:center;gap:8px;justify-content:center;padding:9px 10px;color:#dde4fa;font-size:14px;border-radius:25px}
+header button:hover,header a:hover{background:#ffffff17}
+h1{font-size:16px;letter-spacing:.16em;font-weight:580;margin:0}
+svg{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+main{flex:1;position:relative;min-height:120px;isolation:isolate;overflow:hidden}
+.pane{position:absolute;inset:0 50% 0 0;background:radial-gradient(ellipse at 50% 43%,#726aab,#403c6c 53%,#211d3d 91%);color:#f1e2ff}
+.pane+ .pane{inset:0 0 0 50%;background:radial-gradient(ellipse at 50% 43%,#407798,#204862 56%,#0f263e 93%);color:#c4fcfb;border-left:1px solid #f6f7ff29}
+.pane a{display:flex;align-items:baseline;justify-content:center;gap:12px;position:relative;z-index:3;width:fit-content;margin:14px auto 0;padding:4px 10px;line-height:1.2}
+.pane a:hover strong{text-decoration:underline;text-underline-offset:5px}
+.pane strong{font:normal clamp(20px,2vw,32px) Georgia,serif;letter-spacing:.045em;color:#fff}
+.pane span{font:500 16px/1.4 system-ui;letter-spacing:.05em}
+.pane a svg{align-self:center;width:16px}
+.pane b{position:absolute;left:50%;bottom:var(--floor,6%);width:47%;max-width:34vh;transform:translate(-50%,50%);height:26px;background:radial-gradient(ellipse,#020319b8,transparent 68%);opacity:.78}
+#stage{position:absolute;inset:65px 0 0;z-index:1;touch-action:none;cursor:grab;outline-offset:-4px}
+#stage:active{cursor:grabbing}canvas{display:block}
+#baseline{height:1px;position:absolute;bottom:var(--floor,6%);left:0;right:0;background:linear-gradient(90deg,transparent,#e8deff44 12%,#e8deff44 88%,transparent)}
+#load{position:absolute;inset:0;display:grid;place-content:center;z-index:5;text-align:center;gap:14px;color:#e9efff;background:#10183280}
+#load[hidden]{display:none}
+progress{accent-color:#ace6fc;width:216px;height:6px;max-width:68vw}
+footer{flex-direction:column;gap:9px;padding:12px 0 calc(13px + env(safe-area-inset-bottom));background:#10152b;border-top:1px solid #a5a5df26}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px}
+.options{display:flex;gap:2px;border:1px solid #acbbde40;background:#212942;border-radius:28px;padding:3px}
+footer button{font-weight:500;font-size:14px;min-height:38px;min-width:59px;padding:5px 14px;border-radius:22px;color:#e5eaf9}
+footer button[aria-pressed=true]{background:#d6e7fe;color:#182b50}
+footer button:hover:not([aria-pressed=true]){background:#ffffff13}
+#spin{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #acbbde40}
+small{color:#b1bfd9;font-size:12px;letter-spacing:.045em}
+@media(max-width:650px){
+header{padding:calc(6px + env(safe-area-inset-top)) 4px 6px}h1{font-size:15px}
+.pane a{display:grid;grid-template-columns:auto 16px;column-gap:5px;row-gap:4px;text-align:center;margin-top:19px}.pane span{grid-row:2;grid-column:1/-1;font-size:14px}
+#stage{top:89px}.controls{gap:7px;flex-wrap:wrap}
+footer button{padding:5px 8px;min-width:41px;font-size:13px}
+#spin{min-width:42px}#spin span{display:none}small{font-size:11px;letter-spacing:0}
+}
+@media(max-height:530px){header{padding:2px 9px}footer{padding:4px 0}small{display:none}
+.pane a{display:flex;margin-top:1px}.pane strong{font-size:16px}.pane span{font-size:12px}
+#stage{top:29px}footer button{min-height:32px}#spin{min-height:38px}}
+</style>
+</head>
+<body>
+<header><a href="../"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>目錄</a><h1>身高對比</h1><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></svg>重設</button></header>
+<main>
+<div class="pane"><a href="../luna/" aria-label="GPT 3D 預覽"><strong>GPT</strong><span>175 cm</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><b></b></div>
+<div class="pane"><a href="../feiyu/" aria-label="DeepSeek 3D 預覽"><strong>DeepSeek</strong><span>156 cm</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><b></b></div>
+<div id="baseline"></div><div id="stage" tabindex="0" aria-label="拖曳或用左右方向鍵，同時旋轉兩個角色"></div>
+<div id="load" role="status"><span>載入兩個角色</span><progress max="100" value="0"></progress></div>
+</main>
+<footer><div class="controls">
+<div class="options"><button data-angle="0" aria-pressed="true">正面</button><button data-angle="38">斜前</button><button data-angle="90">側面</button><button data-angle="180">背面</button></div>
+<div class="options"><button id="full" aria-pressed="true">全身</button><button id="face">面部</button></div>
+<button id="spin" aria-pressed="false" aria-label="同步自轉"><svg viewBox="0 0 24 24"><path d="M20 10c-1-6-16-6-18 1s14 8 20 3m-8-6 6 2 1-6"/></svg><span>自轉</span></button>
+</div><small>同一比例 · 由鞋底量到頭頂，唔計龍角、頭飾同頭髮</small></footer>
+<script src="pair.js?v=ac59a284a9a5" defer></script>
+</body></html>
