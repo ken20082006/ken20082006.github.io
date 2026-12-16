@@ -119,6 +119,16 @@ body:not(.guide) #guide-note{display:none}
  .labels>section{padding:6px}
 }
 
+body.live-ref #prior .tag{color:#c5f1ff;background:#122844e0}
+.legend.choices button[hidden]{display:none}
+@media(max-width:550px){
+ .legend.choices {max-width:calc(100% - 8px);padding:3px;gap:1px}
+ .legend.choices button{font-size:12px;min-width:47px;padding-inline:7px}
+}
+@media(max-width:360px){
+ .legend.choices button{font-size:11px;min-width:41px;padding-inline:5px}
+}
+
 </style></head>
 <body class="split">
 <main>
@@ -126,18 +136,18 @@ body:not(.guide) #guide-note{display:none}
 <div id="char" class="opts"><button data-who="DeepSeek">DeepSeek</button><button data-who="GPT">GPT</button></div>
 <div class="flex"><button id="hair" aria-pressed="false">收髮</button><button id="clay" title="同時收起頭髮、配飾同面部妝色" aria-pressed="false">素模</button><button id="reset" title="重設視角同表情">重設</button></div></header>
 <div id="stage"><div class="labels"><section id="prior"><span class="tag">上一版</span></section><section id="after"><span class="tag">今次試修</span></section></div>
-<div id="guide-note"></div><div class="legend"><button data-view="old">上版</button><button data-view="split">並排</button><button data-view="new">試修</button><button data-view="guide" title="左邊放返面頰調整前嘅舊 GPT，同右邊試稿同步旋轉">對舊 GPT</button></div>
-<div id="load"><div id="status" role="status">準備面部模型</div><progress></progress><small id="tip">可以拖動面模轉角度，或者撳「動態」睇表情。</small><div><a class="still-link" href="deepseek.png" target="_blank" rel="noopener">對照圖 ↗</a><button hidden id="retry">重新載入</button></div></div>
+<div id="guide-note"></div><div class="legend choices"><button data-view="old">上版</button><button data-view="split">並排</button><button data-view="new">試修</button><button data-view="main" title="同一鏡位比較主站原有模型嘅面形">對主站</button><button data-view="guide" title="左邊放返面頰調整前嘅舊 GPT，同右邊試稿同步旋轉">對舊 GPT</button></div>
+<div id="load"><div id="status" role="status">準備面部模型</div><progress></progress><small id="tip">可以拖動面模轉角度，或者撳「動態」睇表情。</small><div><a class="still-link" href="profile.png" target="_blank" rel="noopener">對照圖 ↗</a><button hidden id="retry">重新載入</button></div></div>
 </div>
 <footer><div class="flex">
 <div id="angles" class="opts"><button data-deg="0">正面</button><button data-deg="38">左斜</button><button data-deg="-63">右斜</button><button data-deg="90">左側</button><button data-deg="-90">右側</button><button data-deg="180">背面</button><button id="spin" aria-pressed="false">自轉</button></div>
-<div class="sliders"><span>縮放</span><input type="range" id="zoom" min="55" max="216" value="100" aria-label="縮放"><button id="head">全頭</button><a class="still-link" href="deepseek.png" target="_blank" rel="noopener">對照圖 ↗</a></div>
+<div class="sliders"><span>縮放</span><input type="range" id="zoom" min="55" max="216" value="100" aria-label="縮放"><button id="head">全頭</button><a class="still-link" href="profile.png" target="_blank" rel="noopener">對照圖 ↗</a></div>
 </div><div class="flex">
 <div id="emotions" class="opts"><button id="live" title="同步轉頭、眨眼同微笑" aria-pressed="false">動態</button><button data-expression="Neutral">原貌</button><button data-expression="Smile">微笑</button><button data-expression="Wink">單眼</button><button data-expression="Blink">閉眼</button><button data-expression="EyeJoy">笑眼</button><button data-expression="Look">側望</button><button data-expression="A">口型 A</button></div>
 <div class="sliders"><span>表情</span><input id="intensity" aria-label="表情強度" type="range" min="0" max="100" value="100"><output id="amount">100%</output></div>
 <span class="notes">拖動旋轉　·　雙按重設</span></div></footer>
 </main>
-<script id="review-data" type="application/json">{"web":true,"files":{"DeepSeek":{"url":"deepseek-3c1f6a6c6b5b.bin","size":19223996,"photo":"deepseek.png"},"GPT":{"url":"gpt-ff95a8d06a5e.bin","size":20796892,"photo":"gpt.png"}}}</script>
+<script id="review-data" type="application/json">{"web":true,"profile":true,"files":{"DeepSeek":{"url":"deepseek-5d8669aab6b1.bin","size":21979722,"photo":"profile.png"},"GPT":{"url":"gpt-ff95a8d06a5e.bin","size":20796892,"photo":"gpt.png"}}}</script>
 <!-- The MIT License
 
 Copyright © 2010-2025 three.js authors
@@ -160,4 +170,4 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
  -->
-<script src="studio-5f9cb9066d0b.js"></script></body></html>
+<script src="studio-fc8314baafab.js"></script></body></html>
