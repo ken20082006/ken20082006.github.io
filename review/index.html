@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>GPT × DeepSeek  ·  面形試稿</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src blob:;">
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.42 'Segoe UI',system-ui,'Microsoft JhengHei',sans-serif;color:#f2f5ff;background:#0e1426;--accent:#b7ebfa;--active:#273c54;--accent2:#c4daf4;--line:#e8ecff20;--muted:#9baccb;--deep:#121e32}
+body{margin:0}body.gpt{--accent:#e7d7ff;--active:#473762;--accent2:#ecdfff;--deep:#231f38}
+main{height:100vh;height:100dvh;min-height:530px;display:grid;grid-template-rows:auto 1fr auto;max-width:2500px;margin:0 auto}
+button,input{font:inherit;cursor:pointer}button{appearance:none;background:transparent;border:none;color:#c2cde1;padding:8px 14px;border-radius:9px;white-space:nowrap;min-height:37px;font-weight:530}
+button:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
+button:hover{color:white;background:#ffffff10}
+button[aria-pressed=true]{background:var(--active);color:var(--accent);box-shadow:inset 0 0 0 1px #ffffff15}
+header,footer{padding:14px clamp(12px,2.5vw,42px);background:var(--deep)}
+header,.flex,.opts,.legend,.brand,.sliders{display:flex;align-items:center}
+header{justify-content:space-between;gap:13px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font:500 22px 'Georgia',serif;letter-spacing:.075em;color:var(--accent2)}
+.brand svg{height:34px;width:34px}
+.brand small{display:block;font:500 11px/1.6 system-ui;letter-spacing:.2em;color:var(--muted)}
+.opts{gap:2px;border-radius:12px;background:#0002;padding:3px;border:1px solid var(--line)}
+.opts button{min-width:53px}
+#char button[aria-pressed=true]{color:#11243f;background:var(--accent)}
+header .flex{gap:7px;justify-content:flex-end}
+header .flex>button{border:1px solid var(--line);font-size:14px}
+#stage{position:relative;min-height:1px;overflow:hidden;isolation:isolate;background:#15243c}
+#stage:before,#stage:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 45% 39%,#a2c3d6,#618ea9 50%,#2a4c72 87%,#1d3559);z-index:-1}
+.gpt #stage:before,.gpt #stage:after{background:radial-gradient(ellipse at 50% 42%,#a499cc,#60578c 51%,#352f59 83%,#262040)}
+#stage:after{display:none}
+.split #stage:before{right:50%}.split #stage:after{left:50%;display:block}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.labels{position:absolute;inset:0;display:flex;pointer-events:none}
+.labels>section{position:relative;flex:1;display:none;padding:clamp(10px,1.6vw,25px)}
+.split section,.old #prior,.new #after{display:block}
+.split #after{border-left:1px solid #fff9;text-align:right}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#09122794;backdrop-filter:blur(12px);border-radius:20px;font-size:13px;border:1px solid #f0f4ff36;letter-spacing:.08em;padding:6px 14px}
+#after .tag{background:var(--accent);color:#172442}
+#load{position:absolute;inset:0;background:var(--deep);display:grid;place-content:center;text-align:center;gap:16px;z-index:3;font-size:18px}
+#load[hidden]{display:none}#load small{color:var(--muted);font-size:13px;max-width:min(88vw,420px)}progress{width:215px;max-width:100%;height:4px;border:none;accent-color:var(--accent);place-self:center}
+.legend{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);border:1px solid #ffffff32;border-radius:14px;padding:4px;gap:3px;background:#0e162ace;backdrop-filter:blur(16px)}
+.legend button[aria-pressed=true]{background:#edf4ff;color:#1f2840}.legend button{font-size:14px;min-width:65px}
+footer{border-top:1px solid var(--line);padding-block:13px max(env(safe-area-inset-bottom),16px)}
+footer>.flex{justify-content:center;gap:12px;flex-wrap:wrap}
+footer>.flex+.flex{margin-top:10px}
+footer button{font-size:14px;padding-inline:13px}
+footer .opts button{min-width:44px}
+.sliders{gap:10px}
+.sliders span{color:var(--muted);font-size:12px;padding-left:6px}
+input{accent-color:var(--accent);width:105px}
+#intensity{width:114px}
+output{min-width:36px;color:var(--accent);font-size:12px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.notes{font-size:12px;color:var(--muted);letter-spacing:.03em}
+@media(max-width:1080px){
+header{padding:10px 14px}.brand{font-size:17px;gap:6px}.brand svg{width:26px;height:26px}button{font-size:14px;padding:7px 10px}
+footer>.flex{gap:8px}footer{padding:9px 10px 12px}.notes{display:none}footer button{padding-inline:8px;font-size:13px}
+}
+@media(max-width:760px){
+main{min-height:575px}.brand{display:none}
+header{padding:9px 10px;gap:6px}header .flex>button{font-size:12px;padding:6px 8px}
+header .opts button{padding:6px 12px;min-width:38px;font-size:13px}header .flex{gap:4px}
+#angles,#emotions{flex:1 0 100%;max-width:580px}footer>.flex{gap:6px}
+footer .opts button{flex:1;min-width:0;font-size:13px;padding-inline:3px}
+.sliders{gap:5px}footer .sliders input,#intensity{width:20vw;max-width:127px}
+.legend{bottom:8px;gap:2px}.legend button{min-height:34px;font-size:13px;padding:6px 11px}
+footer>.flex+.flex{margin-top:6px}
+.tag{padding:4px 10px;font-size:11px}.labels>section{padding:10px}
+}
+@media(max-width:480px){header .opts button{padding-inline:9px}header .flex>button{padding-inline:6px}footer .opts button{font-size:12px}footer{padding-inline:8px}.sliders span{font-size:11px}}
+@media(max-width:375px){header{padding:7px 6px}.opts{gap:1px}header .opts button{padding-inline:6px}header .flex>button{font-size:11px;padding-inline:4px}footer .opts button{font-size:11px}footer button{font-size:12px}#zoom{width:55px}#intensity{width:54px}}
+@media(max-height:610px) and (min-width:761px){main{min-height:465px}header,footer{padding-block:5px}footer>.flex+.flex{margin-top:3px}.legend{bottom:6px}}
+
+#guide-note{position:absolute;left:50%;transform:translateX(-50%);top:14px;font-size:12px;background:#10172ba8;color:#edf1ff;white-space:nowrap;padding:6px 15px;border-radius:22px;pointer-events:none}
+body:not(.guide) #guide-note{display:none}
+.guide #prior .tag{background:#e9dcff;color:#251744}
+.guide #stage:before{background:radial-gradient(ellipse at 50% 42%,#a499cc,#60578c 51%,#352f59 83%,#262040)}
+@media(max-width:760px){
+  .legend button{min-width:55px;padding-inline:8px}
+  .tag{font-size:11px;letter-spacing:0;padding:6px 10px}
+  #guide-note{display:none}
+}
+#stage.stacked .labels{bottom:55px;flex-direction:column}
+#stage.stacked:before{inset:0 0 calc(50% + 27.5px)}
+#stage.stacked:after{inset:calc(50% - 27.5px) 0 55px}
+#stage.stacked #after{text-align:left;border-left:none;border-top:1px solid #ffffff88}
+#stage.stacked .legend{bottom:5px}
+#stage.stacked #guide-note{display:none}
+#live{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--accent);min-width:70px}
+#live::before{content:"";width:0;height:0;border:5px solid transparent;border-right-width:0;border-left:8px solid currentColor}
+#live[aria-pressed=true]::before{border:0;width:9px;height:9px;border-radius:2px;background:currentColor}
+.still-link{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:8px 11px;border-radius:9px;white-space:nowrap}
+.still-link:hover,.still-link:focus-visible{outline:1px solid var(--accent)}
+#load .still-link{display:inline-block}
+#load progress{border-radius:3px;overflow:hidden;height:5px}
+#load progress::-webkit-progress-bar{background-color:#ffffff20}
+#load progress::-webkit-progress-value{background-color:var(--accent)}
+@media(max-width:760px){
+ #live{min-width:0;gap:2px}#live::before{display:none}
+ .still-link{font-size:12px;padding:6px 8px}
+ #load .still-link{padding:10px 14px}
+ footer .opts button{min-height:38px}
+}
+@media(max-width:480px){
+ footer .opts button{font-size:12px;padding:5px 2px}
+ .sliders{gap:4px}
+}
+@media(max-width:375px){footer .opts button{font-size:11px}}
+@media(max-height:510px) and (orientation:landscape){
+ main{min-height:368px}
+ header,footer{padding-block:3px}
+ .legend{bottom:4px}.legend button{min-height:30px;padding-block:3px}
+ footer>.flex+.flex{margin-top:3px}button{min-height:29px}
+ footer .opts button{min-height:29px}
+ #angles,#emotions{flex:1;max-width:inherit}
+ footer .opts button{font-size:11px;padding:4px 3px}
+ .sliders span{display:none}
+ footer .sliders input,#intensity{width:60px}
+ #stage .tag{font-size:10px;padding:3px 9px}
+ #guide-note{display:none}
+ .labels>section{padding:6px}
+}
+
+</style></head>
+<body class="split">
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor"><circle cx="18" cy="18" r="15"/><path d="M5 23Q18 23 18 4Q18 23 31 23Q18 23 18 32Q18 23 5 23Z" fill="currentColor"/><path d="M25 10h6m-3-3v6"/></svg><div>CONTOUR<small>面形審稿</small></div></div>
+<div id="char" class="opts"><button data-who="DeepSeek">DeepSeek</button><button data-who="GPT">GPT</button></div>
+<div class="flex"><button id="hair" aria-pressed="false">收髮</button><button id="clay" title="同時收起頭髮、配飾同面部妝色" aria-pressed="false">素模</button><button id="reset" title="重設視角同表情">重設</button></div></header>
+<div id="stage"><div class="labels"><section id="prior"><span class="tag">上一版</span></section><section id="after"><span class="tag">今次試修</span></section></div>
+<div id="guide-note"></div><div class="legend"><button data-view="old">上版</button><button data-view="split">並排</button><button data-view="new">試修</button><button data-view="guide" title="左邊放返面頰調整前嘅舊 GPT，同右邊試稿同步旋轉">對舊 GPT</button></div>
+<div id="load"><div id="status" role="status">準備面部模型</div><progress></progress><small id="tip">可以拖動面模轉角度，或者撳「動態」睇表情。</small><div><a class="still-link" href="deepseek.png" target="_blank" rel="noopener">對照圖 ↗</a><button hidden id="retry">重新載入</button></div></div>
+</div>
+<footer><div class="flex">
+<div id="angles" class="opts"><button data-deg="0">正面</button><button data-deg="38">左斜</button><button data-deg="-63">右斜</button><button data-deg="90">左側</button><button data-deg="-90">右側</button><button data-deg="180">背面</button><button id="spin" aria-pressed="false">自轉</button></div>
+<div class="sliders"><span>縮放</span><input type="range" id="zoom" min="55" max="216" value="100" aria-label="縮放"><button id="head">全頭</button><a class="still-link" href="deepseek.png" target="_blank" rel="noopener">對照圖 ↗</a></div>
+</div><div class="flex">
+<div id="emotions" class="opts"><button id="live" title="同步轉頭、眨眼同微笑" aria-pressed="false">動態</button><button data-expression="Neutral">原貌</button><button data-expression="Smile">微笑</button><button data-expression="Wink">單眼</button><button data-expression="Blink">閉眼</button><button data-expression="EyeJoy">笑眼</button><button data-expression="Look">側望</button><button data-expression="A">口型 A</button></div>
+<div class="sliders"><span>表情</span><input id="intensity" aria-label="表情強度" type="range" min="0" max="100" value="100"><output id="amount">100%</output></div>
+<span class="notes">拖動旋轉　·　雙按重設</span></div></footer>
+</main>
+<script id="review-data" type="application/json">{"web":true,"files":{"DeepSeek":{"url":"deepseek-3c1f6a6c6b5b.bin","size":19223996,"photo":"deepseek.png"},"GPT":{"url":"gpt-ff95a8d06a5e.bin","size":20796892,"photo":"gpt.png"}}}</script>
+<!-- The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<script src="studio-5f9cb9066d0b.js"></script></body></html>
