@@ -76,6 +76,7 @@ const shots={
   face:[.124,.005,.607,1.455,0],
   side:[Math.PI/2,.012,1.996,.86,-.175],
   back:[Math.PI,.023,1.995,.865,0],
+  nape:[Math.PI*179/180,-Math.PI*42/180,.363,1.448,-.0009],
   ornament:[-.37,.08,.857,.917,0]
 };
 function cameraTo(k){
@@ -93,6 +94,11 @@ function reset(){
   facePreset("smile");posePreset("idle");playing(!reduced);cameraTo("full");tabs("action");
 }
 el("resetAll").onclick=reset;
+const startView=new URLSearchParams(location.search).get("view");
+if(Object.hasOwn(shots,startView)){
+  cameraTo(startView);
+  yaw=TY;elev=TE;dist=TD;aim=TA;slide=TS;
+}
 const pointers=new Map();
 let gesture=null,gazeX=0,gazeY=0;
 function start(){
@@ -142,9 +148,9 @@ room.onkeydown=e=>{
 };
 function progress(t,message){strip.style.width=(100*t).toFixed(0)+"%";help.textContent=message}
 async function readModel(){
-  const res=await fetch("app/gemini-64680c41d58c.bin");
+  const res=await fetch("app/gemini-7f616c37da53.bin");
   if(!res.ok)throw Error("model "+res.status);
-  const length=Number(res.headers.get("content-length"))||8886518;
+  const length=Number(res.headers.get("content-length"))||9073824;
   let count=0,pieces=[],rd=res.body.getReader();
   while(true){
     const {value,done}=await rd.read();if(done)break;
