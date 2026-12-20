@@ -1,0 +1,120 @@
+﻿場景,短碼,相機,投影
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A1,右前舷 • Starboard bow,ORTHO
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A2,左後舷 • Port quarter,ORTHO
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A3,右舷 • Profile,ORTHO
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A4,正俯視 • Flight plan,ORTHO
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A5,仰視 • Underbody,ORTHO
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A6,艦艏 • Bow,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A7,艦艉 • Quarterdeck,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A8,軸系 • Propellers,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A9,高角炮 • Type 98,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A10,機銃 • Type 96,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A11,前部高角炮 • Type 98 A₂,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,A12,前部高角炮 • A₂ detail,ORTHO
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B1,艦橋 • Island starboard,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B2,艦橋 • Bridge from deck,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B3,羅針艦橋 • Compass bridge,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B4,防空指揮所 • Air defence,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B5,氣象作業室 • Weather office,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B6,艦橋待機室 • Aviators lobby,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B7,作戰室兼海圖室 • Chart room,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B8,操舵室 • Wheelhouse,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B9,傳聲所 • Relay station,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,B10,艦橋航海儀器 • Compass & telegraph,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,C1,整備 • Fighter line,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,C2,飛行甲板 • Deck park,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,C3,攻擊隊 • Air group,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,C4,烈風 • Reppū,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,C5,彗星 • Suisei,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,C6,後部飛行甲板 • Looking forward,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,C7,尾輪及繫留眼 • Tailwheel,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,C8,主輪及輪擋 • Main wheel,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,E1,前部機械室 • Main engines,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,E2,後部機械室 • Gearing,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,E3,缶室 • Fire room,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,E4,主機操縱台 • Control station,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,E5,缶室儀表 • Instruments,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,E6,主蒸氣管 • Lagged lines,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,H1,上層機庫 • Looking aft,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,H2,下層機庫 • Folded wings,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,H3,前昇降機 • Both hangars,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,H4,下層機庫 • Dive bombers,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,H5,後昇降機 • Lift machinery,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,H6,空勤整備 • Flight line,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,H7,上層機庫繫留眼 • Hangar socket,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,L1,主舵機 • Steering gear,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,L2,副舵機 • Auxiliary steering,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,L3,内火發電機 • Diesel set,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,L4,羅針儀 • Gyro room,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,L5,タービン發電機 • Generating set,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,L6,彈庫 • Stowage,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R1,長官室 • Admiral,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R2,治療室 • Treatment,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R3,無線電信室 • Wireless,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R4,兵員居住區 • Crew space,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R5,發動機調整所 • Engine workshop,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R6,士官次室 • Wardroom,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R7,烹炊所 • Galley,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R8,搭乘員待機室 • Ready room,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R9,病室 • Sick bay,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R10,寫眞室 • Photographic room,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R11,木工場 • Carpenters shop,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R12,寫眞室 • Photographic room,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R13,食堂 • Mess,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R14,艦長室 • Captain,PERSP
+01 · 大鳳 | 烈風・流星改・彗星 • IF,R15,浴室 • Washroom,PERSP
+02 · 艦體縱剖 | Longitudinal section,X1,右半艦縱剖 • Whole,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X2,前部及軍官居住區 | Forecastle,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X3,缶室及煙道 | Boiler rooms,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X4,主機械室 | Turbine rooms,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X5,後部及舵機 | Stern,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X6,前部昇降機及油槽 | Lift well,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X7,上、下格納庫 | Hangars,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X8,士官次室及船艙 | Accommodation,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X9,艦橋及鍋爐 | Uptakes,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X10,後部昇降機 | Aft elevator,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X11,缶室防護及主機 | Machinery,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X12,艦尾軸管 | Shafts,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X13,前部発電機 | Generators,ORTHO
+02 · 艦體縱剖 | Longitudinal section,X14,前部居住區 | Crew spaces,ORTHO
+03 · 艦橋縱剖 | Island section,I1,五層艦橋剖面 • Island,ORTHO
+03 · 艦橋縱剖 | Island section,I2,操舵室與羅針艦橋 • Steering & navigation,ORTHO
+03 · 艦橋縱剖 | Island section,I3,下部艦橋 • Watch spaces,ORTHO
+03 · 艦橋縱剖 | Island section,I4,全景 • Whole island,ORTHO
+03 · 艦橋縱剖 | Island section,I5,司令部 • Operational spaces,ORTHO
+04 · 分層俯視 | Deck plans,D0,肋骨及舷側防護,ORTHO
+04 · 分層俯視 | Deck plans,D1,內底板及主機,ORTHO
+04 · 分層俯視 | Deck plans,D2,第二平台,ORTHO
+04 · 分層俯視 | Deck plans,D3,第一平台,ORTHO
+04 · 分層俯視 | Deck plans,D4,最下甲板,ORTHO
+04 · 分層俯視 | Deck plans,D5,下甲板,ORTHO
+04 · 分層俯視 | Deck plans,D6,中甲板,ORTHO
+04 · 分層俯視 | Deck plans,D7,上甲板,ORTHO
+04 · 分層俯視 | Deck plans,D8,高角砲甲板,ORTHO
+04 · 分層俯視 | Deck plans,D9,飛行甲板,ORTHO
+04 · 分層俯視 | Deck plans,D11,甲板索引 • Deck atlas,ORTHO
+04 · 分層俯視 | Deck plans,D12,前部居住區 | Officer compartments,ORTHO
+04 · 分層俯視 | Deck plans,D13,上層機庫 | Hangar and wings,ORTHO
+04 · 分層俯視 | Deck plans,D14,機關區 | Propulsion plant,ORTHO
+04 · 分層俯視 | Deck plans,D15,病室 | Medical spaces,ORTHO
+04 · 分層俯視 | Deck plans,D16,食堂 | Messing,ORTHO
+04 · 分層俯視 | Deck plans,D17,發電機室 | Electrical plant,ORTHO
+04 · 分層俯視 | Deck plans,D18,炊事場 | Galleys,ORTHO
+04 · 分層俯視 | Deck plans,D19,摺翼機列 | Lower deck park,ORTHO
+05 · 分層展開 | Exploded decks,P1,甲板展開 • All decks,ORTHO
+05 · 分層展開 | Exploded decks,P2,航空區 • Flight and hangar decks,ORTHO
+05 · 分層展開 | Exploded decks,P3,"艦底 • Machinery, platforms and armour",ORTHO
+05 · 分層展開 | Exploded decks,P4,甲板及機庫 • Amidships,ORTHO
+05 · 分層展開 | Exploded decks,P5,前昇降機 • Forward well and quarters,ORTHO
+06 · 航行展示 | At sea,W1,右舷航行 • Starboard,PERSP
+06 · 航行展示 | At sea,W2,左後舷 • Port quarter,PERSP
+06 · 航行展示 | At sea,W3,前部 • Low bow,PERSP
+06 · 航行展示 | At sea,W4,正橫 • Starboard broadside,PERSP
+06 · 航行展示 | At sea,W5,飛行甲板 • High pass,PERSP
+06 · 航行展示 | At sea,W6,追隨 • Following,PERSP
+06 · 航行展示 | At sea,W7,遠景 • Surface action,PERSP
+06 · 航行展示 | At sea,W8,艦艏波 • Bow wave,PERSP
+06 · 航行展示 | At sea,W9,上空 • Flight line,PERSP
+06 · 航行展示 | At sea,W10,艦艉 • Landing approach,PERSP
+06 · 航行展示 | At sea,W11,艦橋 • Passing abeam,PERSP
+06 · 航行展示 | At sea,W12,舷側 • Sea level spray,PERSP
