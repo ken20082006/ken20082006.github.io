@@ -97,6 +97,7 @@
 - A1　[日本語版「大鳳（空母）」搭載機段落](https://ja.wikipedia.org/wiki/大鳳_%28空母%29) · 54 架分組參考。實載數字應與其他研究並讀。
 - A2　[NavWeaps 菲律賓海海戰戰鬥序列](https://www.navweaps.com/index_oob/OOB_WWII_Pacific/OOB_WWII_Phillipine_Sea.php) · 另一套統計，其中有九九式艦爆。各統計基準未必相同。
 - A3　[烈風原型及設計變更](https://ja.wikipedia.org/wiki/烈風) 及 [日本軍機資料　烈風](https://japanese-warship.com/aircraft/reppu/)。
+- A3a　[三菱 Ha-43 發動機及烈風機鼻照片](https://oldmachinepress.com/2020/06/05/mitsubishi-ha-43-a20-ha-211-mk9-aircraft-engine/)。烈風機罩上方係發動機進氣口，下方係滑油冷卻器入口。機罩、進氣道同機身接合位置按外形重建。開口曲率、百葉、排氣管位置同流星改等機種嘅機罩細節仍屬近似。
 - A4　[流星機體及摺翼](https://ja.wikipedia.org/wiki/流星_%28航空機%29) 及 [日本軍機資料　流星](https://japanese-warship.com/aircraft/ryusei/)。
 - A5　[彗星各型資料](https://aobamil.sakura.ne.jp/mil-dic/Su.html) 及 [二式艦偵](https://japanese-warship.com/aircraft/2/)。
 - A6　[Smithsonian 天山相關手冊](https://www.si.edu/media/NASM/NASM-Manual-000033268.pdf#page=10) 及 [零戰五二型模型說明圖](https://cdn.simba-dickie-group.de/downloads/300060318/300060318_Mitsubishi_A6M5_Zero_Fighter.pdf#page=2)。
