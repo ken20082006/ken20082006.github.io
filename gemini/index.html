@@ -9,9 +9,9 @@
 <meta name="description" content="轉動 Gemini 嘅 3D 模型，近睇雙色眼睛、星形髮飾同層疊裙擺。試下招手、眨眼同歪頭。">
 <meta property="og:image" content="https://ken20082006.github.io/portraits/gemini-2afd9f168d96.webp">
 <link rel="stylesheet" href="app/studio.css?v=5b">
-<link rel="modulepreload" href="app/three.module.min.js">
-<link rel="modulepreload" href="app/three.core.min.js">
-<script type="module" src="app/studio.js?v=5b"></script>
+<link rel="preload" as="fetch" href="app/gemini-87dedf6baa94.bin" crossorigin="anonymous">
+<link rel="stylesheet" href="app/nova-6f9a77ee13ad.css">
+<script defer src="app/nova-7aed1f1cd633.js"></script>
 </head>
 <body>
 <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,21 +29,24 @@
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header>
 <a class="tool home" href="../"><svg><use href="#arrow"/></svg>角色目錄</a>
-<div class="toptools"><button class="tool" id="theme" title="轉換背景" aria-label="轉換背景" aria-pressed="false"><svg><use href="#sun"/></svg></button><button class="tool" data-open="photos" id="photoLink">試身圖</button><button class="tool" data-open="about" aria-label="作品資料"><svg><use href="#info"/></svg></button></div>
+<div class="toptools"><button class="tool" id="gear" title="穿戴或收起三爪拳套" aria-pressed="false">三爪</button><button class="tool" id="theme" title="轉換背景" aria-label="轉換背景" aria-pressed="false"><svg><use href="#sun"/></svg></button><button class="tool" data-open="photos" id="photoLink">試身圖</button><button class="tool" data-open="about" aria-label="作品資料"><svg><use href="#info"/></svg></button></div>
 </header>
 <div class="title">
   <div class="eyebrow"><i></i>03 <svg><use href="#s"/></svg> CELESTIAL</div>
   <h1>Gemini</h1>
-  <div class="tag">紫髮貓娘 <i></i> <span class="height">163 cm</span></div>
+  <div class="tag">紫髮貓娘 <i></i> <span class="height">152 cm</span></div>
   <div class="tip">單指拖動轉身<br>雙指縮放同移動畫面</div>
 </div>
 <div id="scene" tabindex="0" aria-label="Gemini 3D 模型。方向鍵轉動，加減鍵縮放，Home 鍵重設。">
   <div class="floor" aria-hidden="true"></div>
-  <div class="cover" id="cover"><img src="app/gemini.webp" alt="紫髮、貓耳，戴星形髮飾嘅 Gemini" fetchpriority="high"><div class="progress"><div id="bar"></div></div><p id="state" role="status">載入 3D 模型</p><button data-open="photos">睇轉圈片</button></div>
+  <div class="cover" id="cover"><img src="app/nova-studio-58c84a86b0ba.webp" alt="紫髮、貓耳，戴星形髮飾嘅 Gemini" fetchpriority="high"><div class="progress"><div id="bar"></div></div><p id="state" role="status">載入 3D 模型</p><button data-open="photos">睇試身圖</button></div>
 </div>
 <nav id="cam" aria-label="視角">
   <button data-view="full" aria-pressed="true">全身</button>
   <button data-view="face">近鏡</button>
+  <button data-view="oblique">眼睛</button>
+  <button data-view="neckline">仰角</button>
+  <button data-view="palm">手指</button>
   <button data-view="side">側面</button>
   <button data-view="back">背面</button>
   <button data-view="nape">後頸</button>
@@ -92,14 +95,15 @@
 <dialog id="about">
 <form method="dialog"><h2>作品資料</h2><button class="tool" aria-label="關閉"><svg><use href="#close"/></svg></button></form>
 <p>Gemini 娘嘅角色設計來自 <a href="https://space.bilibili.com/4168597" target="_blank" rel="noopener">ZipZipPipe</a>，造型參考 <a href="https://github.com/lmy414/ai-chan-sheets" target="_blank" rel="noopener">lmy414 嘅補完設定</a>。補完設定嘅改編部分沿用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>。僅供非商業用途，原角色權利屬原作者。</p>
-<p>模型由 Gemini Base01 重建，配上分件服裝、髮束、尾巴、79 支骨同獨立表情控制。<span class="height">163 cm</span> 由鞋底計到頭頂，唔計貓耳同頭髮。髮根跟頭骨郁，髮尾、吊飾同裙擺由獨立骨骼帶動。</p>
-<p>即時預覽用 <a href="./app/Three-LICENSE.txt" target="_blank" rel="noopener">Three.js</a>。試身圖同轉圈片由 Blender 渲染。</p>
+<p>Gemini 設定身高 <span class="height">152 cm</span>。新版用 203 支骨帶動身體、雙眼、髮束、裙擺同尾巴。撳「三爪」可以戴上拳套，揀招手或者手指近鏡就會收起。</p>
+<p>預覽用 <a href="./app/Three-LICENSE.txt" target="_blank" rel="noopener">Three.js</a>。試身圖取自同一個 3D 模型。</p>
+<p><a href="base05b.html">睇舊版 163 cm 模型同轉圈片</a></p>
 </dialog>
 <dialog id="photos">
 <form method="dialog"><h2>服裝試身</h2><button class="tool" aria-label="關閉"><svg><use href="#close"/></svg></button></form>
-<div class="screen"><video controls playsinline loop muted preload="none" poster="app/studio.webp"></video><img alt="服裝細節" hidden></div>
-<div id="stills"><button data-shot="turn" aria-pressed="true">轉圈</button><button data-shot="studio">正面</button><button data-shot="angle">斜角</button><button data-shot="back">背面</button><button data-shot="ear">耳後</button><button data-shot="silhouette">服裝</button></div>
+<div class="screen"><img alt="試身圖"></div>
+<div id="stills"><button data-shot="studio" aria-pressed="true">正面</button><button data-shot="angle" aria-pressed="false">招手</button><button data-shot="behind" aria-pressed="false">背面</button><button data-shot="eyes" aria-pressed="false">眼睛</button><button data-shot="robe" aria-pressed="false">裙擺</button><button data-shot="gauntlets" aria-pressed="false">三爪</button></div>
 </dialog>
-<noscript><p>即時 3D 需要 JavaScript。<a href="app/turn.mp4">直接睇全身轉圈片</a></p></noscript>
+<noscript><p>開啟 3D 需要 JavaScript。<a href="app/nova-studio-58c84a86b0ba.webp">睇全身圖</a></p></noscript>
 </body>
 </html>
