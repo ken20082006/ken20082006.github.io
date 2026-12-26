@@ -8,8 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="琥珀 · Amber">
-<meta property="og:image" content="https://ken20082006.github.io/amber/portrait.png?v=4636cb8693">
-<meta name="theme-color" content="#203b40">
+<meta property="og:image" content="https://ken20082006.github.io/amber/portrait.png?v=317e41fff9">
+<meta property="og:description" content="轉動琥珀嘅 3D 頭模，睇吓白金色髮絲同琥珀眼。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <style>
 :root{color-scheme:dark;--gold:#f6dcb0;--text:#fff9ec;--thin:#e3efe928;--base:#15292ed9;font-family:system-ui,"Microsoft JhengHei",sans-serif}
@@ -25,7 +25,7 @@ button{border:none;background:none;cursor:pointer;color:inherit;display:inline-f
 button:focus-visible{outline:2px solid var(--gold)}button:hover{background:#ffffff18}button[aria-pressed=true]{background:#faebcc;color:#27383c}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .glass{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:var(--base);border:1px solid var(--thin);box-shadow:0 4px 22px #13222414,inset 0 1px #ffffff07;border-radius:28px;display:flex;gap:2px;padding:5px;pointer-events:auto}
-nav{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+nav,aside{width:max-content}nav{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
 aside{position:absolute;right:36px;top:50%;transform:translateY(-50%);flex-direction:column}
 aside button{padding:0;min-height:38px;width:38px}
 aside i{border-top:1px solid var(--thin);margin:3px 7px}
@@ -34,17 +34,22 @@ aside i{border-top:1px solid var(--thin);margin:3px 7px}
 #count{position:absolute;bottom:36px;right:36px;text-align:right;font-size:11px;color:#f5f4e7ca;letter-spacing:.14em;line-height:1.76;font-variant-numeric:tabular-nums}
 #count b{font:20px/1.35 Georgia,serif;color:var(--gold)}
 #still{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;background:#16323a;touch-action:none;overflow:hidden}
-#poster{height:100%;width:100%;max-width:100%;max-height:100%;object-fit:contain;position:relative;cursor:zoom-in;touch-action:none;-webkit-user-drag:none}
+#poster{height:min(100vw,100dvh);width:min(100vw,100dvh);flex:none;object-fit:contain;position:relative;cursor:zoom-in;touch-action:none;-webkit-user-drag:none}
 #still:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 37% 40%,#829a92 0,#48696c 44%,#253f4b 72%)}
+#poster:not(.expanded){mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+@media(orientation:portrait){#poster:not(.expanded){mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent)}}
 #still img.expanded{cursor:zoom-out}
 #still .label{position:absolute;left:50%;bottom:27px;transform:translateX(-50%);font-size:12px;letter-spacing:.15em;color:#fff5e4;white-space:nowrap;border-radius:26px;background:#122b3199;padding:11px 18px}
 #wait{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;letter-spacing:.16em;pointer-events:none}
 [hidden]{display:none!important}
-@media(max-width:1010px){#count{display:none}#hint{bottom:93px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}#hint br{display:none}}
-@media(max-width:720px){header{inset:max(16px,env(safe-area-inset-top)) 14px auto}h1{font-size:21px;gap:6px}.mark{width:30px;height:30px}h1 span{display:none}.glass{padding:4px}button{font-size:12px;padding:0 11px;gap:5px;min-height:35px}aside{right:auto;top:auto;left:50%;bottom:max(80px,calc(env(safe-area-inset-bottom) + 70px));transform:translateX(-50%);flex-direction:row}aside i{margin:7px 3px;border:none;border-left:1px solid var(--thin)}nav{bottom:max(21px,calc(env(safe-area-inset-bottom) + 12px))}nav button{padding:0 10px}#hint{bottom:145px;font-size:11px}nav button svg,.switch svg{display:none}#still .label{bottom:32px}}
+@media(max-width:1010px){#count{display:none}#hint{bottom:36px;left:23px;font-size:11px}}
+@media(max-width:800px){#hint{display:none}}
+@media(max-width:720px){header{inset:max(16px,env(safe-area-inset-top)) 14px auto}h1{font-size:21px;gap:6px}.mark{width:30px;height:30px}h1 span{display:none}.glass{padding:4px}button{font-size:12px;padding:0 11px;gap:5px;min-height:35px}aside{right:auto;top:auto;left:50%;bottom:max(80px,calc(env(safe-area-inset-bottom) + 70px));transform:translateX(-50%);flex-direction:row}aside i{margin:7px 3px;border:none;border-left:1px solid var(--thin)}nav{bottom:max(21px,calc(env(safe-area-inset-bottom) + 12px))}nav button{padding:0 10px}#hint{display:block;bottom:141px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:11px}#hint br{display:inline}nav button svg,.switch svg{display:none}#still .label{bottom:32px}}
 @media(max-height:540px) and (orientation:landscape){header{inset:12px 14px auto}h1{font-size:18px}.mark{height:28px;width:28px}h1 span,#hint,#count{display:none}nav{bottom:10px}aside{bottom:auto;top:52%;right:16px;left:auto;transform:translateY(-50%);flex-direction:column}aside i{margin:2px 7px;border:none;border-top:1px solid var(--thin)}button{font-size:11px;min-height:30px;padding:0 12px}aside button{width:30px;min-height:30px}}
-@media(max-width:360px){nav button{padding:0 8px;font-size:11px}}
+@media(max-width:360px){nav button{padding:0 8px;font-size:11px}header{left:11px;right:11px}}
 button:disabled{pointer-events:none;opacity:.44}
+#wait{font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #244;}
+#wait::after{content:"";width:min(196px,60vw);height:2px;border-radius:3px;background:linear-gradient(to right,var(--gold) var(--loaded,0%),#ffffff40 var(--loaded,0%));position:absolute;top:calc(50% + 29px);left:50%;transform:translateX(-50%)}
 </style>
 <main>
 <canvas id="stage" tabindex="0" aria-label="琥珀 3D 頭模。拖曳或用方向鍵旋轉，加減號縮放。"></canvas>
@@ -70,5 +75,5 @@ button:disabled{pointer-events:none;opacity:.44}
 <div id="count"><b id="azimuth">010°</b><br>水平角度</div>
 </section>
 </main>
-<script src="viewer.js?v=05ae759263"></script>
+<script src="viewer.js?v=270a3b1a4a"></script>
 </html>
