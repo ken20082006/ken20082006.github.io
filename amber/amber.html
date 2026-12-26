@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#203b40">
+<title>琥珀 · Amber　3D 頭模</title>
+<meta name="description" content="拖曳轉動琥珀嘅 3D 頭模，放大睇樹脂眼、妝色同白金色髮絲。">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="琥珀 · Amber">
+<meta property="og:image" content="https://ken20082006.github.io/amber/portrait.png?v=4636cb8693">
+<meta name="theme-color" content="#203b40">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+:root{color-scheme:dark;--gold:#f6dcb0;--text:#fff9ec;--thin:#e3efe928;--base:#15292ed9;font-family:system-ui,"Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}body{background:#203a40;margin:0;overflow:hidden;color:var(--text);user-select:none}
+main{height:100dvh;width:100vw;position:relative;background:radial-gradient(ellipse 68% 91% at 42% 43%,#94aaa1 0,#588183 40%,#294b53 74%,#122931);isolation:isolate}
+#stage{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block;touch-action:none;outline:none}
+#stage:active{cursor:grabbing}
+header{position:absolute;inset:32px 36px auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+h1{margin:0;display:flex;align-items:center;font-family:'Songti TC','PMingLiU','MingLiU',serif;font-weight:500;letter-spacing:.16em;font-size:26px;text-shadow:0 2px 18px #10252940;gap:10px}
+.mark{color:var(--gold);width:38px;height:38px;display:block}
+h1 span{font:500 11px/1 Georgia,serif;letter-spacing:.28em;margin-left:2px;border-left:1px solid #faf5e554;padding:3px 0 3px 15px;color:var(--text)}
+button{border:none;background:none;cursor:pointer;color:inherit;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;border-radius:22px;min-height:37px;line-height:1.2;font-size:13px;letter-spacing:.08em;font-family:inherit;padding:0 16px;transition:background .18s,color .18s;outline-offset:4px;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--gold)}button:hover{background:#ffffff18}button[aria-pressed=true]{background:#faebcc;color:#27383c}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.glass{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:var(--base);border:1px solid var(--thin);box-shadow:0 4px 22px #13222414,inset 0 1px #ffffff07;border-radius:28px;display:flex;gap:2px;padding:5px;pointer-events:auto}
+nav{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+aside{position:absolute;right:36px;top:50%;transform:translateY(-50%);flex-direction:column}
+aside button{padding:0;min-height:38px;width:38px}
+aside i{border-top:1px solid var(--thin);margin:3px 7px}
+#hint{position:absolute;bottom:32px;left:36px;color:#edfaf0c5;font-size:12px;line-height:1.95;letter-spacing:.08em;margin:0;pointer-events:none;transition:opacity .32s}
+#hint.gone{opacity:0}
+#count{position:absolute;bottom:36px;right:36px;text-align:right;font-size:11px;color:#f5f4e7ca;letter-spacing:.14em;line-height:1.76;font-variant-numeric:tabular-nums}
+#count b{font:20px/1.35 Georgia,serif;color:var(--gold)}
+#still{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;background:#16323a;touch-action:none;overflow:hidden}
+#poster{height:100%;width:100%;max-width:100%;max-height:100%;object-fit:contain;position:relative;cursor:zoom-in;touch-action:none;-webkit-user-drag:none}
+#still:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 37% 40%,#829a92 0,#48696c 44%,#253f4b 72%)}
+#still img.expanded{cursor:zoom-out}
+#still .label{position:absolute;left:50%;bottom:27px;transform:translateX(-50%);font-size:12px;letter-spacing:.15em;color:#fff5e4;white-space:nowrap;border-radius:26px;background:#122b3199;padding:11px 18px}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;letter-spacing:.16em;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:1010px){#count{display:none}#hint{bottom:93px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}#hint br{display:none}}
+@media(max-width:720px){header{inset:max(16px,env(safe-area-inset-top)) 14px auto}h1{font-size:21px;gap:6px}.mark{width:30px;height:30px}h1 span{display:none}.glass{padding:4px}button{font-size:12px;padding:0 11px;gap:5px;min-height:35px}aside{right:auto;top:auto;left:50%;bottom:max(80px,calc(env(safe-area-inset-bottom) + 70px));transform:translateX(-50%);flex-direction:row}aside i{margin:7px 3px;border:none;border-left:1px solid var(--thin)}nav{bottom:max(21px,calc(env(safe-area-inset-bottom) + 12px))}nav button{padding:0 10px}#hint{bottom:145px;font-size:11px}nav button svg,.switch svg{display:none}#still .label{bottom:32px}}
+@media(max-height:540px) and (orientation:landscape){header{inset:12px 14px auto}h1{font-size:18px}.mark{height:28px;width:28px}h1 span,#hint,#count{display:none}nav{bottom:10px}aside{bottom:auto;top:52%;right:16px;left:auto;transform:translateY(-50%);flex-direction:column}aside i{margin:2px 7px;border:none;border-top:1px solid var(--thin)}button{font-size:11px;min-height:30px;padding:0 12px}aside button{width:30px;min-height:30px}}
+@media(max-width:360px){nav button{padding:0 8px;font-size:11px}}
+button:disabled{pointer-events:none;opacity:.44}
+</style>
+<main>
+<canvas id="stage" tabindex="0" aria-label="琥珀 3D 頭模。拖曳或用方向鍵旋轉，加減號縮放。"></canvas>
+<div id="wait" role="status">載入頭模中…</div>
+<div id="still" hidden><img id="poster" alt="Blender 白金髮絲及琥珀樹脂眼的渲染近照" draggable="false"><div class="label" id="caption">Blender 髮絲渲染　·　點圖放大</div></div>
+<header>
+<h1><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(24 20 20)" stroke-width="1.2"><path d="M3 20Q20-2 37 20Q20 42 3 20Z"/><ellipse cx="20" cy="20" rx="8.5" ry="11"/><path fill="currentColor" stroke="none" d="M20 13q-5 7 0 14q5-7 0-14Z"/></g><path d="M31 4v7m-3.5-3.5h7"/></svg>琥珀<span>AMBER</span></h1>
+<div class="glass switch"><button id="model" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10"/></svg>3D 頭模</button><button id="photo" aria-pressed="false">髮絲渲染</button></div>
+</header>
+<section id="tools">
+<aside class="glass" aria-label="檢視工具">
+<button id="spin" title="自動旋轉　R" aria-label="自動旋轉" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 6.5C4.5 7.4 2 9 2 12c0 3.3 4.5 5.6 10 5.6s10-2.3 10-5.6c0-2.7-3.7-5-9-5.8"/><path d="m16 3-3 3.2L16 9"/></svg></button>
+<button id="hair" title="隱藏頭髮　H" aria-label="隱藏頭髮" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6.7 10-6.7S22 12 22 12s-3.5 6.7-10 6.7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.3"/><path id="slash" d="M3 3l18 18" style="display:none"/></svg></button>
+<i></i>
+<button id="plus" title="放大　+" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="minus" title="縮小　−" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="home" title="重設視角　0" aria-label="重設視角"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/><circle cx="12" cy="12" r="3.7"/></svg></button>
+</aside>
+<p id="hint">拖曳旋轉　滾輪縮放<br>右鍵拖曳可平移</p>
+<nav class="glass" aria-label="預設視角">
+<button data-view="portrait" aria-pressed="true">相片角度</button><button data-view="front">正面</button><button data-view="side">側面</button><button data-view="back">背面</button><button data-view="close">五官</button>
+</nav>
+<div id="count"><b id="azimuth">010°</b><br>水平角度</div>
+</section>
+</main>
+<script src="viewer.js?v=05ae759263"></script>
+</html>
