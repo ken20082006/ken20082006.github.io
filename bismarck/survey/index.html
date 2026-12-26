@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102d37">
+<meta name="description" content="以固定視點比較俾斯麥號立體復原修訂前後。對讀入峽灣當日的復原圖、歷史照片和文獻，並檢視各項推定。">
+<title>艦貌考證 · 俾斯麥號</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%2316303b'/%3E%3Cpath d='M22 6v30M12 17h20M7 26q15 20 30 0M7 32v-6h5m20 0h5v6' fill='none' stroke='%23efd399' stroke-width='3'/%3E%3Ccircle cx='22' cy='10' r='4' fill='%2316303b' stroke='%23efd399' stroke-width='2.6'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f8f7f1;--fg:#15343d;--ink:#24454e;--mute:#526666;--nav:#102d37;--gold:#edc387;--rust:#8d4729;--sea:#00645f;--rule:#c9d1ca;--serif:Georgia,"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif;--side:clamp(18px,4vw,84px);--shadow:0 4px 12px #17252212}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--paper);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.018em;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure{margin:0}
+a{text-decoration:none;color:inherit}
+button,a,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,summary{cursor:pointer}
+button,input{border:0;color:inherit;font:inherit;background:none;padding:0;letter-spacing:inherit}
+svg{display:block;flex:none}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c48126;outline-offset:2px}
+.ico{width:1.24em;height:1.24em;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.flip{transform:rotate(180deg)}
+.wrap{margin:auto;width:min(calc(100% - var(--side) * 2),1520px)}
+.line,button,a{display:inline-flex;align-items:center;gap:8px}
+header{background:var(--nav);color:var(--paper)}
+header .wrap,.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header .wrap{min-height:82px}
+header nav{display:flex;align-items:center;gap:26px;font-size:14px;white-space:nowrap}
+header a,header button{min-height:42px}
+header .ico{color:var(--gold)}
+.name{display:flex;align-items:center;gap:20px}
+.name svg{width:136px;color:var(--gold)}
+.name h1{font:600 23px/1.25 var(--serif);letter-spacing:.12em}
+.name h1 span{font-size:.86em;font-weight:500;letter-spacing:.15em}
+.name small,.tag,figcaption,footer,.indexn,.plate,caption{font-family:"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.name small{display:block;font-size:10px;letter-spacing:.2em;margin-top:5px;color:#e0ceac}
+#toolbar{display:flex;align-items:stretch;gap:clamp(14px,2.8vw,56px);margin:0 auto;border-bottom:1px solid var(--rule);font-size:15px;font-weight:550}
+#browse{flex:none;gap:11px}
+#browse .ico{color:var(--sea)}
+#browse:after{content:"";display:block;width:1px;height:24px;background:var(--rule);margin-left:clamp(4px,1.6vw,32px)}
+#topics{display:flex;gap:clamp(5px,2.45vw,44px);white-space:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+#topics button{padding:16px 1px 13px;color:var(--mute);position:relative;border-bottom:3px solid transparent;flex:none}
+#topics button[aria-current]{border-color:var(--sea);color:var(--sea);font-weight:650}
+#topics button:focus-visible{outline-offset:-4px}
+#spread{display:grid;grid-template-columns:minmax(0,2.38fr) minmax(315px,1fr);gap:clamp(25px,3.3vw,64px);margin:clamp(24px,2.7vw,48px) auto 30px;align-items:start}
+figure{min-width:0}
+#plate{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;background:#eaece6;isolation:isolate;box-shadow:var(--shadow);border-radius:4px;--line:44%}
+#plate:after{content:"";border:1px solid #0d252f26;position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:5}
+#plate img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:fill;user-select:none;pointer-events:none;-webkit-user-drag:none}
+#plate #before{clip-path:inset(0 calc(100% - var(--line)) 0 0)}
+#plate[data-mode=new] #before,#plate[data-mode=new] .old,#plate[data-mode=old] .fresh,#plate:not([data-mode=both]) #rule,#plate:not([data-mode=both]) #slider{display:none}
+#plate[data-mode=old] #before{clip-path:none}
+#rule{position:absolute;top:0;bottom:0;width:2px;left:var(--line);transform:translate(-50%,0);box-shadow:0 0 3px #0006;background:#fff}
+#rule b{display:flex;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:42px;width:42px;justify-content:center;align-items:center;background:var(--nav);border-radius:50%;border:2px solid #fff;color:#fff;box-shadow:0 1px 6px #1235;gap:0}
+#rule .ico{width:16px}
+#slider{display:block;cursor:ew-resize;opacity:0;z-index:3;position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;touch-action:pan-y}
+#slider::-webkit-slider-thumb{appearance:none;width:1px;height:1px}
+#slider::-moz-range-thumb{border:none;width:1px;height:1px}
+#slider:focus-visible~#rule b{outline:3px solid #af5416;outline-offset:2px}
+.plate{position:absolute;top:16px;color:#fff;background:#18343fdf;box-shadow:0 1px 3px #16313014;border:1px solid #f6fcff66;font-size:13px;font-weight:550;letter-spacing:.08em;padding:4px 10px;border-radius:4px;pointer-events:none;user-select:none}
+.old{left:16px;background:#424f56e6}
+.fresh{right:16px;background:#105157eb}
+#status{position:absolute;inset:0;display:grid;place-content:center;gap:15px;background:#e7ebe7;color:var(--ink);z-index:4;font-size:15px;text-align:center}
+#retry{justify-content:center;color:var(--sea);text-decoration:underline}
+#controls{padding:16px 0 13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.options{display:flex;border-radius:5px;border:1px solid var(--rule);padding:3px;gap:2px;background:#eeefe8}
+.options button, .small{font-size:14px;min-height:35px;justify-content:center;padding:3px 16px;gap:7px;border-radius:3px}
+.options button[aria-pressed=true]{background:var(--nav);color:#fff}
+.small{padding-inline:8px;min-height:42px}
+#caption{color:var(--mute);font-size:13px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--rule);padding-top:12px}
+#scale{font-weight:600;font-size:13px;color:var(--ink);display:flex;align-items:center;gap:9px}
+#scale:before{content:"";width:40px;height:7px;background:linear-gradient(var(--mute),var(--mute)) center/100% 1px no-repeat,linear-gradient(var(--mute),var(--mute)) center/1px 75% no-repeat;border-inline:1px solid var(--mute)}
+#text{min-width:0}
+.tag{font-size:12px;letter-spacing:.12em;color:var(--rust);font-weight:650}
+#counter{font:500 25px/1 var(--serif);letter-spacing:.045em;color:var(--rust)}
+#total{color:var(--mute);font-size:14px;letter-spacing:.06em}
+#category{font-size:14px;letter-spacing:.075em;margin-left:9px}
+.arrows{display:flex;gap:8px;flex:none}
+.square{width:41px;height:41px;border-radius:5px;border:1px solid var(--rule);justify-content:center}
+#title{font:650 clamp(25px,2.2vw,38px)/1.38 var(--serif);margin:19px 0 12px;letter-spacing:.025em;text-wrap:balance}
+#changed{color:var(--ink);line-height:1.85;font-size:clamp(15px,1.18vw,17px)}
+.limit{margin:17px 0 22px;border-left:2px solid #b69360;padding:0 0 1px 14px;font-size:14px;color:#485e61;line-height:1.75}
+.limit h3,#refs h3{font-size:14px;font-weight:650;line-height:1.6;letter-spacing:.06em;color:var(--rust);margin:0 0 4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.cta{text-align:center;min-height:46px;padding:7px 12px;justify-content:center;border:1px solid #91a8a4;white-space:nowrap;font-size:15px;font-weight:600;border-radius:5px;flex:1}
+.primary{background:var(--sea);color:white;border-color:var(--sea)}
+#walkNote{margin-top:7px;color:var(--mute);font-size:13px;line-height:1.65}
+#refs{margin-top:19px;padding-top:14px;border-top:1px solid var(--rule)}
+#refs h3{color:var(--mute)}
+#sources a,.link{display:inline;text-decoration:underline;text-underline-offset:3.5px;text-decoration-color:#8eb9b3;color:var(--sea);font-size:14px;line-height:1.78}
+#sources{display:flex;align-items:start;gap:3px;flex-direction:column}
+#sources .ico,.link .ico{display:inline-block;height:14px;width:14px;margin-left:4px;vertical-align:-2px}
+#measure{border-block:1px solid var(--rule);margin-block:34px 15px;scroll-margin:18px}
+summary{list-style:none;font-weight:600;font-size:18px;padding:19px 0}
+summary::-webkit-details-marker{display:none}
+summary em{font-size:14px;color:var(--mute);font-weight:400;line-height:1.5;font-style:normal}
+summary .ico{transition:transform .14s}
+details[open] summary .line:last-child .ico{transform:rotate(90deg)}
+.method{color:var(--ink);font-size:15px;max-width:1080px;margin:0 0 18px;line-height:1.82}
+.method p+p{margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left;font-variant-numeric:tabular-nums;margin:4px auto 24px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--rule)}
+th{background:#e7ede6;color:var(--ink)}
+.num{text-align:right}
+td .link{font-size:inherit}
+td small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+th:nth-child(2),td:nth-child(2){color:var(--mute);text-align:center;font-size:14px}
+td:last-child{font-weight:600}
+footer{color:var(--mute);font-size:12px;padding:8px 0 30px;letter-spacing:.05em}
+footer a{min-height:36px;font-weight:550}
+dialog{padding:0;border:0;overflow:auto;color:var(--fg);background:var(--paper);border-radius:9px;box-shadow:0 15px 50px #09202d33}
+dialog::backdrop{background:#071c25b8}
+html:has(dialog[open]),html.large{overflow:hidden}
+#contents{width:min(800px,94vw);max-height:90dvh}
+.panel{padding:19px 30px 12px;position:sticky;top:0;background:var(--paper);box-shadow:0 1px 0 var(--rule);z-index:1}
+.panel h2{font:600 25px var(--serif)}
+.finder{margin:13px 0 6px;background:white;display:flex;align-items:center;padding:6px 15px;gap:10px;border-radius:5px;border:1px solid #9eaaa6}
+.finder input{width:100%;min-width:0;height:32px}
+.finder input:focus{outline:none}
+.finder:focus-within{outline:2px solid var(--sea)}
+#list{padding:0 30px 25px}
+#list h3{margin:26px 0 6px;color:var(--rust);font-size:14px;letter-spacing:.06em}
+#list nav{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+#list a{padding:9px 6px;min-height:44px;border-bottom:1px solid #dde2dc;text-wrap:balance;font-size:15px}
+#list a[aria-current]{color:var(--sea);background:#e7eee8;font-weight:650}
+.indexn{color:var(--mute);font-size:12px;letter-spacing:.05em}
+#empty{text-align:center;padding:32px;color:var(--mute)}
+
+.large #focus{position:fixed;display:flex;flex-direction:column;inset:0;align-items:center;justify-content:center;background:#0d2128;z-index:20;padding:12px;color:white}
+.large #plate{width:min(calc(100vw - 24px),calc((100dvh - 132px) * 5 / 3));flex:none}
+.large #controls,.large #previewbar{width:min(calc(100vw - 24px),max(460px,calc((100dvh - 132px) * 5 / 3)));padding:9px 0}
+.large .options{color:var(--fg)}
+.large #caption,html:not(.large) #previewbar{display:none}
+.large #previewbar{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:15px;min-height:55px}
+.large .square{width:36px;height:36px}
+.large .arrows{margin-left:auto}
+@media(hover:hover){
+header button:hover,header a:hover,.large .square:hover,.large .small:hover{color:var(--gold);background:none}
+#browse:hover,summary:hover,.link:hover,#sources a:hover,footer a:hover,#topics button:hover{color:var(--rust)}
+.square:hover,.small:hover,.options button:hover:not([aria-pressed=true]),#list a:hover,.cta:not(.primary):hover{background:#dfe8e1}
+.primary:hover{background:#004d4b}
+}
+@media(min-width:1080px) and (max-height:830px){
+header .wrap{min-height:69px}
+#topics button{padding-block:12px 9px}
+#spread{margin-top:22px;grid-template-columns:minmax(0,2.3fr) minmax(345px,1fr);gap:3vw}
+#title{margin:14px 0 9px}
+#controls{padding:13px 0}
+.limit{margin:14px 0 17px}
+#refs{margin-top:15px;padding-top:12px}
+}
+@media(max-width:1060px){
+:root{--side:22px}
+.name svg{width:100px}
+.name{gap:12px}
+header nav{gap:19px}
+#toolbar{gap:15px}
+#topics{gap:21px}
+#browse:after{margin-left:6px}
+#spread{grid-template-columns:minmax(0,1.9fr) minmax(285px,1fr);gap:22px}
+#changed{font-size:15px}
+.cta{font-size:14px;padding-inline:9px}
+}
+@media(max-width:850px){
+#spread{display:flex;flex-direction:column;margin:18px auto 24px;gap:15px}
+figure,#text{width:100%}
+#text{display:grid;grid-template-columns:auto 100px;align-items:center}
+#text>*{grid-column:1/-1}
+#caption{gap:7px 12px;padding:0 0 10px;border-top:0;border-bottom:1px solid var(--rule)}
+#title{margin:10px 0}
+#changed{font-size:16px}
+.name svg{display:none}
+header .wrap{min-height:75px}
+.name h1{font-size:21px}
+header nav{gap:18px}
+#refs{margin-top:12px}
+#sources{flex-direction:row;flex-wrap:wrap;gap:5px 18px}
+#controls{padding:11px 0}
+#toolbar{font-size:14px}
+#topics button{padding-block:13px 10px}
+#measure{margin-top:24px}
+}
+@media(max-width:650px){
+:root{--side:16px}
+header nav{gap:16px}
+header .ico{width:21px;height:21px}
+header .wrap{gap:8px;min-height:71px}
+.name h1{font-size:19px}
+.name small{font-size:9px;letter-spacing:.1em}
+header nav span,summary em,#browse span,.hint{display:none}
+header nav>*{min-width:28px;justify-content:center}
+#browse{gap:3px}
+#browse .ico{width:21px;height:21px}
+#toolbar{gap:13px}
+#topics{gap:6px;scrollbar-width:none;scroll-snap-type:x mandatory}
+#topics button{justify-content:center;scroll-snap-align:start;font-size:clamp(12px,3.47vw,14px);flex-basis:calc((100% - 12px)/3)}
+#spread{margin-top:14px}
+.plate{top:9px;font-size:11px;padding:3px 7px}
+.fresh{right:9px}.old{left:9px}
+#rule b{width:34px;height:34px}
+#rule .ico{width:14px}
+#caption{font-size:12px;justify-content:space-between}
+#scale{font-size:12px}
+#scale:before{width:25px}
+#controls{gap:4px}
+.options{gap:1px;padding:2px}
+.options button{min-height:36px;padding:4px 12px}
+.small{padding:0 4px;gap:6px}
+#category{margin-left:2px}
+.actions{gap:10px}
+.panel,#list{padding-inline:16px}
+.panel{padding-top:11px}
+.finder{margin-top:8px}
+#list nav{grid-template-columns:auto}
+#list h3{margin-top:16px}
+dialog#contents{max-width:96vw}
+table{font-size:13px;letter-spacing:0}
+th,td{padding:9px 4px}
+th{white-space:nowrap}
+td:nth-child(2),th:nth-child(2){font-size:12px}
+td small{font-size:12px}
+td:first-child{width:42%}
+footer.spread{display:block}
+footer a{display:flex;width:fit-content}
+#measure summary{font-size:16px}
+.method{font-size:14px}
+}
+@media(max-width:375px){
+:root{--side:12px}
+header nav{gap:8px}
+.name small{letter-spacing:.02em}
+.name h1{letter-spacing:.07em;font-size:17px}
+.options button{padding:4px 9px}
+#scale:before{display:none}
+#topics button{flex-basis:calc((100% - 6px)/2);font-size:13px}
+#category{letter-spacing:0}
+#counter{font-size:22px}
+}
+@media(max-height:500px) and (orientation:landscape){
+.large #plate{width:min(calc(100vw - 178px),calc((100dvh - 20px)*5/3));margin-left:-150px}
+.large #controls,.large #previewbar{position:absolute;width:134px;right:12px;display:flex;flex-direction:column;gap:8px;padding:0}
+.large #previewbar{top:15%;gap:15px}
+.large .arrows{margin:auto}
+.large #controls{bottom:9%}
+.large #controls .options{flex-wrap:wrap;justify-content:center;padding:0;gap:1px;max-width:100%}
+.large .options button{padding:5px;width:43px;font-size:13px}
+.large #fulltitle{display:none}
+}
+
+#stations{scroll-margin-top:26px;margin-top:36px;border-top:1px solid var(--rule);outline:none}
+.mountTitle{margin:26px 0 6px}
+.mountTitle h2{font:600 26px/1.5 var(--serif)}
+.mountTitle span{flex:none;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+#jumpMap{margin:0 0 13px;font-weight:600}
+.plot{overflow:hidden;background:var(--nav);color:var(--paper);border:1px solid var(--nav);border-radius:7px;box-shadow:var(--shadow)}
+#planMap{display:block;width:100%;background:#eeeee7;cursor:crosshair;touch-action:pan-y}
+#pins circle{fill:#00615e;stroke:white;stroke-width:.23;cursor:pointer}
+#pins circle:hover{fill:#b44a12}
+#cursor circle{stroke:#633118;stroke-width:.29;fill:var(--gold)}
+#cursor .outer{fill:none;stroke:#fff;stroke-width:.26}
+#wires{stroke:#914926;stroke-width:.24}
+.strip{padding:12px 18px}
+.strip .square{border-color:#aac5c46b;color:#f4f2eb}
+.strip .square:hover{background:#ffffff24}
+#mountChoice{background:var(--nav);color:var(--paper);border:1px solid #aac5c46b;font-weight:550;line-height:1.4;font-family:inherit;font-size:16px;border-radius:4px;height:41px;padding:0 12px;min-width:268px}
+#mountChoice:focus-visible,#seeMount a:focus-visible{outline-color:var(--gold)}
+#seeMount{display:flex;gap:10px}
+#seeMount a{min-height:41px;color:var(--nav);border-radius:4px;justify-content:center;background:var(--gold);font-size:15px;padding:0 14px;font-weight:600;gap:10px}
+#seeMount a:hover{background:#f9d9a2}
+#reading{display:grid;grid-template-columns:repeat(4,1fr);padding:21px 0 16px;border-bottom:1px solid var(--rule);margin-bottom:18px}
+#reading div+div{padding-left:clamp(14px,3vw,70px);border-left:1px solid var(--rule)}
+#reading small{color:var(--mute);display:block;letter-spacing:.09em;margin-bottom:3px}
+#reading strong,#reading .link{font:normal 25px/1.4 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+#reading .link{font-weight:600;font-family:inherit;font-size:16px;line-height:2}
+#positionNote:not(:empty){color:var(--rust);margin-bottom:10px;font-size:15px}
+#mountrows button{display:block;text-align:left;min-height:29px}
+#mountrows tr.active{background:#e6eee8}
+#mountrows td:nth-child(2) a{min-width:30px}
+#mountrows td:not(:first-child){white-space:nowrap}
+@media(max-width:800px){
+ .strip{padding:12px;flex-wrap:wrap;gap:11px}
+ .strip .line,#seeMount{width:100%}
+ #mountChoice{min-width:0;flex:1 1 auto}
+ #seeMount a{flex:1}
+ .mountTitle h2{font-size:22px}
+ .mountTitle span{font-size:12px;letter-spacing:0}
+ #reading strong{font-size:20px}
+ #reading .link{font-size:14px}
+ #reading div+div{padding-left:12px}
+ #reading small{letter-spacing:0;font-size:12px}
+}
+@media(max-width:490px){
+ #reading{padding:12px 0;grid-template-columns:repeat(3,1fr)}
+ #reading div:last-child{border:0;padding:8px 0 0;display:flex;gap:8px;align-items:center;grid-column:1/-1}
+ #reading div:last-child small{margin-bottom:0}
+ #stationTable td:first-child{width:auto}
+ #mountrows td{padding-block:6px}
+ #mountChoice{font-size:14px;padding-inline:5px}
+ #mountrows td:nth-child(2) a{min-width:21px}
+ .mountTitle h2{font-size:18px}
+ .mountTitle span{font-size:11px}
+ .mountTitle{gap:6px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 4h6l3 1.5L15 4h6v15h-6l-3 1.5L9 19H3zm9 1.5v15"/></symbol>
+<symbol id="size" viewBox="0 0 24 24"><path d="M2 7h20v10H2zm4 0v5m4-5v3m4-3v5m4-5v3"/></symbol>
+<symbol id="model" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M7.5 18H17a3.2 3.2 0 0 0 0-6.4H7a3.3 3.3 0 0 1 0-6.6h8.5"/></symbol>
+<symbol id="contents-icon" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+</defs></svg>
+<header><div class="wrap">
+<div class="name">
+<svg viewBox="0 0 260 61" fill="currentColor" aria-hidden="true"><path d="M2 46 23 45H213L259 42 251 53 248 55H20L6 52Z M29 44v-5l3-2h12l2 2v5zm23 0V34l4-1h10l3 3v8h4v-7h5v-7h4v-4h10v4h5v8h8v-7h15v-6h5V15l12-2v13h6v5h6V18h4v-5h6v6h4v9h5v-5h7v6h6v5h7v10h4V34l4-2h11l4 3v9h6v-5l3-2h12l2 2v5z"/>
+<path fill="none" stroke="currentColor" stroke-width="2" d="M34 39H14m42-3H34m170-1 19-1m2 5h21M130 27l-1-11m25 0v-6m-6 3h13m-77 9h7m-3 6v-4m28 16 34-21m-5 2h20"/>
+<path fill="none" stroke="currentColor" stroke-width="1.2" d="M7 46V37m240 6V33M107 32V1m-7 9h14m29 19V6m-3 8h7m-4-6-36-6-19 19v-6"/><path d="M0 58h257" stroke="currentColor" opacity=".5"/></svg>
+<div><h1>俾斯麥號 <span>艦貌考證</span></h1><small>KORSFJORD　·　21 MAI 1941</small></div>
+</div>
+<nav aria-label="復原專題">
+<a href="../" aria-label="立體模型" title="立體模型"><svg class="ico"><use href="#model"/></svg><span>立體模型</span></a>
+<button id="showMap" aria-label="砲位圖" title="砲位圖"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1.25"/></svg><span>砲位圖</span></button>
+<button id="showTable" aria-label="量測表" title="量測表"><svg class="ico"><use href="#size"/></svg><span>量測表</span></button>
+<a href="../barbettes/" aria-label="主砲座圖解" title="主砲座圖解"><svg class="ico"><use href="#book"/></svg><span>主砲座圖解</span></a>
+</nav></div></header>
+<main class="wrap">
+<div id="toolbar">
+<button id="browse" aria-haspopup="dialog" aria-label="所有對照圖目錄"><svg class="ico"><use href="#contents-icon"/></svg><span>全部圖目</span></button>
+<nav id="topics" aria-label="按主題瀏覽"></nav>
+</div>
+<div id="spread">
+<figure aria-label="修訂前後的模型圖">
+<div id="focus">
+<div id="previewbar">
+<strong id="fulltitle"></strong>
+<div class="arrows">
+<button class="square" data-step="-1" aria-label="上一張"><svg class="ico flip"><use href="#arrow"/></svg></button>
+<button class="square" data-step="1" aria-label="下一張"><svg class="ico"><use href="#arrow"/></svg></button>
+</div></div>
+<div id="plate" data-mode="both" aria-busy="true">
+<img id="after" alt=""><img id="before" alt="">
+<span class="plate old">修訂前</span><span class="plate fresh">修訂後</span>
+<input id="slider" aria-label="左右拖動比較模型，調整修訂前圖像的比例" type="range" min="0" max="1000" value="440">
+<div id="rule"><b><svg class="ico flip"><use href="#chev"/></svg><svg class="ico"><use href="#chev"/></svg></b></div>
+<div id="status"><span role="status" id="state">正在載入對照圖…</span><button hidden id="retry">重新載入</button></div>
+</div>
+<div id="controls">
+<div class="options" role="group" aria-label="對照方式">
+<button data-mode="old" aria-pressed="false">修訂前</button>
+<button data-mode="both" aria-pressed="true">對照</button>
+<button data-mode="new" aria-pressed="false">修訂後</button></div>
+<button class="small" id="expand"><svg class="ico"><use href="#zoom"/></svg><span>放大</span></button>
+</div>
+<figcaption id="caption"><span id="scale"></span><span id="angle"></span><span class="hint">拖動分界線對照，用 ← → 換圖</span></figcaption>
+</div>
+</figure>
+<article id="text">
+<div class="spread"><div class="line"><span id="counter"></span><span id="total"></span><span id="category"></span></div>
+<div class="arrows">
+<button id="prev" class="square" data-step="-1" aria-label="上一張" title="上一張 (←)"><svg class="ico flip"><use href="#arrow"/></svg></button>
+<button id="next" class="square" data-step="1" aria-label="下一張" title="下一張 (→)"><svg class="ico"><use href="#arrow"/></svg></button>
+</div></div>
+<h2 id="title" aria-live="polite"></h2>
+<p id="changed"></p>
+<div class="limit"><h3>復原依據與限制</h3><p id="limit"></p></div>
+<div class="actions"><a class="cta primary" id="view"><svg class="ico"><use href="#model"/></svg>打開模型</a><a class="cta" id="walk"><svg class="ico"><use href="#route"/></svg>行到附近</a></div>
+<p id="walkNote">由甲板起步，按住 F 或畫面上的「帶路」沿路前往。</p>
+<div id="refs"><h3>查閱史料</h3><nav id="sources" aria-label="相關史料"></nav></div>
+</article>
+</div>
+<details id="measure">
+<summary class="spread"><span class="line"><svg class="ico"><use href="#size"/></svg>全艦量測表與砲位圖</span><span class="line"><em>16 項量測　·　44 個座標</em><svg class="ico"><use href="#chev"/></svg></span></summary>
+<button class="link" id="jumpMap">查看 44 座砲位與指揮台 ↓</button>
+<div class="method">
+<p>模型數字取自立體網格。側影參考 <a class="link" id="drawing" target="_blank" rel="noopener">González López 圖四</a>，描繪 1941 年 5 月 21 日進入挪威 Korsfjord 的狀態。原圖寬 3,014 像素，按艏艉間 2,969 像素對應全長 250.5 米換算。以平底向上 9.85 米估計水線。讀圖受線寬、視角與吃水影響，表內小數只供比較比例。</p>
+<p>Z 代表水線以上高度，X 由艦長中點量度，正數向艏、負數向艉。L 是縱向長度，舭龍骨依 <a class="link" id="bilge" target="_blank" rel="noopener">Dramiński 所列肋位</a> 核對。差值為模型減參考值，按未捨入的數字計算。點選部位名稱可直接檢視模型。</p>
+<p>四座主砲的砲管按同一規格建模，保留 Cäsar 右砲口約半米的讀圖差距。彈射器依記載的第 112 至 113 肋位定位，較圖上讀數偏艉約 0.9 米。</p>
+</div>
+<table aria-label="模型與參考值比較，單位為米">
+<thead><tr><th>部位</th><th>方向</th><th class="num">模型</th><th class="num">參考</th><th class="num">差值</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<section id="stations" tabindex="-1" aria-labelledby="stationTitle">
+<div class="spread mountTitle">
+ <h2 id="stationTitle">砲座與防空指揮台</h2><span>25 組　·　44 座</span>
+</div>
+<p class="method">點選俯視圖上的圓點，或從清單選擇砲座。前桅有兩層砲位，平面位置接近，可用左右箭頭逐組查看。艦艏朝右，上方為左舷。</p>
+<div class="plot">
+ <svg id="planMap" viewBox="-87 -22 174 44" role="img" aria-label="砲位俯視圖，所有位置也可從下方清單選取">
+  <image id="overhead" x="-132" y="-79.2" width="264" height="158.4"/>
+  <g id="wires" pointer-events="none"></g><g id="pins"></g><g id="cursor" pointer-events="none"></g>
+ </svg>
+ <div class="strip spread">
+  <div class="line">
+   <button class="square" id="prevStation" aria-label="上一組"><svg class="ico flip"><use href="#chev"/></svg></button>
+   <select id="mountChoice" aria-label="選擇砲座或防空指揮台"></select>
+   <button class="square" id="nextStation" aria-label="下一組"><svg class="ico"><use href="#chev"/></svg></button>
+  </div>
+  <nav id="seeMount" aria-label="檢視砲座立體特寫"></nav>
+ </div>
+</div>
+<div id="reading" aria-live="polite">
+ <div><small>模型肋位</small><strong id="frameVal"></strong></div>
+ <div><small>書中肋位</small><strong id="refVal"></strong></div>
+ <div><small>縱向差值</small><strong id="deltaVal"></strong></div>
+ <div><small>文獻頁碼</small><a class="link" id="refPage" target="_blank" rel="noopener"></a></div>
+</div>
+<p id="positionNote"></p>
+<div class="method">
+ <p>肋位 F 以第 0 肋位為起點，沿艦長向艏量度，單位為米。模型採用 F = X + 123。表中以網格的圓形底座或樞軸中心對照 Dramiński 所列位置。主砲保留按砲座支承範圍取出的中心，與書中名義位置略有出入。</p>
+ <p>44 座中有 43 座可比較縱向位置。第 24 頁後方兩座指揮台標示相同肋位，D 台只列模型讀數。差值不代表全艦尺寸、左右距離或造型的誤差上限。</p>
+</div>
+<table id="stationTable" aria-label="砲座與防空指揮台縱向肋位，單位為米">
+<thead><tr><th>由艏至艉</th><th>頁</th><th class="num">模型</th><th class="num">書中</th><th class="num">差值</th></tr></thead>
+<tbody id="mountrows"></tbody></table>
+</section>
+</details>
+<footer class="spread"><span>兩圖均為同一視點的模型渲染　·　<span id="versions"></span></span><a href="#toolbar">返回對照圖 ↑</a></footer>
+</main>
+<dialog id="contents" aria-labelledby="directory">
+<div class="panel"><div class="spread"><h2 id="directory">全部圖目</h2><button id="dismiss" class="square" aria-label="關閉目錄"><svg class="ico"><use href="#close"/></svg></button></div>
+<label class="finder"><svg class="ico" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input autofocus id="find" aria-label="搜尋圖目" type="search" placeholder="搜尋部位、名稱或圖號" autocomplete="off"></label></div>
+<div id="list"></div><p id="empty" hidden>找不到圖目，請試試其他名稱。</p>
+</dialog>
+<script type="application/json" id="data">{"revision":"c6b6fd7f","base":"a65c8efc","groups":["全艦與桅樓","煙囪與燈台","火砲與射控","機庫與艇架","甲板與船體","主副砲內構"],"parts":[{"group":0,"title":"由艦橋望到後桅","changed":"按同一水線、同一比例比較右舷。最明顯的差別是主桅少了兩條粗斜腳，煙囪斜唇露出護柵，前部兩座球罩下的整圈木台亦已移除。","limit":"圖四是側影和俯視復原圖。下方量測表另列桅高、主砲口、煙囪和彈射器，方便分辨模型與繪圖的差異。","sources":["d4","pole","24"],"walk":"bridge","key":"elevation","span":89.64,"cut":"orbit","img":["img/elevation-0.16f77df35.webp","img/elevation-1.bca900e8a.webp"]},{"group":0,"title":"從舷側看全艦","changed":"艏向右，採用右舷正投影。可對照四座主砲、兩座艦橋、煙囪、兩支桅柱的位置和高度。","limit":"在艦長不變的前提下校準，未拉伸畫面遷就輪廓。吃水、水線塗色與艏艉剪影受載重及畫法影響。","sources":["d4","pole","14"],"walk":"","key":"profile","span":264,"cut":"orbit","img":["img/profile-0.74a44decf.webp","img/profile-1.407133d20.webp"]},{"group":0,"title":"全艦俯視與炮位","changed":"上方為左舷，右方為艦艏。比較兩側副砲和防空砲、機庫、艇架與橫向彈射器。下方量測表可選取每個炮位。","limit":"俯視時被上一層遮住的炮座，仍按實際網格記在量測表內。圖案和裝備採入峽灣當天的復原圖，局部塗色仍有爭議。","sources":["d4","17","20","21","22","23","24"],"walk":"","key":"overhead","span":264,"cut":"orbit","img":["img/overhead-0.f33e01fc9.webp","img/overhead-1.fc89bb79f.webp"]},{"group":0,"title":"穿過艇架的單柱主桅","changed":"主桅由雙機庫頂中央承托。對照船舷相片，把原來伸到艇架旁的兩條斜柱撤去，改為逐段收細的桅身，補回方形瞭望台、梯級和後向信號燈。","limit":"主桅和斜桁按圖四定大致位置。橫桁掛點、絕緣子間距及索具弧度按照片推定。","sources":["pole","ww","d4"],"walk":"signal","key":"mainmast","span":34.601,"cut":"orbit","img":["img/mainmast-0.cf77dd4db.webp","img/mainmast-1.e7adf7d11.webp"]},{"group":0,"title":"後測距台的短桅","changed":"這支短桅立於後射控台頂。按機庫側面照片補上收細的底座、橫桁、斜撐和攀登踏級，保留 1941 年的雷達配置。","limit":"近照拍攝時裝備尚有變化。橫桁長度及細索接法是推定。","sources":["ww","fu","d4"],"walk":"pole","key":"pole","span":20.334,"cut":"orbit","img":["img/pole-0.0dd3b1c88.webp","img/pole-1.fc4314fdc.webp"]},{"group":0,"title":"信號旗繩的兩端","changed":"前桅左右各五條旗繩，現在由橫桁下的滑輪落到司令艦橋外沿的繫索架。主桅後方的旗繩則接到信號台。也刪除了原本完全重合的中線索。","limit":"照片可辨認旗繩的走向。每一條繩、繫索銷與滑輪的位置按模型空間推定。","sources":["ww","pole"],"walk":"wing","key":"halyard","span":6.32,"cut":"orbit","img":["img/halyard-0.ba69581e7.webp","img/halyard-1.2302100d7.webp"]},{"group":0,"title":"前桅上的主射控台","changed":"光學測距儀的中心保持在展示水線以上約 32 米。按圖四校正上蓋和頂部小支架。天線前後兩面之間有空隙，兩條測距管下有保護架。","limit":"同型設備的照片用於外形參照，前桅細部與後台有分別。可在量測表核對光軸和支架頂，兩者高度不同。","sources":["d4","hood","24"],"walk":"vor","key":"vor","span":17.437,"cut":"orbit","img":["img/vor-0.0d7a0500a.webp","img/vor-1.9966b3153.webp"]},{"group":0,"title":"後測距台的雷達陣面","changed":"把原先較厚的方塊改為約 4 × 2 米的網格陣面，設側框、背撐及下方支座。兩端光學罩也補回護架及鏡口。","limit":"KBismarck 標作 FuMO 23，Dramiński 標作 FuMO 27。兩者都描述約 4 × 2 米的天線，模型保留共同外形，網格數目為推定。","sources":["fu","25","kb","rf"],"walk":"aftupper","key":"meter","span":13.03,"cut":"orbit","img":["img/meter-0.cd27354a3.webp","img/meter-1.614280743.webp"]},{"group":0,"title":"前桅環廊的觀測器","changed":"環廊前方的一對改為帶俯仰架、手輪及斜向鏡筒的對空目標指示器。後方保留兩座雙筒望遠鏡柱。","limit":"依 Dramiński 的照片判讀採用兩座 ZAG。另有四座的說法，儀器外殼細部屬推定。","sources":["24","d4"],"walk":"vor","key":"zag","span":4.245,"cut":"orbit","img":["img/zag-0.181e0ea4f.webp","img/zag-1.53ceff9a5.webp"]},{"group":1,"title":"斜口煙囪與拱形護柵","changed":"原模型把頂部做成平面密格，下面還有幾片直立黑板。現在金屬外唇與防護柵分開，長肋跨過煙道，側面可見拱起的輪廓。","limit":"圖四用來校正斜度與總高度，近照用來辨認鋁色上緣和管列。外殼內的煙道分隔為示意。","sources":["d4","14","cp"],"walk":"funnel","key":"funnel","span":21.63,"cut":"orbit","img":["img/funnel-0.721852813.webp","img/funnel-1.207405eec.webp"]},{"group":1,"title":"從上方看煙道與管列","changed":"俯看能見到錯開的兩組深色開口、內唇、沿邊的小管與加強條，護柵下面有實際深度。","limit":"分組開口、管口數目及內壁深度按照片推定。這裏沒有復原整套鍋爐排煙管路。","sources":["cp","14","d4"],"walk":"funnel","key":"uptake","span":13.707,"cut":"orbit","img":["img/uptake-0.6c670775b.webp","img/uptake-1.d77f04643.webp"]},{"group":1,"title":"煙囪前側的活動罩","changed":"第 II、III 號探照燈位於煙囪平台前端。把半截圓筒改成有分段、樞軸和下圍板的圓頂護罩。兩邊都以合罩展示。","limit":"史料記載這一對有鉸接護罩。駛入峽灣當刻護罩是否打開，照片不足以確認。","sources":["25","cp","14"],"walk":"lights","key":"lights","span":8.463,"cut":"orbit","img":["img/lights-0.f811339b7.webp","img/lights-1.13675c814.webp"]},{"group":1,"title":"後探照燈的燈面與托架","changed":"七座大型探照燈的鏡面口徑約 1.5 米。後兩座位於 C 防空指揮台兩側，補回燈面遮光片、托架、側軸和底座。","limit":"另有三座較小信號燈，兩座在司令艦橋，另一座在主桅。遮光片角度及燈具朝向為展示設定。","sources":["25","ww","lp"],"walk":"signal","key":"projector","span":5.212,"cut":"orbit","img":["img/projector-0.f91f5a5c8.webp","img/projector-1.e1232fb1e.webp"]},{"group":1,"title":"前部夜戰台的瞄準儀","changed":"補上前部夜戰台的四具探照燈瞄準儀，每舷兩具。另有上層的雙聯 3.7 厘米炮和下層的單裝 2 厘米炮，同在第 142 肋位。","limit":"書中列出瞄準儀數量和所在甲板。雙筒鏡體、支柱、手柄及平面位置參照當時海軍光學器材推定。","sources":["25","21","22","d4"],"walk":"night","key":"night","span":8.224,"cut":"orbit","img":["img/night-0.c4ade9e5f.webp","img/night-1.cc95aa5e4.webp"]},{"group":1,"title":"後部夜戰台的觀測位置","changed":"在後甲板室上層的兩側各補一具探照燈瞄準儀。較近艉的開放式單裝炮為陸用式 2 厘米炮。","limit":"瞄準儀分前四、後二。書中未畫出精確底座，各自的橫向位置和觀測方向為推定。","sources":["25","23","d4"],"walk":"aftnight","key":"aft-night","span":9.172,"cut":"orbit","img":["img/aft-night-0.18463f344.webp","img/aft-night-1.8e38d409c.webp"]},{"group":1,"title":"前桅腳與煙囪平台梯","changed":"樓梯口的內側護欄原本穿過前桅下段。現在分成兩段，透過接板和抱箍固定在桅腳兩側。","limit":"前桅的位置按側影保留。梯口圍欄、抱箍和通往平台的階梯屬推定。這張俯剖切走了上層。","sources":["d4","cp"],"walk":"funnel","key":"mastfoot","span":6.95,"cut":"level","img":["img/mastfoot-0.4277afdfb.webp","img/mastfoot-1.43bdea55a.webp"]},{"group":2,"title":"前部兩座 SL-8","changed":"前部 A、B 站都在第 138 肋位附近。重做支筒、球罩下緣和兩側鏡筒，保留 4 米光學基線。平台只在連接上構的一側伸出。","limit":"球罩和支筒的比例按相片與側影調整，檢修面、接縫、鏡管開口角度為近似。","sources":["sl","24","d4"],"walk":"sl8","key":"sl8","span":11.19,"cut":"orbit","img":["img/sl8-0.ffe583f71.webp","img/sl8-1.965d7da43.webp"]},{"group":2,"title":"後部 C 站的開放式設備","changed":"後兩站沒有前部的球罩。C 站在主桅後方兩座探照燈之間，裝設開放式測距儀，兩端鏡頭留在外欄內。","limit":"後站基線有 3 米與 4 米兩說。參照訊問紀錄及 Dramiński 的判讀採約 3 米。英方紀錄對前站數值亦有出入。","sources":["nav","24","kb"],"walk":"signal","key":"aft-director","span":12.442,"cut":"orbit","img":["img/aft-director-0.c679953e2.webp","img/aft-director-1.ea0900880.webp"]},{"group":2,"title":"較低的 D 防空指揮台","changed":"D 站在後射控台再往艉的位置，比 C 站低。縮短過長的測距管，增設兩側觀測目鏡、調節輪、座圈和向外斜張的護欄。","limit":"後兩座的陸用式儀器以同期相片類比。書中兩個後站肋位重複，位置按圖四和英方描述分開處理。","sources":["d4","24","nav","flak"],"walk":"aftflak","key":"tiller","span":6.413,"cut":"orbit","img":["img/tiller-0.db9f46d1a.webp","img/tiller-1.2f29a4747.webp"]},{"group":2,"title":"前四座 10.5 厘米高射砲","changed":"前半部四座用 C/31d 砲架。縮窄兩管之間的距離，重做左右分離的護板、外露的後膛和下方轉座，移走沒有依據的兩張高腳凳。","limit":"這張圖從右舷前上方向後看，近側為盾板。兩款砲架的差異有文獻支持，後膛零件和控制器外形有推定。","sources":["n3","aa","20"],"walk":"flak31","key":"flak31","span":11.375,"cut":"orbit","img":["img/flak31-0.23055e308.webp","img/flak31-1.4b1de902e.webp"]},{"group":2,"title":"後四座 10.5 厘米高射砲","changed":"後半部四座是 C/37。與前部相比，護板向後延伸，從頂部和兩側包住更多砲尾。兩種砲架沒有共用一個外殼。","limit":"護板輪廓與管距依型制區分。檢修蓋、手輪和固定螺栓並無逐座詳圖。","sources":["20","21","n3"],"walk":"flak37","key":"flak37","span":9.74,"cut":"orbit","img":["img/flak37-0.d68609f44.webp","img/flak37-1.e0f9fe05d.webp"]},{"group":2,"title":"六座 15 厘米副砲","changed":"副砲塔重新做成分段斜頂，補上後門、觀測罩和側板接縫。只有左右舷中間的 II 號有兩側測距罩。","limit":"前後兩對外形與中間一對有別。測距罩保持關閉，當日各蓋狀態無法逐座確認。","sources":["20","n2","d4"],"walk":"secondary","key":"secondary","span":12.816,"cut":"orbit","img":["img/secondary-0.947d2438f.webp","img/secondary-1.f88a12d6c.webp"]},{"group":2,"title":"八座雙聯 3.7 厘米砲","changed":"按四對舷側位置重做雙聯座，保留長而細的雙管、敞開式托架、瞄準器及兩側俯仰手輪。","limit":"依同型砲架資料推定搖架、座位和小型附件，射向為靜態展示設定。","sources":["21","n4"],"walk":"flak37mm","key":"flak37mm","span":5.833,"cut":"orbit","img":["img/flak37mm-0.b726da251.webp","img/flak37mm-1.1e33c2576.webp"]},{"group":2,"title":"前桅四聯裝 2 厘米砲","changed":"1941 年 4 月的改裝把探照燈台兩邊的單裝換成四聯裝。這一對移到約第 140 肋位，重做四管、座架及瞄準裝置。","limit":"跟從 5 月時的配置。零件外形參照同型照片，欄杆與瞄準器位置近似。","sources":["23","n5","d4"],"walk":"vierling","key":"vierling","span":5.61,"cut":"orbit","img":["img/vierling-0.70cc5bfe8.webp","img/vierling-1.7539008d8.webp"]},{"group":2,"title":"單裝 2 厘米砲","changed":"十二座單裝之中，十座為海軍 C/30，另兩座採陸用式外形。補上環形照門、肩托和彈匣，分開處理不同底座。","limit":"保留艉上構的兩座陸用砲。曾短暫放在 Anton 頂部的那座已撤去，未納入 5 月外觀。","sources":["21","23","n5"],"walk":"leicht","key":"leicht","span":3.911,"cut":"orbit","img":["img/leicht-0.7d40aef29.webp","img/leicht-1.f81296460.webp"]},{"group":3,"title":"兩條橫向彈射器","changed":"兩條各約 16 米的彈射器在艦中對接。中段鋪齊平蓋板，伸到舷外的一段露出桁架。原先為步行挖出的中間缺口已取消。","limit":"按第 112–113 肋位取中間值，與圖四平面讀數相差約 0.9 米。展翼版本為展示配置，蓋板開合程度屬推定。","sources":["cat","25","d4"],"walk":"catapult","key":"catapult","span":37.86,"cut":"orbit","img":["img/catapult-0.214f47528.webp","img/catapult-1.4f4a112cf.webp"]},{"group":3,"title":"後部雙機庫門","changed":"依照片改成削角門框，門扇上有交叉加強筋、局部小門和橫移導軌。這個橫剖角度把前方遮擋的上構切走。","limit":"單機庫朝後，雙機庫朝前。外門以局部開啟展示，沒有足夠證據說明進入峽灣一刻的開度。","sources":["gate","ww","nav"],"walk":"gate","key":"gate","span":17.061,"cut":"cross","img":["img/gate-0.73a726b04.webp","img/gate-1.53e9d3136.webp"]},{"group":3,"title":"Ar 196 的停放方向","changed":"雙機庫內兩架飛機的機頭朝艉，機尾向門口分開，主桅從兩架機之間穿過。浮筒下有承托架。另外兩架放在煙囪兩側。","limit":"停放朝向和支承方式參照機庫圖與近照。確切偏角、機號對應哪個泊位及當日機翼狀態為展示推定。","sources":["17","hang","avi"],"walk":"stowage","key":"stowage","span":25.317,"cut":"level","img":["img/stowage-0.d05add962.webp","img/stowage-1.df371911a.webp"]},{"group":3,"title":"十二噸吊機的底座","changed":"原來高直的塔形底座改成低矮回轉盤，兩側是開孔支架。兩條主臂從樞軸升起，向吊臂端收窄。","limit":"港口相片中有吊臂向後的例子。5 月 21 日版本跟圖四向前收置，吊鉤和纜索長度為近似。","sources":["cr","cw","15","d4"],"walk":"crane","key":"crane","span":12.1,"cut":"orbit","img":["img/crane-0.5c31eb068.webp","img/crane-1.db51f5f59.webp"]},{"group":3,"title":"單機庫頂的汽艇","changed":"按 4 月後艇單重排小艇。左舷單機庫頂兩艘機動小艇，右舷有摩托舢舨及將官艇。撤去較早照片中重疊的小艇。","limit":"Dramiński 記錄四月前後調入調出的艇隻。模型按其記載及圖四展示八艘。KBismarck 的五月艇單則為十一艘，當中仍有划艇。頂棚及艇架按同型艇照片推定。","sources":["26","equipment","boats","d4"],"walk":"boats","key":"boats","span":21.78,"cut":"orbit","img":["img/boats-0.55b3c5599.webp","img/boats-1.019c7cc21.webp"]},{"group":3,"title":"四艘交通艇的高低差","changed":"後機庫頂的交通艇分內外兩排。外側艇由伸出機庫外壁的支架承托，內側較高。補上短駕駛室、艏側舷窗及弧頂篷。","limit":"四艘約 11.52 米的交通艇有記載。艇底承架、帆布顏色和收篷程度按照片推定。","sources":["ww","boats","26"],"walk":"boats","key":"aft-boats","span":22.12,"cut":"orbit","img":["img/aft-boats-0.f44ad5318.webp","img/aft-boats-1.755dd8df7.webp"]},{"group":3,"title":"主桅後方的信號台","changed":"在後機庫頂艇架之間補回橫向信號台。平台高於機庫頂，有掩蔽間、旗櫃、繫索列和一段由 D9 上來的陡梯。","limit":"相片可見平台與信號燈。細部另參考比例模型，旗櫃間距、窗式、梯位和精確標高為推定。","sources":["ww","25","analogy"],"walk":"signal","key":"signal","span":18.732,"cut":"orbit","img":["img/signal-0.b1226edfd.webp","img/signal-1.a2aa71132.webp"]},{"group":3,"title":"後部上層建築","changed":"從左舷斜看，依次可辨認吊機、雙機庫、交通艇懸臂、信號台、探照燈及短桅。這個角度用來核對各件之間的高低與前後關係。","limit":"艇架固定點及主桅腳的支撐按相片與可用空間推定。","sources":["ww","pole","17"],"walk":"signal","key":"aftpl","span":33.348,"cut":"orbit","img":["img/aftpl-0.1b023063b.webp","img/aftpl-1.2c5fe6150.webp"]},{"group":4,"title":"左舷艉錨與錨穴","changed":"原先橫杆加兩支直刺的外形已換成有弧度的錨冠、錨爪及銷。錨爪向艏，錨桿斜入左舷的橢圓形錨穴，上端接艉甲板。","limit":"相片能確認左舷位置與大致朝向。鑄件曲線、錨穴深度與內側固定方式按相片比例推定。","sources":["a4","d4"],"walk":"stern","key":"anchor","span":6.911,"cut":"orbit","img":["img/anchor-0.964cb3834.webp","img/anchor-1.a38312cf7.webp"]},{"group":4,"title":"艏錨跨過甲板邊","changed":"甲板邊、外板與錨穴一起收進去。錨鏈沿甲板進入弧形罩，錨冠伸出舷外，兩爪斜向後靠在錨床上。","limit":"早期實照仍有艏柱錨。本模型只按這些照片還原兩側艏錨形態，艏柱狀態跟隨 5 月圖四。","sources":["a1","a2","bow","d4"],"walk":"foreanchor","key":"fore-anchor","span":7.184,"cut":"orbit","img":["img/fore-anchor-0.d7e9aea12.webp","img/fore-anchor-1.3a3bc5430.webp"]},{"group":4,"title":"從正面檢查大西洋艏","changed":"兩側艏錨在左右舷緣各有凹口。中央沒有第三枚艏柱錨，保留空置錨床和導纜口。","limit":"相片拍攝日期不同。較早有中央錨的狀態不應直接套用到 5 月。艏部曲面與開孔形狀由圖像重建。","sources":["bg","a2","d4"],"walk":"bow","key":"bows-on","span":15.525,"cut":"orbit","img":["img/bows-on-0.579b26c1b.webp","img/bows-on-1.14a381e25.webp"]},{"group":4,"title":"艏樓中央絞盤","changed":"兩座錨鏈絞盤之間，增加一部較低的電動絞盤與兩個纜鼓。兩側補上錨鏈導引、鏈管雨罩、止鏈器與水管附件。","limit":"平面佈局與鏈管形態可參照檔案照片，紅白頂蓋依圖四。驅動裝置和罩內路徑未作實物級復原。","sources":["22","a3","d4"],"walk":"capstan","key":"capstan","span":13.183,"cut":"orbit","img":["img/capstan-0.f871c4d69.webp","img/capstan-1.7b09ba655.webp"]},{"group":4,"title":"舷側的掃雷具","changed":"在上層建築兩側加上八件 Ottergerät，補回錐形端部、翼片、收納架和束帶。","limit":"Dramiński 記八件，KBismarck 提到六件可用，兩者的統計口徑可能不同。模型取八件，除右舷 Bruno 附近外，其餘位置未逐件核實。","sources":["26","27","equipment","dog"],"walk":"paravane","key":"paravane","span":5.729,"cut":"orbit","img":["img/paravane-0.ee90d8a1f.webp","img/paravane-1.abca333a6.webp"]},{"group":4,"title":"前副砲旁的兩排通風口","changed":"右舷照片可見上四、下三個百葉口、多片掀蓋、朝下打開的舷窗蓋及直梯。重做甲板室肩部，換走原來的長斜梯與外門，梯頂有伸出甲板邊的小格柵。","limit":"直梯位置用圖四和相片估算。各通風口開合程度是所選照片的狀態，未能確認 5 月 21 日當天是否一致。","sources":["ventview","d4"],"walk":"intakes","key":"intakes","span":8.246,"cut":"orbit","img":["img/intakes-0.ab8dc0f67.webp","img/intakes-1.1bd560d0b.webp"]},{"group":4,"title":"左舷收口與側門","changed":"左舷在斜收的艙壁上多一道設於兩個舷窗之間的門。打開後可穿過這段艙壁，往前部艙室或下一層。","limit":"按砲座方位判讀另一張照片的舷側。該照沒有確切日期，門的前後位置與其他部件是否左右相同仍有不確定性。","sources":["portview","ventview","18"],"walk":"portreturn","key":"port-return","span":10.477,"cut":"orbit","img":["img/port-return-0.5f3e9b663.webp","img/port-return-1.414da4bbf.webp"]},{"group":4,"title":"Bruno 右舷的掃雷具","changed":"砲座後方有一件靠艙壁收起的掃雷具，上面是兩個外開風口。重做托架、兩條箍帶、尾翼和旁邊套上帆布的索盤。","limit":"船廠照片攝於 1940 年，這裏沿用照片配置。收納方向和形狀有照片可循，確切尺寸、細小固定件與帆布顏色為推定。","sources":["backb","18","dog"],"walk":"otter","key":"otter","span":6.85,"cut":"orbit","img":["img/otter-0.e7fb322ea.webp","img/otter-1.494764528.webp"]},{"group":4,"title":"第二道防浪板的通道","changed":"照右舷船廠相，在防浪板前面補上收起的掃雷具吊臂，將有鉸的過道板放平，整段有實際甲板可通過。","limit":"全艦四支小吊臂見於書面記載。照片可見後一道防浪板右舷的一支，左舷及前面另一對的位置按對稱推定。","sources":["18","armb","27"],"walk":"washplate","key":"washplate","span":12.391,"cut":"orbit","img":["img/washplate-0.98d98393b.webp","img/washplate-1.c6b88acf1.webp"]},{"group":4,"title":"後甲板的兩組收納架","changed":"艉端左右補回兩組 WBD 架，每架三件靜態深水炸彈模型，保留中央艉錨鏈口和導纜位置。","limit":"記錄支持出擊前已裝兩組，精確支架位置、外形和備用件收納不詳。未臆造齊整的備用件陣列。","sources":["23","nav"],"walk":"stern","key":"stern-deck","span":16.75,"cut":"orbit","img":["img/stern-deck-0.95ccb52b6.webp","img/stern-deck-1.99d8b15c3.webp"]},{"group":4,"title":"艉部舷窗、踏級及窄台","changed":"上下兩列舷窗按側視圖錯開。艉部補上短踏級、舷外窄台及斜撐，左舷錨穴另讓出空間。","limit":"依圖像判斷舷窗分組，沒有逐孔施工座標。舷窗以外框與暗色鏡面表現。","sources":["d4","a4"],"walk":"stern","key":"hull","span":17.771,"cut":"orbit","img":["img/hull-0.4c07a6b5e.webp","img/hull-1.a1de3be33.webp"]},{"group":4,"title":"水線上的黑白斜紋","changed":"保留進入峽灣前的船體條紋和艏艉假浪。深色水線帶上緣提高，黑白條紋及假浪仍向下延伸。","limit":"這裏關閉海面，方便看全水線帶。黑白相片無法準確還原油漆色調，顏色與磨損程度為估算。","sources":["d4","pole"],"walk":"starboard","key":"belt","span":66.15,"cut":"orbit","img":["img/belt-0.ae6f1439b.webp","img/belt-1.1b1ed5063.webp"]},{"group":4,"title":"兩舷水下的水聽器","changed":"第 XIX 區兩側各有 60 個 GHG 探頭，更靠艏的第 XXI 區每邊另有一個 NHG。面板沿外殼曲率排列。","limit":"書面資料確定分區與數量。三列 U 形只是參考模型推定的排法，未按船廠施工圖證實。","sources":["26","layout"],"walk":"","key":"ghg","span":6.35,"cut":"orbit","img":["img/ghg-0.51e18feca.webp","img/ghg-1.5b270331d.webp"]},{"group":4,"title":"水線下的消磁纜外罩","changed":"沿主裝甲帶下緣加入兩舷的 MES 消磁纜外罩，貼合曲面至兩端收窄。下方可見水聽器陣列。","limit":"資料記錄外置的消磁纜沿船身大部分長度敷設。位置深度、護罩截面、固定間距及首尾轉入點屬推定。","sources":["27","26"],"walk":"","key":"cable","span":22.197,"cut":"orbit","img":["img/cable-0.66d8f316b.webp","img/cable-1.8bd1021c1.webp"]},{"group":4,"title":"艦艏底部的圓蓋","changed":"船塢照片可見艏柱最底部有圓形端蓋。模型在艏底整流外板補回圓蓋，保持 Bugspiere 收起時的輪廓。","limit":"照片只見外表。蓋板直徑、弧度、周邊固定件與防污漆色調按比例推定。","sources":["13","27"],"walk":"","key":"forefoot","span":5.286,"cut":"orbit","img":["img/forefoot-0.41bdc9cfa.webp","img/forefoot-1.de9a11833.webp"]},{"group":4,"title":"按肋距校正舭龍骨","changed":"左右舭龍骨沿艦底弧面展開，按第 94.8 至 147.1 肋位保留約 52.3 米長，按每邊約 55 平方米校闊。","limit":"圖四的舭龍骨畫得較長。這項優先採用記錄的肋位與面積，端部漸收和包邊形狀為推定。","sources":["10","d4"],"walk":"","key":"strut","span":62.222,"cut":"orbit","img":["img/strut-0.0f95f150e.webp","img/strut-1.822c0c117.webp"]},{"group":4,"title":"三軸與向內傾斜的雙舵","changed":"保留中央與兩側推進軸錯開的佈局，重做雙舵外形和軸承過渡，兩舵各向內傾約 8 度。","limit":"舵面和螺槳直徑按技術資料，葉片曲面、軸套與艉部水下線型參照船塢照片。","sources":["16","pr","mach"],"walk":"","key":"keel","span":38.82,"cut":"orbit","img":["img/keel-0.6e49308de.webp","img/keel-1.aa43ae6a8.webp"]},{"group":5,"title":"Bruno 主砲室俯剖","changed":"從上方切進雙聯砲室。左右砲尾後方分別有托架、砲閂端面、操作位置與側邊通道。後方可見橫跨兩舷的測距儀。","limit":"佈局參考剖面和生還者訊問。同型實物只用來補足外觀。座椅、儀表、機殼細節與空隙皆為推定。","sources":["nav","sec","19","n1"],"walk":"gunroom","key":"gunroom","span":20.614,"cut":"level","img":["img/gunroom-0.4686e72ce.webp","img/gunroom-1.00434b6a7.webp"]},{"group":5,"title":"沿 Bruno 右砲剖開","changed":"各層從下而上有砲彈與裝藥轉運位置、支承與機械層、額外平台、旋轉機構和砲室。原本連續的平板已為升降通道留出實際開口。","limit":"剖面偏離中線，經過右砲。因此部分在兩砲之間的升降通道不會同時顯示。切回中線可看中央部分。","sources":["sec","17","18","nav"],"walk":"bruno","key":"hoists","span":43.718,"cut":"axial","img":["img/hoists-0.5820015ea.webp","img/hoists-1.c2228895c.webp"]},{"group":5,"title":"橫切檢查砲座","changed":"固定的裝甲筒包圍內部轉台，中央兩組主升降通道在左右砲之間。後方另有後備通道。Bruno 和 Cäsar 較高，各多一層中間平台。","limit":"橫剖實際切走砲座前半。樓梯側向位置、各層隔板與機械罩為重建，沒有模擬機件運動。","sources":["nav","sec","18"],"walk":"train","key":"bruno-cross","span":46.53,"cut":"cross","img":["img/bruno-cross-0.dcd1a52c6.webp","img/bruno-cross-1.47dcacdc3.webp"]},{"group":5,"title":"中部副砲室俯剖","changed":"兩門 15 厘米砲的尾部、內部托架和後端測距筒按中間一對砲塔分開建模。另兩對不裝這條測距筒。","limit":"內部為剖面展示。座位與機械外形屬推定，沒有為步行加大砲室或開門。","sources":["20","n2"],"walk":"secondary","key":"secondary-room","span":14.92,"cut":"level","img":["img/secondary-room-0.059ec2e05.webp","img/secondary-room-1.80d98a151.webp"]},{"group":5,"title":"前副砲的五層結構","changed":"前面一對副砲較靠近中線，共五層。中間與後面兩對位於裝甲甲板斜面上方，按四層處理。下部通道穿過對應的甲板開口。","limit":"層數按書面資料。小型支承、轉運筒斷面和設備間距是推定。「行到附近」會帶到外部甲板。","sources":["20","n2"],"walk":"foregun","key":"secondary-cut","span":25.245,"cut":"axial","img":["img/secondary-cut-0.05db4d5a9.webp","img/secondary-cut-1.113667219.webp"]}],"refs":{"10":["Dramiński · 頁 10","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=12"],"13":["Dramiński · 頁 13","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=15"],"14":["Dramiński · 頁 14","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=16"],"15":["Dramiński · 頁 15","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=17"],"16":["Dramiński · 頁 16","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=18"],"17":["Dramiński · 頁 17","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=19"],"18":["Dramiński · 頁 18","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=20"],"19":["Dramiński · 頁 19","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=21"],"20":["Dramiński · 頁 20","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=22"],"21":["Dramiński · 頁 21","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=23"],"22":["Dramiński · 頁 22","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=24"],"23":["Dramiński · 頁 23","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=25"],"24":["Dramiński · 頁 24","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=26"],"25":["Dramiński · 頁 25","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=27"],"26":["Dramiński · 頁 26","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=28"],"27":["Dramiński · 頁 27","https://api.pageplace.de/preview/DT0400.9781472829023_A35506797/preview-9781472829023_A35506797.pdf#page=29"],"a1":["右舷艏錨實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/6_bism18.jpg"],"a2":["艏錨正面實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/raich_142.jpg"],"a3":["艏樓平面圖","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/26.jpg"],"a4":["左舷艉錨實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/18_b1.jpg"],"aa":["10.5 cm 砲座近照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/bism_0436.jpg"],"analogy":["信號台 · 比例模型參照","https://www.agoramodels.com/site/assets/files/9203/bismarck-pack10_2.pdf#page=18"],"armb":["德國聯邦檔案館 · Bild 193-05-3-39","https://www.bild.bundesarchiv.de/dba/de/search/?query=Bild+193-05-3-39"],"avi":["KBismarck · 艦載機","https://www.kbismarck.com/avioni.html"],"backb":["德國聯邦檔案館 · Bild 193-05-3-38","https://www.bild.bundesarchiv.de/dba/de/search/?query=Bild+193-05-3-38"],"bg":["早期艏柱錨實照","https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_193-01-7-08A,_Schlachtschiff_Bismarck.jpg"],"boats":["交通艇實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/6_bism14.jpg"],"bow":["就役時右舷相片","https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101II-MN-1361-16A,_Schlachtschiff_Bismarck,_Indienststellung.jpg"],"cat":["左舷彈射器實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/6_bism6.jpg"],"cp":["煙囪燈台實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/6_bism072.jpg"],"cr":["主吊機實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/6_bism15.jpg"],"cw":["吊機側視圖","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/constr16.jpg"],"d4":["González López · 圖四","https://www.kbismarck.com/drawings.html"],"dog":["掃雷具實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/constr41.jpg"],"equipment":["KBismarck · 艇單與掃雷具","https://www.kbismarck.com/oequipment.html"],"flak":["德軍陸用測距儀類比","https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-301-1957-13,_Nordfrankreich,_Flak-Entfernungsmesser.jpg"],"fu":["後測距台 · 照片 039","https://www.kbismarck.com/photo039.html"],"gate":["後部機庫門實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/6_bism8.jpg"],"hang":["機庫配置圖","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/17.jpg"],"hood":["HMS Hood Association · 光軸高度","https://www.hmshood.org.uk/history/denmarkstrait/firstsight.htm"],"kb":["KBismarck · 射控與雷達","https://www.kbismarck.com/controltiri.html"],"layout":["探頭排列 · 模型類比","https://forum.finescale.com/t/revell-1-350-bismarck-wip/204703"],"lp":["前部探照燈實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/6_bism071.jpg"],"mach":["KBismarck · 推進系統","https://www.kbismarck.com/propulsioni.html"],"n1":["38 cm · 同型砲參照","https://www.navweaps.com/Weapons/WNGER_15-52_skc34.php"],"n2":["15 cm · 型制參照","https://www.navweaps.com/Weapons/WNGER_59-55_skc28.php"],"n3":["10.5 cm · 兩款砲架","https://www.navweaps.com/Weapons/WNGER_41-65_skc33.php"],"n4":["3.7 cm · 型制參照","https://www.navweaps.com/Weapons/WNGER_37mm-83_skc30.php"],"n5":["2 cm · 型制參照","https://www.navweaps.com/Weapons/WNGER_20mm-65_c30.php"],"nav":["英國海軍部 · 1941 年訊問紀錄","https://www.uboatarchive.net/Int/BismarckINT.htm"],"pole":["右舷與主桅實照","https://www.worldwarphotos.info/gallery/germany/kriegsmarine/bismarck/bismarck-battleship-right/"],"portview":["前砲群旁的艙門照片","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/constr8.jpg"],"pr":["船塢內的雙舵與推進軸","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/bism_04382.jpg"],"rf":["雷達陣面近照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/6_bism091.jpg"],"sec":["38 cm 砲塔剖面圖","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/10.jpg"],"sl":["SL-8 實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/6_bism5.jpg"],"ventview":["右舷前部上層建築實照","https://seawarpeace.com/deutsch/schlachtschiff/images/30_bismark/big/21-3448583-bismarck7.jpg"],"ww":["雙機庫與主桅近照","https://www.worldwarphotos.info/gallery/germany/kriegsmarine/bismarck/battleship-bismarck-superstructure-2/"]},"rows":[{"item":"主桅頂","axis":"Z","model":48.444,"drawing_px":0,"reference":48.282,"diff":0.162,"view":"elevation","note":""},{"item":"前桅頂","axis":"Z","model":42.651,"drawing_px":71,"reference":42.292,"diff":0.359,"view":"elevation","note":""},{"item":"前桅射控台頂部附件","axis":"Z","model":34.585,"drawing_px":162,"reference":34.614,"diff":-0.029,"view":"vor","note":""},{"item":"前桅測距儀光軸","axis":"Z","model":31.995,"drawing_px":191.5,"reference":32.125,"diff":-0.13,"view":"vor","note":"光學端窗中心"},{"item":"煙囪護柵最高點","axis":"Z","model":25.065,"drawing_px":277,"reference":24.911,"diff":0.154,"view":"funnel","note":""},{"item":"SL-8 球面頂","axis":"Z","model":18.989,"drawing_px":348,"reference":18.921,"diff":0.068,"view":"sl8","note":"不連頂部附件"},{"item":"Anton 砲室頂部","axis":"Z","model":10.65,"drawing_px":448,"reference":10.484,"diff":0.166,"view":"anton","note":""},{"item":"Bruno 砲室頂部","axis":"Z","model":14.116,"drawing_px":407,"reference":13.943,"diff":0.173,"view":"bruno","note":""},{"item":"Cäsar 砲室頂部","axis":"Z","model":14.034,"drawing_px":408,"reference":13.858,"diff":0.176,"view":"caesar","note":""},{"item":"Dora 砲室頂部","axis":"Z","model":10.26,"drawing_px":453,"reference":10.062,"diff":0.198,"view":"aft","note":""},{"item":"Anton 右砲口","axis":"X","model":88.455,"drawing_px":2576,"reference":88.38,"diff":0.075,"view":"fore","note":""},{"item":"Bruno 右砲口","axis":"X","model":70.255,"drawing_px":2363,"reference":70.408,"diff":-0.153,"view":"fore","note":""},{"item":"Cäsar 右砲口","axis":"X","model":-77.555,"drawing_px":615,"reference":-77.074,"diff":-0.481,"view":"aft","note":""},{"item":"Dora 右砲口","axis":"X","model":-95.755,"drawing_px":395,"reference":-95.635,"diff":-0.12,"view":"aft","note":""},{"item":"彈射器中心","axis":"X","model":-10.5,"drawing_px":1415,"reference":-9.576,"diff":-0.924,"view":"catapult","note":"模型採用第 112–113 肋位中間"},{"item":"舭龍骨長度","axis":"L","model":52.319,"drawing_px":null,"reference":52.3,"diff":0.019,"view":"strut","note":"比較 Dramiński 頁 10 的肋距，連端部包邊"}],"stations":[{"name":"38 cm · Anton","f":192.55,"ref":192.5,"page":17,"view":"anton","sites":[{"x":69.55,"y":0.0,"floor":4.962,"id":"Anton  ·  Drehbühne · 旋轉機構層","key":"anton-192550-cl"}],"note":""},{"name":"38 cm · Bruno","f":174.35,"ref":174.5,"page":17,"view":"bruno","sites":[{"x":51.35,"y":0.0,"floor":7.658,"id":"Bruno  ·  Drehbühne · 旋轉機構層","key":"bruno-174350-cl"}],"note":""},{"name":"2 cm · 上甲板前","f":167.5,"ref":167.5,"page":22,"view":"leicht","sites":[{"x":44.5,"y":-8.92,"floor":5.305,"id":"2 cm C/30 · Stb 44.5","key":"leicht-167500-stb"},{"x":44.5,"y":8.92,"floor":5.305,"id":"2 cm C/30 · Bb 44.5","key":"leicht-167500-bb"}],"note":""},{"name":"3.7 cm · 前甲板室","f":164.5,"ref":164.5,"page":21,"view":"flak37mm","sites":[{"x":41.5,"y":-5.78,"floor":7.771,"id":"3.7 cm SK C/30 · Stb 41.5","key":"flak37mm-164500-stb"},{"x":41.5,"y":5.78,"floor":7.771,"id":"3.7 cm SK C/30 · Bb 41.5","key":"flak37mm-164500-bb"}],"note":""},{"name":"15 cm · I","f":150.0,"ref":150.0,"page":20,"view":"secondary","sites":[{"x":27.0,"y":-9.51,"floor":5.003,"id":"15 cm · Stb I","key":"secondary-150000-stb"},{"x":27.0,"y":9.51,"floor":5.003,"id":"15 cm · Bb I","key":"secondary-150000-bb"}],"note":""},{"name":"3.7 cm · 前桅上層","f":142.0,"ref":142,"page":21,"view":"flak37mm","sites":[{"x":19.0,"y":-4.56,"floor":18.251,"id":"3.7 cm SK C/30 · Stb 19","key":"flak37mm-142000-stb"},{"x":19.0,"y":4.56,"floor":18.251,"id":"3.7 cm SK C/30 · Bb 19","key":"flak37mm-142000-bb"}],"note":""},{"name":"2 cm · 前桅下層","f":142.0,"ref":142,"page":22,"view":"night","sites":[{"x":19.0,"y":-4.15,"floor":15.671,"id":"2 cm C/30 · Stb 19","key":"night-142000-stb"},{"x":19.0,"y":4.15,"floor":15.671,"id":"2 cm C/30 · Bb 19","key":"night-142000-bb"}],"note":""},{"name":"10.5 cm · C/31d · 1","f":140.5,"ref":140.5,"page":20,"view":"flak31","sites":[{"x":17.5,"y":-10.83,"floor":7.774,"id":"Doppellafette C/31d · Stb 1","key":"flak31-140500-stb"},{"x":17.5,"y":10.83,"floor":7.774,"id":"Doppellafette C/31d · Bb 1","key":"flak31-140500-bb"}],"note":""},{"name":"2 cm · 四聯裝","f":140.0,"ref":140,"page":23,"view":"vierling","sites":[{"x":17.0,"y":-4.418,"floor":25.241,"id":"2 cm Flakvierling C/38 · Stb 17","key":"vierling-140000-stb"},{"x":17.0,"y":4.418,"floor":25.241,"id":"2 cm Flakvierling C/38 · Bb 17","key":"vierling-140000-bb"}],"note":""},{"name":"SL-8 · A / B","f":138.0,"ref":138,"page":24,"view":"sl8","sites":[{"x":15.0,"y":-6.974,"floor":7.757,"id":"Flakleitstand A · SL-8 · 支筒及側檢修台","key":"sl8-138000-stb"},{"x":15.0,"y":6.974,"floor":7.757,"id":"Flakleitstand B · SL-8 · 支筒及側檢修台","key":"sl8-138000-bb"}],"note":""},{"name":"15 cm · II","f":131.5,"ref":131.5,"page":20,"view":"secondary","sites":[{"x":8.5,"y":-14.25,"floor":4.939,"id":"15 cm · Stb II","key":"secondary-131500-stb"},{"x":8.5,"y":14.25,"floor":4.939,"id":"15 cm · Bb II","key":"secondary-131500-bb"}],"note":""},{"name":"10.5 cm · C/31d · 2","f":123.5,"ref":123.5,"page":20,"view":"flak31","sites":[{"x":0.5,"y":-10.84,"floor":7.774,"id":"Doppellafette C/31d · Stb 2","key":"flak31-123500-stb"},{"x":0.5,"y":10.84,"floor":7.774,"id":"Doppellafette C/31d · Bb 2","key":"flak31-123500-bb"}],"note":""},{"name":"2 cm · 煙囪","f":119.0,"ref":119,"page":23,"view":"leicht","sites":[{"x":-4.0,"y":-4.53,"floor":18.241,"id":"2 cm C/30 · Stb -4","key":"leicht-119000-stb"},{"x":-4.0,"y":4.53,"floor":18.241,"id":"2 cm C/30 · Bb -4","key":"leicht-119000-bb"}],"note":""},{"name":"10.5 cm · C/37 · 3","f":105.5,"ref":105.5,"page":20,"view":"flak37","sites":[{"x":-17.5,"y":-10.28,"floor":7.774,"id":"Doppellafette C/37 · Stb 3","key":"flak37-105500-stb"},{"x":-17.5,"y":10.28,"floor":7.774,"id":"Doppellafette C/37 · Bb 3","key":"flak37-105500-bb"}],"note":""},{"name":"15 cm · III","f":98.0,"ref":98.0,"page":20,"view":"secondary","sites":[{"x":-25.0,"y":-14.36,"floor":4.938,"id":"15 cm · Stb III","key":"secondary-98000-stb"},{"x":-25.0,"y":14.36,"floor":4.938,"id":"15 cm · Bb III","key":"secondary-98000-bb"}],"note":""},{"name":"後防空指揮台 C","f":95.429,"ref":95.5,"page":24,"view":"aft-director","sites":[{"x":-27.571,"y":0.0,"floor":13.07,"id":"Flakleitstand C · 約 3 m（推定）","key":"aft-director-95429-cl"}],"note":""},{"name":"10.5 cm · C/37 · 4","f":90.5,"ref":90.5,"page":20,"view":"flak37","sites":[{"x":-32.5,"y":-9.66,"floor":7.774,"id":"Doppellafette C/37 · Stb 4","key":"flak37-90500-stb"},{"x":-32.5,"y":9.66,"floor":7.774,"id":"Doppellafette C/37 · Bb 4","key":"flak37-90500-bb"}],"note":""},{"name":"3.7 cm · 後甲板室","f":86.0,"ref":86,"page":21,"view":"flak37mm","sites":[{"x":-37.0,"y":-6.71,"floor":10.411,"id":"3.7 cm SK C/30 · Stb -37","key":"flak37mm-86000-stb"},{"x":-37.0,"y":6.71,"floor":10.411,"id":"3.7 cm SK C/30 · Bb -37","key":"flak37mm-86000-bb"}],"note":""},{"name":"2 cm · 陸用式","f":81.0,"ref":81,"page":23,"view":"aft-night","sites":[{"x":-42.0,"y":-3.89,"floor":13.104,"id":"2 cm Flak 30 · Heer · Stb -42","key":"aft-night-81000-stb"},{"x":-42.0,"y":3.89,"floor":13.104,"id":"2 cm Flak 30 · Heer · Bb -42","key":"aft-night-81000-bb"}],"note":""},{"name":"2 cm · 後甲板室","f":80.0,"ref":80,"page":23,"view":"leicht","sites":[{"x":-43.0,"y":-6.91,"floor":10.401,"id":"2 cm C/30 · Stb -43","key":"leicht-80000-stb"},{"x":-43.0,"y":6.91,"floor":10.401,"id":"2 cm C/30 · Bb -43","key":"leicht-80000-bb"}],"note":""},{"name":"後防空指揮台 D","f":75.797,"ref":null,"page":24,"view":"tiller","sites":[{"x":-47.203,"y":0.0,"floor":10.43,"id":"Flakleitstand D · 約 3 m（推定）","key":"tiller-75797-cl"}],"note":"原書與 C 重複，未列差值"},{"name":"3.7 cm · 後高砲台","f":74.0,"ref":74,"page":21,"view":"flak37mm","sites":[{"x":-49.0,"y":-7.13,"floor":7.771,"id":"3.7 cm SK C/30 · Stb -49","key":"flak37mm-74000-stb"},{"x":-49.0,"y":7.13,"floor":7.771,"id":"3.7 cm SK C/30 · Bb -49","key":"flak37mm-74000-bb"}],"note":""},{"name":"38 cm · Cäsar","f":64.35,"ref":64.5,"page":17,"view":"caesar","sites":[{"x":-58.65,"y":0.0,"floor":7.658,"id":"Cäsar  ·  Drehbühne · 旋轉機構層","key":"caesar-64350-cl"}],"note":""},{"name":"2 cm · 上甲板後","f":56.0,"ref":56,"page":22,"view":"leicht","sites":[{"x":-67.0,"y":-9.41,"floor":5.223,"id":"2 cm C/30 · Stb -67","key":"leicht-56000-stb"},{"x":-67.0,"y":9.41,"floor":5.223,"id":"2 cm C/30 · Bb -67","key":"leicht-56000-bb"}],"note":""},{"name":"38 cm · Dora","f":46.15,"ref":46.0,"page":17,"view":"aft","sites":[{"x":-76.85,"y":0.0,"floor":4.962,"id":"Dora  ·  Drehbühne · 旋轉機構層","key":"aft-46150-cl"}],"note":""}]}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+const {parts,groups,rows,refs,revision,base,stations}=JSON.parse(el('data').textContent);
+el('data').remove();
+const plate=el('plate'),slider=el('slider'),contents=el('contents'),root=document.documentElement;
+const pad=i=>String(i+1).padStart(2,'0');
+const text=(id,value)=>{el(id).textContent=value};
+function append(parent,tag,value,cls=''){
+ const e=document.createElement(tag);e.textContent=value;e.className=cls;parent.appendChild(e);return e
+}
+function icon(id){
+ const e=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ const u=document.createElementNS(e.namespaceURI,"use");
+ e.setAttribute("class","ico");e.setAttribute("aria-hidden","true");u.setAttribute("href","#"+id);e.append(u);return e
+}
+const link=i=>'?part='+encodeURIComponent(parts[i].key);
+const model=key=>'../?view='+encodeURIComponent(key);
+const matchIndex=()=>Math.max(0,parts.findIndex(q=>q.key===new URL(location.href).searchParams.get('part')));
+const clean=s=>s.toLocaleLowerCase().normalize('NFKD').replace(/[\s\u0300-\u036f\-·.\/]/gu,'').replaceAll('炮','砲').replaceAll('烟','煙');
+let active=-1,generation=0;
+const tabs=[],options=[],sections=[];
+for(const [i,name] of groups.entries()){
+ const btn=append(el('topics'),'button',name);
+ btn.onclick=()=>show(parts.findIndex(q=>q.group===i));
+ const sec=append(el('list'),'section','');
+ append(sec,'h3',name);
+ const nav=append(sec,'nav','');
+ tabs.push(btn);sections.push(sec);
+ parts.forEach((part,j)=>{
+  if(part.group!==i)return;
+  const e=append(nav,'a','');e.href=link(j);append(e,'span',pad(j),'indexn');append(e,'span',part.title);
+  e.dataset.index=String(j);
+  e.onclick=evt=>{
+   if(evt.ctrlKey||evt.metaKey||evt.shiftKey||evt.altKey)return;
+   evt.preventDefault();contents.close();show(j)
+  };
+  options[j]={e,query:clean([part.title,name,part.key,part.changed,part.limit].join(' '))}
+ })
+}
+function select(e,on){
+ if(on)e.setAttribute('aria-current','true');else e.removeAttribute('aria-current')
+}
+function revealTab(i){
+ const x=tabs[i].getBoundingClientRect(),a=el('topics').getBoundingClientRect();
+ if(x.left<a.left||x.right>a.right)el('topics').scrollLeft+=((x.left+x.right)-(a.left+a.right))/2
+}
+function search(){
+ const term=clean(el('find').value);
+ const numeric=/^\d{1,2}$/.test(el('find').value.trim());
+ for(const [j,{e,query}] of options.entries())e.hidden=numeric?Number(term)!==j+1:!query.includes(term);
+ for(const section of sections)section.hidden=!section.querySelector('a:not([hidden])');
+ el('empty').hidden=sections.some(e=>!e.hidden);contents.scrollTop=0
+}
+el('find').oninput=search;
+el('find').onkeydown=e=>{
+ if(!e.isComposing&&e.key==='Enter'){e.preventDefault();el('list').querySelector('a:not([hidden])')?.click()}
+};
+el('browse').onclick=()=>{
+ el('find').value='';contents.showModal();search();el('find').focus({preventScroll:true})
+};
+el('dismiss').onclick=()=>contents.close();
+contents.onclick=e=>{
+ if(e.target!==contents)return;
+ const b=contents.getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)contents.close()
+};
+function setSplit(){
+ const n=Number(slider.value)/10;
+ plate.style.setProperty('--line',n+'%');
+ slider.setAttribute('aria-valuetext','修訂前佔 '+Math.round(n)+'%');
+ const limit=100*Math.min(85,plate.clientWidth*.22)/plate.clientWidth;
+ plate.querySelector('.old').style.visibility=n<limit&&plate.dataset.mode==='both'?'hidden':'';
+ plate.querySelector('.fresh').style.visibility=100-n<limit&&plate.dataset.mode==='both'?'hidden':''
+}
+slider.addEventListener('input',setSplit);
+new ResizeObserver(setSplit).observe(plate);
+function mode(name){
+ plate.dataset.mode=name;
+ all('button[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===name)));
+ if(name==='both'&&(Number(slider.value)<20||Number(slider.value)>980))slider.value=500;
+ setSplit()
+}
+all('button[data-mode]').forEach(b=>{b.onclick=()=>mode(b.dataset.mode)});
+function enlarge(on){
+ root.classList.toggle('large',on);
+ const f=el('focus');
+ if(on){
+  f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');f.setAttribute('aria-labelledby','fulltitle');
+  document.body.style.setProperty('padding-right',Math.max(0,window.innerWidth-root.clientWidth)+'px')
+ }else{
+  for(const a of ['role','aria-modal','aria-labelledby'])f.removeAttribute(a);
+  document.body.style.removeProperty('padding-right')
+ }
+ for(const e of all('header, #toolbar, #text, #measure, footer'))e.inert=on;
+ el('expand').querySelector('use').setAttribute('href',on?'#close':'#zoom');
+ el('expand').querySelector('span').textContent=on?'收起':'放大';
+ el('expand').focus({preventScroll:true})
+}
+el('expand').onclick=()=>enlarge(!root.classList.contains('large'));
+async function display(q){
+ const token=++generation;
+ plate.setAttribute('aria-busy','true');el('retry').hidden=true;
+ el('status').hidden=false;text('state','正在載入對照圖…');
+ const pictures=q.img.map(url=>{
+  const i=new Image();i.decoding='async';i.src=url;return i
+ });
+ try{
+  await Promise.all(pictures.map(img=>img.decode()));
+  if(token!==generation)return;
+  for(const [i,id]of ['before','after'].entries()){
+   const img=pictures[i];img.id=id;img.alt=q.title+' · '+(i===0?'修訂前':'修訂後');
+   el(id).replaceWith(img)
+  }
+  plate.dataset.pair=q.key;el('status').hidden=true
+ }catch{
+  if(token!==generation)return;
+  text('state','未能載入這組圖片。');el('retry').hidden=false
+ }finally{
+  if(token===generation)plate.setAttribute('aria-busy','false')
+ }
+}
+el('retry').onclick=()=>display(parts[active]);
+function show(i,push=true){
+ i=(i+parts.length)%parts.length;
+ const q=parts[i],start=active<0;
+ if(push&&i!==active)history.pushState(null,'',link(i));
+ active=i;
+ const k=q.group;
+ tabs.forEach((t,j)=>select(t,j===k));revealTab(k);
+ options.forEach(({e},j)=>select(e,j===i));
+ document.title=q.title+' · 艦貌考證 · 俾斯麥號';
+ text('title',q.title);text('fulltitle',pad(i)+'　'+q.title);
+ text('counter',pad(i));text('total','/ '+parts.length);text('category',groups[k]);
+ text('changed',q.changed);text('limit',q.limit);
+ text('scale','畫面寬 '+Number(q.span.toFixed(2))+' 米');
+ text('angle',({axial:'縱向剖面',cross:'橫向剖面',level:'水平剖面',orbit:'外觀'})[q.cut]+' · 相同倍率');
+ el('view').href=model(q.key);
+ el('walk').hidden=el('walkNote').hidden=!q.walk;
+ if(q.walk)el('walk').href='../?walk='+encodeURIComponent(q.walk);else el('walk').removeAttribute('href');
+ const ref=el('sources');ref.replaceChildren();
+ for(const s of q.sources){
+  const [name,url]=refs[s],e=append(ref,'a',name);e.href=url;e.rel='noopener noreferrer';e.target='_blank';e.append(icon('ext'))
+ }
+ display(q);
+ if(push&&!start&&!root.classList.contains('large')&&el('plate').getBoundingClientRect().top<0)el('toolbar').scrollIntoView()
+}
+window.addEventListener('popstate',()=>{
+ if(contents.open)contents.close();
+ if(matchIndex()!==active)show(matchIndex(),false)
+});
+all('[data-step]').forEach(e=>{e.onclick=()=>show(active+Number(e.dataset.step))});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing||contents.open)return;
+ if(e.key==='Escape'&&root.classList.contains('large')){enlarge(false);return}
+ if(e.target===slider||e.target.tagName==='SELECT')return;
+ if(e.target.closest('#stations')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();pickStation(chosen+(e.key==='ArrowRight'?1:-1));return
+ }
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();show(active+(e.key==='ArrowRight'?1:-1))
+ }
+});
+el('showTable').onclick=()=>{
+ el('measure').open=true;el('measure').scrollIntoView();el('measure').querySelector('summary').focus({preventScroll:true})
+};
+el('drawing').href=refs.d4[1];el('bilge').href=refs['10'][1];
+function decimal(n){
+ const m=Math.abs(n).toFixed(1);
+ return (n<0&&m!=='0.0'?'−':'')+m
+}
+for(const row of rows){
+ const tr=append(el('rows'),'tr',''),t=append(tr,'td','');
+ append(t,'a',row.item,'link').href=model(row.view);
+ if(row.note)append(t,'small',row.note);
+ append(tr,'td',row.axis);
+ append(tr,'td',decimal(row.model),'num');
+ append(tr,'td',decimal(row.reference),'num');
+ append(tr,'td',(row.diff>=.05?'+':'')+decimal(row.diff),'num')
+}
+const choice=el('mountChoice'),map=el('planMap'),points=[];
+let chosen=0;
+const metre=n=>n===null?'—':Number(n.toFixed(3)).toFixed(2);
+function diff(f,ref){
+ if(ref===null)return '—';
+ const n=Math.round(1000*(f-ref));
+ return (n<0?'−':n===0?'':'+')+(Math.abs(n)/1000).toFixed(2)
+}
+function svg(parent,tag,attrs){
+ const e=document.createElementNS(map.namespaceURI,tag);
+ for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value);
+ el(parent).appendChild(e);return e
+}
+function pickStation(i,update=true){
+ chosen=(i+stations.length)%stations.length;
+ choice.selectedIndex=chosen;
+ const g=stations[chosen],page=refs[g.page];
+ el('wires').replaceChildren();el('cursor').replaceChildren();el('seeMount').replaceChildren();
+ const x=g.sites[0].x;
+ svg('wires','line',{x1:x,x2:x,y1:-22,y2:22});
+ for(const pt of [...g.sites].reverse()){
+  const cy=-pt.y;
+  svg('cursor','circle',{cx:x,cy,r:1.70,class:'outer'});
+  svg('cursor','circle',{cx:x,cy,r:1.30});
+  const name=(pt.y<0?'右舷':pt.y>0?'左舷':'中線')+'特寫';
+  const a=append(el('seeMount'),'a',name);a.prepend(icon('model'));
+  a.href='../?mount='+encodeURIComponent(pt.key);a.setAttribute('aria-label',g.name+' '+name)
+ }
+ text('frameVal',metre(g.f));text('refVal',metre(g.ref));text('deltaVal',diff(g.f,g.ref));
+ text('refPage',page[0]);el('refPage').href=page[1];el('refPage').append(icon('ext'));
+ text('positionNote',g.note);
+ all('#mountrows tr').forEach((r,j)=>r.classList.toggle('active',j===chosen));
+ if(update){
+  const url=new URL(location.href);
+  url.searchParams.set('mount',g.sites[0].key);url.hash='stations';
+  history.replaceState(null,'',url)
+ }
+}
+function openMap(i,update=true){
+ el('measure').open=true;
+ if(!el('overhead').hasAttribute('href'))el('overhead').setAttribute('href',parts.find(q=>q.key==='overhead').img[1]);
+ pickStation(i,update);
+ el('stations').scrollIntoView({block:'start'});
+ el('stations').focus({preventScroll:true})
+}
+for(const [i,g]of stations.entries()){
+ const row=append(el('mountrows'),'tr','');
+ append(choice,'option',pad(i)+'　'+g.name).value=i;
+ const b=append(append(row,'td',''),'button',g.name,'link');
+ b.onclick=()=>openMap(i);
+ const page=append(append(row,'td',''),'a',String(g.page),'link');
+ page.href=refs[g.page][1];page.rel='noopener';page.target='_blank';page.title=refs[g.page][0];
+ append(row,'td',metre(g.f),'num');append(row,'td',metre(g.ref),'num');append(row,'td',diff(g.f,g.ref),'num');
+ for(const pt of g.sites){
+  const pin=svg('pins','circle',{cx:pt.x,cy:-pt.y,r:.91});
+  const name=document.createElementNS(map.namespaceURI,'title');
+  name.textContent=g.name;pin.append(name);points.push({i,x:pt.x,y:-pt.y})
+ }
+}
+map.onclick=e=>{
+ const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());
+ const dist=pt=>Math.hypot(pt.x-pos.x,pt.y-pos.y);
+ const near=points.filter(p=>dist(p)<Math.max(2.2,1700/map.clientWidth)).sort((a,b)=>dist(a)-dist(b));
+ if(!near.length)return;
+ const first=near[0],same=near.find(p=>p.x===first.x&&p.i===chosen);
+ pickStation(same&&near.find(p=>p.x===first.x&&p.i!==chosen)?.i||first.i)
+};
+choice.onchange=()=>pickStation(choice.selectedIndex);
+el('prevStation').onclick=()=>pickStation(chosen-1);
+el('nextStation').onclick=()=>pickStation(chosen+1);
+el('showMap').onclick=el('jumpMap').onclick=()=>openMap(chosen);
+el('measure').addEventListener('toggle',()=>{
+ if(el('measure').open&&!el('overhead').hasAttribute('href'))el('overhead').setAttribute('href',parts.find(q=>q.key==='overhead').img[1])
+});
+function visitStation(){
+ const key=new URL(location.href).searchParams.get('mount');
+ const i=stations.findIndex(g=>g.sites.some(p=>p.key===key));
+ if(i>=0||location.hash==='#stations')requestAnimationFrame(()=>openMap(i>=0?i:0,false));
+ else pickStation(0,false)
+}
+window.addEventListener('popstate',visitStation);
+visitStation();
+text('versions',base+' → '+revision);
+show(matchIndex(),false);setSplit()
+</script>
+</body></html>
