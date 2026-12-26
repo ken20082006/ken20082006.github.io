@@ -85,6 +85,14 @@
     }
     @media(orientation:landscape) and (max-width:625px){.lineup.naval{padding-inline:10px;gap:4px}}
   </style>
+  <style>
+    .choices .sea .armour{background:#162234de;color:#ffe0a5;border-color:#d4b776a8;gap:.42em;letter-spacing:.05em;z-index:1}
+    .choices .sea .armour svg{width:1.3em}
+    .choices .sea .armour:hover,.choices .sea .armour:focus-visible{background:#ffe0a5;color:#162234}
+    @media(min-aspect-ratio:9/10){.choices .sea .armour span{display:none}}
+    @media(min-aspect-ratio:9/10) and (max-width:1120px){.choices .sea .armour svg{display:none}}
+    @media(max-aspect-ratio:9/10) and (max-height:720px){.choices .sea .links{gap:3px}.choices .sea .links a{height:28px}}
+  </style>
 </head>
 <body>
   <main>
@@ -123,6 +131,7 @@
           <div class="links">
             <a class="enter" href="./feiyu/" aria-label="DeepSeek 3D 預覽">3D 預覽 <svg aria-hidden="true" viewBox="0 0 28 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7.5h25m-7-6 7 6-7 6"/></svg></a>
             <a class="trial" data-id="deepseek" href="./play/?character=deepseek" aria-label="用 DeepSeek 試玩星潮試煉"><svg aria-hidden="true" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 3c2 0 2.7.83 4.7.83S15.7 3 17.7 3c3.6 0 5.1 2.1 6.1 7.9.9 5.2-.38 6.6-2.25 6.6-1.52 0-3.3-2.14-4.68-3.6H9.13c-1.38 1.46-3.16 3.6-4.68 3.6-1.87 0-3.15-1.4-2.25-6.6C3.2 5.1 4.7 3 8.3 3Z"/><path d="M6 8.8h4.4M8.2 6.6V11M16.3 9.9h.15M19.2 7.4h.15" stroke-width="1.95"/></svg>試玩</a>
+            <a class="trial armour" href="./feiyu/40k/" aria-label="肥魚 40K 極限戰士空手版"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8.5 3v6c0 5-4 8.3-8.5 11C7.5 19.3 3.5 16 3.5 11V5Z"/><path d="m7.5 10 4.5 4.5 4.5-4.5M12 7v7"/></svg>40K<span>裝甲</span></a>
           </div>
         </div>
       </section>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c1623">
+  <title>肥魚 40K ｜ 極限戰士 · DeepSeek 3D</title>
+  <meta name="description" content="肥魚嘅 40K 極限戰士空手版。轉動 3D 模型，近睇表情、動力背包同尾甲。">
+  <meta property="og:image" content="https://ken20082006.github.io/feiyu/40k/studio-8141ea2e1718.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 1 10 4v6q0 7-10 12Q2 18 2 11V5Z' fill='%23e5c48d'/%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23102439' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="./xiii-7dc65263e38b.bin" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="./studio.css?v=3128c9faa6a6">
+  <script type="module" src="./studio.js?v=615e53ab7fcb"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8.5 3v6c0 5-4 8.3-8.5 11C7.5 19.3 3.5 16 3.5 11V5Z"/><path d="m7.5 10 4.5 4.5 4.5-4.5M12 7v7"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5m-1.2 0h2.4M12 7.4v.2"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M3 15h5v5m8 0v-5h5"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+ <symbol id="hold" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+ <symbol id="spinicon" viewBox="0 0 24 24"><path d="M12 18c6.1 0 10-2.7 10-6s-4-6-10-6S2 8.7 2 12c0 1.5 1 2.9 2.6 4m10.9-1.5L12 18l3.5 3.3"/></symbol>
+ <symbol id="reseticon" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 4v5h5"/></symbol>
+ <symbol id="lens" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M9 9v1m6-1v1"/></symbol>
+</svg>
+<main>
+ <section id="stage" aria-label="肥魚 40K 裝甲模型">
+   <div class="rings" aria-hidden="true"></div>
+   <div id="space"></div>
+   <div id="loader">
+    <img alt="肥魚身穿藍金色動力甲，雙手冇拎武器" src="./studio-8141ea2e1718.webp" fetchpriority="high">
+    <div class="status"><span role="status" id="progress">準備 3D 模型</span><progress max="100" value="0" aria-label="下載進度"></progress><button id="retry" hidden>重新載入</button><noscript>請開啟 JavaScript 睇互動模型。</noscript></div>
+   </div>
+   <header>
+    <a class="home" href="../../"><svg><use href="#arrow"/></svg>目錄</a>
+    <b class="brand">DeepSeek <em>40K</em></b>
+    <nav>
+     <a class="suit" href="../">鯨魚女僕</a>
+     <button id="about" aria-label="製作資料" title="製作資料"><svg><use href="#info"/></svg></button>
+     <button id="focus" aria-pressed="false" aria-label="放大預覽" title="放大預覽"><svg><use href="#expand"/></svg></button>
+    </nav>
+   </header>
+   <div id="bar" role="group" aria-label="模型控制">
+    <button id="play" aria-pressed="false"><svg><use href="#go"/></svg><span>播放</span></button>
+    <button id="spin" aria-pressed="false"><svg><use href="#spinicon"/></svg>自轉</button>
+    <button id="reset"><svg><use href="#reseticon"/></svg>重設</button>
+   </div>
+ </section>
+ <aside aria-label="預覽選項">
+   <div class="mast">
+    <svg class="wings" viewBox="0 0 124 44" aria-hidden="true" stroke-width="1.45">
+     <path d="m62 2 16 5v12q0 13-16 22Q46 32 46 19V7Z M50 10l12-3.8L74 10v9q0 10-12 17-12-7-12-17Z"/>
+     <path d="M42 11H3l7 6h32m-1 4H14l7 5h21m1 4H26l10 5h10M82 11h39l-7 6H82m1 4h27l-7 5H82m-1 4h17l-10 5H78"/>
+     <path d="M57 24h-3v-2l4 .2a6.4 6.4 0 1 1 8 0l4-.2v2h-3"/>
+    </svg>
+    <div><small>ULTRAMARINES</small><h1>極限戰士</h1></div>
+    <p>肥魚 <i></i> 空手版</p>
+   </div>
+   <div id="tabs" role="group" aria-label="揀選控制項目">
+    <button data-tab="camera" aria-pressed="true" aria-controls="camera"><svg><use href="#lens"/></svg>鏡頭</button>
+    <button data-tab="expression" aria-pressed="false" aria-controls="expression"><svg><use href="#smile"/></svg>表情</button>
+    <button data-tab="part" aria-pressed="false" aria-controls="part"><svg><use href="#shield"/></svg>裝備</button>
+   </div>
+   <div class="groups">
+    <section id="camera" class="selected" aria-label="鏡頭">
+     <h2><svg><use href="#lens"/></svg>鏡頭</h2>
+     <div class="grid">
+      <button data-camera="front">全身</button><button data-camera="head">面部</button><button data-camera="breast">胸甲</button>
+      <button data-camera="side">側面</button><button data-camera="back">背包</button><button data-camera="tail">尾甲</button>
+     </div>
+    </section>
+    <section id="expression" aria-label="表情">
+     <h2><svg><use href="#smile"/></svg>表情</h2>
+     <div class="grid">
+      <button data-expression="auto">自然</button><button data-expression="smile">微笑</button><button data-expression="joy">開懷</button>
+      <button data-expression="closed">閉眼</button><button data-expression="wink">眨右眼</button><button data-expression="focus">認真</button>
+     </div>
+    </section>
+    <section id="part" aria-label="裝備">
+     <h2><svg><use href="#shield"/></svg>裝備</h2>
+     <div class="grid">
+      <button data-part="halo">光環</button><button data-part="pack">動力背包</button><button data-part="vows">封蠟飾物</button>
+     </div>
+    </section>
+   </div>
+   <footer>拖曳旋轉 <i></i> 滾輪或雙指縮放</footer>
+ </aside>
+</main>
+<dialog aria-labelledby="credit">
+ <form method="dialog"><button aria-label="關閉">×</button></form>
+ <h2 id="credit">製作資料</h2>
+ <p>肥魚 · 40K 極限戰士空手版</p>
+ <p>肥魚原設計為上善无形，由 <a href="https://space.bilibili.com/4168597">ZipZipPipe</a> 改編。角色參考 <a href="https://github.com/lmy414/ai-chan-sheets">lmy414 嘅設定圖</a>，角色改編部分沿用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>。</p>
+ <p>裝甲為 Warhammer 40,000 同人創作。</p>
+ <p><a href="../app/Three-LICENSE.txt">Three.js</a> · <a href="../app/Pixiv-LICENSE.txt">three-vrm</a></p>
+</dialog>
+</body>
+</html>

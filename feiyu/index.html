@@ -50,6 +50,12 @@ a.character-link.to-feiyu{letter-spacing:.035em;font-family:Georgia,"Times New R
 @media(max-width:395px),(max-width:720px) and (orientation:landscape){a.character-link.to-feiyu svg{display:none}a.character-link.to-feiyu{padding:0 9px}}
 @media(max-width:360px){header .brand h1{font-size:17px;letter-spacing:.01em}}
 </style>
+  <style>
+    #studio .brand .armour-switch{display:inline-flex;position:absolute;top:calc(100% + 12px);left:0;align-items:center;gap:.4em;padding:7px 13px;background:#101d35cf;color:#ffe0a5;border:1px solid #dac39996;border-radius:30px;font:600 13px/1.25 system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;pointer-events:auto;white-space:nowrap}
+    #studio .brand .armour-switch svg{width:1.25em;height:1.25em}
+    #studio .brand .armour-switch:is(:hover,:focus-visible){background:#ffe0a5;color:#162234}
+    @media(max-width:760px),(max-height:560px){#studio .brand .armour-switch{top:calc(100% + 6px);padding:6px 9px;font-size:11px}}
+  </style>
 </head>
 <body>
 <svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol stroke-width="1.65" id="whale" viewBox="0 0 64 64">
@@ -82,6 +88,7 @@ a.character-link.to-feiyu{letter-spacing:.035em;font-family:Georgia,"Times New R
     <div class="brand"><a class="catalog-home" href="../" aria-label="返回角色目錄" title="返回角色目錄"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16"/></svg><b>目錄</b></a>
       <svg class="seal" aria-hidden="true"><use href="#whale"/></svg>
       <div><h1>DeepSeek</h1><span>鯨魚女僕</span></div>
+      <a class="armour-switch" href="./40k/" aria-label="切換到 40K 裝甲版"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8.5 3v6c0 5-4 8.3-8.5 11C7.5 19.3 3.5 16 3.5 11V5Z"/><path d="m7.5 10 4.5 4.5 4.5-4.5M12 7v7"/></svg>40K 裝甲</a>
     </div>
     <div id="space"></div>
     <div id="loading">
