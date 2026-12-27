@@ -575,7 +575,7 @@ kbd{display:inline-grid;place-items:center;border:1px solid #60758380;box-shadow
   <section id="frames" class="paper popup" hidden>
    <div class="row"><strong>部位特寫</strong><button type="button" id="hideTools" title="隱藏工具 (H)" data-icon="fit">淨看模型</button><button class="square" data-icon="close" aria-label="收起" data-close></button></div>
    <div class="frameNav">
-    <nav aria-label="考證圖集"><a href="survey/" id="reviewLink" target="_blank" rel="noopener">改模前後對照 ↗</a><a href="barbettes/" id="guideLink" target="_blank" rel="noopener">主砲座圖解 ↗</a></nav>
+    <nav aria-label="考證圖集"><a href="barbettes/" id="guideLink" target="_blank" rel="noopener">主砲座圖解 ↗</a></nav>
     <div role="group" aria-label="特寫分類">
      <button data-tab-filter="all" aria-pressed="true">全部</button>
      <button data-tab-filter="views" aria-pressed="false">外觀</button>
@@ -2609,7 +2609,6 @@ function about(air){
  '<p>二、三、四號砲塔上方兩側伸出的是測距儀裝甲罩。可在「部位特寫」查看弧形後端和前護蓋。Anton 的測距儀已於 1941 年 1 月拆除，模型依圖四在斜面補上封板。護蓋開合未能核實，這裏以關閉狀態呈現。</p>'+
  '<p>砲室中央一對主升降通道與較後的後備通道分開。Bruno 及 Cäsar 另有中間平台。按「部位特寫」的「剖面」可以觀察不同樓層。15 厘米副砲有獨立剖面，內部只供檢視。</p>'+
  '<p>前部 A、B 指揮台有 SL-8 球罩及 4 米測距儀。後部 C、D 採用開放式設備，基線有 3 米及 4 米兩說，模型取約 3 米。雷達沿用約 4 × 2 米天線，型號在資料中亦有分歧。</p>'+
- '<a href="'+(offline?'Survey.html':'survey/')+'" target="_blank" rel="noopener">逐項比較修訂前後及史料 ↗</a>'+
  '<a href="'+(offline?'Guide.html':'barbettes/')+'" target="_blank" rel="noopener">對照四座主砲的外觀與縱剖 ↗</a>'+
  heading('record','資料與考證')+refs(refsK)+
  '<p class="footnote">原創程序建模　·　'+(offline?'離線版':'網頁版')+'　·　'+library.build+'</p>'+
@@ -2632,7 +2631,7 @@ function manual(walk){
  '<p>例如輸入「二號砲塔」，選 Bruno 中間平台。到達後，撳路線卡上的資料掣可看考證說明。</p>';
  const orbit=heading('model','全艦與水上機')+
  '<p>左鍵拖曳旋轉，右鍵或按住 <kbd>Shift</kbd> 拖曳平移。滾輪在游標位置縮放。觸控屏幕可用單指旋轉，雙指縮放或平移。</p>'+
- '<p>下方的視角掣只改變方向，倍率保持不變。按 <kbd>R</kbd> 或復位掣返回起始構圖。用「部位特寫」放大砲座、艦橋或機艙。選定有對照圖的位置後，再開「部位特寫」可查看該處史料。按 <kbd>H</kbd> 或連按兩下模型，即可收起或顯示工具。</p>'+
+ '<p>下方的視角掣只改變方向，倍率保持不變。按 <kbd>R</kbd> 或復位掣返回起始構圖。用「部位特寫」放大砲座、艦橋或機艙。按 <kbd>H</kbd> 或連按兩下模型，即可收起或顯示工具。</p>'+
  heading('sliced','剖面與逐層檢視')+
  '<p>「縱剖」沿左右移動，「橫剖」沿艏艉移動。拖動滑桿調整切面，按距離數值回到中心，按「切走」切換保留的一邊。</p><p>揀「逐層」再揀甲板，以 <kbd>[</kbd> <kbd>]</kbd> 逐層切換。按「俯視」從正上方檢視。剖面沿實際模型裁切，保留下方全部結構。</p>';
  return (walk?visit+orbit:orbit+visit)+'<button data-read="info">'+icon('info')+'艦艇資料與考證</button>'
@@ -2901,16 +2900,7 @@ class Viewer{
   this.slice=cut?{...cut,name}:null;
   c.focus=focus.slice();c.span=span;c.turn=null;c.preset=a===90&&b===0?'starboard':'';
   c.yaw=rad(a);c.pitch=rad(b);
-  const mount=Object.keys(library.mounts||{}).find(k=>library.mounts[k]===q);
   this.markView(specialFrames.indexOf(q));
-  if(mount){
-   $('reviewLink').href=(offline?'Survey.html':'survey/')+'?part=overhead&mount='+encodeURIComponent(mount)+'#stations';
-   setText('reviewLink','返回炮位量測表 ↗')
-  }
-  if(type==='cross'&&specialFrames.indexOf(q)<0&&Number.isFinite(cut?.x)){
-   $('reviewLink').href=(offline?'Survey.html':'survey/')+'?part=overhead&rib='+encodeURIComponent(+(cut.x+123).toFixed(5))+'#bodyForm';
-   setText('reviewLink','返回型線對照圖 ↗')
-  }
   if(type==='axial'||type==='cross'||type==='level'){
    this.section=type;this.side=type==='cross'&&cut?.side!==-1?1:-1;if(Number.isInteger(level))this.level=level
   }else if(focus[2]<0)this.sea=false
@@ -2984,11 +2974,8 @@ class Viewer{
   this.slice=null;
   this.level=clamp(n,0,library.levels.length-1);this.sync()
  }
- // Keep the chosen station linked to its paired rendering and bibliography.
  markView(n){
-  const key=views[n],pair=n>=23&&key!=='midship';
-  $('reviewLink').href=(offline?'Survey.html':'survey/')+(pair?'?part='+key:'');
-  setText('reviewLink',pair?'此處前後對照及史料 ↗':'改模前後對照 ↗');
+  const key=views[n];
   for(const b of all('#frameList button')){
    if(b.dataset.station===key)b.setAttribute('aria-current','true');
    else b.removeAttribute('aria-current')
@@ -3151,7 +3138,6 @@ class Viewer{
   action('higher',()=>this.deckLevel(this.level+1));
   fillOptions($('zLevel'),library.levels.map(([title],i)=>[i,floorTitle(i)]).reverse());
   $('zLevel').onchange=e=>this.deckLevel(+e.target.value);
-  $('reviewLink').href=offline?'Survey.html':'survey/';
   $('guideLink').href=offline?'Guide.html':'barbettes/';
   for(const [i,q]of specialFrames.entries()){
    const btn=document.createElement('button');
